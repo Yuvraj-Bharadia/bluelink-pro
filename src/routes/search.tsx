@@ -29,19 +29,41 @@ export const Route = createFileRoute("/search")({
   component: SearchPage,
 });
 
+type WorkerRow = {
+  user_id: string;
+  bio: string | null;
+  hourly_rate: number | null;
+  rating_avg: number | null;
+  rating_count: number | null;
+  verification_status: string | null;
+  full_name: string | null;
+  avatar_url: string | null;
+};
+
 function SearchPage() {
   const { q, category } = Route.useSearch();
 
   const { data: workers, isLoading } = useQuery({
     queryKey: ["workers-search", q, category],
-    queryFn: async () => {
+    queryFn: async (): Promise<WorkerRow[]> => {
       let query = supabase
         .from("workers")
-        .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status, profiles!inner(full_name, avatar_url)")
+        .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status")
         .limit(24);
       if (q) query = query.ilike("bio", `%${q}%`);
-      const { data } = await query;
-      return data ?? [];
+      const { data: ws } = await query;
+      if (!ws || ws.length === 0) return [];
+      const ids = ws.map((w) => w.user_id);
+      const { data: profs } = await supabase
+        .from("profiles")
+        .select("id, full_name, avatar_url")
+        .in("id", ids);
+      const map = new Map((profs ?? []).map((p) => [p.id, p]));
+      return ws.map((w) => ({
+        ...w,
+        full_name: map.get(w.user_id)?.full_name ?? null,
+        avatar_url: map.get(w.user_id)?.avatar_url ?? null,
+      }));
     },
   });
 
@@ -90,17 +112,17 @@ function SearchPage() {
           />
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {workers.map((w: any) => (
+            {workers.map((w) => (
               <Link key={w.user_id} to="/worker/$id" params={{ id: w.user_id }}>
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:shadow-lifted">
                   <CardContent className="p-5">
                     <div className="flex items-center gap-3">
                       <div className="grid size-12 place-items-center rounded-full bg-primary-soft font-display font-bold text-primary">
-                        {(w.profiles?.full_name ?? "?").slice(0, 1).toUpperCase()}
+                        {(w.full_name ?? "?").slice(0, 1).toUpperCase()}
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-display font-semibold">{w.profiles?.full_name ?? "Worker"}</span>
+                          <span className="font-display font-semibold">{w.full_name ?? "Worker"}</span>
                           {w.verification_status === "verified" && <Badge variant="secondary" className="text-xs">Verified</Badge>}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
