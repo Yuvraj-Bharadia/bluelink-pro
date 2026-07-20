@@ -1,0 +1,108 @@
+import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
+import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/dashboard")({
+  component: DashboardLayout,
+});
+
+const CLIENT_NAV = [
+  { to: "/dashboard/client/overview", label: "Overview", icon: Home },
+  { to: "/dashboard/client/bookings", label: "Bookings", icon: Calendar },
+  { to: "/dashboard/client/messages", label: "Messages", icon: MessageSquare },
+  { to: "/dashboard/client/favorites", label: "Favorites", icon: Heart },
+  { to: "/dashboard/client/payments", label: "Payments", icon: Wallet },
+  { to: "/dashboard/client/settings", label: "Settings", icon: User },
+] as const;
+
+const WORKER_NAV = [
+  { to: "/dashboard/worker/overview", label: "Overview", icon: Home },
+  { to: "/dashboard/worker/requests", label: "Requests", icon: Briefcase },
+  { to: "/dashboard/worker/jobs", label: "Jobs", icon: Calendar },
+  { to: "/dashboard/worker/earnings", label: "Earnings", icon: Wallet },
+  { to: "/dashboard/worker/reviews", label: "Reviews", icon: Star },
+  { to: "/dashboard/worker/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/dashboard/worker/profile", label: "Profile", icon: User },
+] as const;
+
+function DashboardLayout() {
+  const { user } = useAuth();
+  const [role, setRole] = useState<AppRole | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    if (!user) return;
+    fetchUserRole(user.id).then((r) => {
+      setRole(r);
+      setLoaded(true);
+      if (pathname === "/dashboard" || pathname === "/dashboard/") {
+        if (r === "worker") navigate({ to: "/dashboard/worker/overview" });
+        else navigate({ to: "/dashboard/client/overview" });
+      }
+    });
+  }, [user, navigate, pathname]);
+
+  if (!loaded || !role) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  const nav = role === "worker" ? WORKER_NAV : CLIENT_NAV;
+
+  return (
+    <div className="flex min-h-screen bg-secondary/30">
+      <aside className="hidden w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground md:flex md:flex-col">
+        <div className="flex h-16 items-center gap-2 border-b px-6">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground font-display font-bold">B</span>
+            <span className="font-display font-bold">BlueLink</span>
+          </Link>
+        </div>
+        <nav className="flex-1 space-y-1 p-3">
+          {nav.map((item) => {
+            const active = pathname.startsWith(item.to);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors " +
+                  (active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground")
+                }
+              >
+                <Icon className="size-4" />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="border-t p-3">
+          <Button
+            variant="ghost"
+            className="w-full justify-start"
+            onClick={async () => {
+              await supabase.auth.signOut();
+              window.location.href = "/";
+            }}
+          >
+            <LogOut className="me-2 size-4" /> Sign out
+          </Button>
+        </div>
+      </aside>
+      <main className="flex-1">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+}

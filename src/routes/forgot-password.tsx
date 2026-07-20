@@ -1,0 +1,71 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/forgot-password")({
+  component: ForgotPassword,
+});
+
+function ForgotPassword() {
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) throw error;
+      setSent(true);
+      toast.success("Check your email for the reset link.");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to send reset email");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md shadow-lifted">
+        <CardHeader>
+          <CardTitle className="font-display text-2xl">Reset password</CardTitle>
+          <CardDescription>Enter your email and we'll send a reset link.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {sent ? (
+            <div className="space-y-4 text-center">
+              <p className="text-sm text-muted-foreground">
+                If an account exists for <span className="font-medium text-foreground">{email}</span>, a reset link is on the way.
+              </p>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/auth" search={{ mode: "login" }}>Back to sign in</Link>
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="space-y-4">
+              <div>
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              </div>
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? "Sending…" : "Send reset link"}
+              </Button>
+              <div className="text-center text-sm">
+                <Link to="/auth" search={{ mode: "login" }} className="text-primary hover:underline">Back to sign in</Link>
+              </div>
+            </form>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

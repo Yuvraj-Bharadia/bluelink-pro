@@ -1,0 +1,72 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth";
+
+export function SiteHeader() {
+  const { user } = useAuth();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={
+        "sticky top-0 z-40 w-full border-b transition-all " +
+        (scrolled ? "glass shadow-soft" : "border-transparent bg-background/0")
+      }
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex items-center gap-2">
+          <span
+            aria-hidden
+            className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground font-display font-bold"
+          >
+            B
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight">BlueLink</span>
+        </Link>
+        <nav className="hidden items-center gap-8 md:flex">
+          <Link to="/search" className="text-sm text-muted-foreground hover:text-foreground">
+            Browse workers
+          </Link>
+          <Link to="/auth" search={{ mode: "signup", role: "worker" }} className="text-sm text-muted-foreground hover:text-foreground">
+            Become a worker
+          </Link>
+        </nav>
+        <div className="flex items-center gap-2">
+          {user ? (
+            <>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/dashboard">Dashboard</Link>
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={async () => {
+                  await supabase.auth.signOut();
+                  window.location.href = "/";
+                }}
+              >
+                Sign out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/auth" search={{ mode: "login" }}>Sign in</Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link to="/auth" search={{ mode: "signup" }}>Get started</Link>
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
