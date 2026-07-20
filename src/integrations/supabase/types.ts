@@ -14,16 +14,1171 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      addresses: {
+        Row: {
+          city: string | null
+          created_at: string
+          id: string
+          is_default: boolean
+          label: string | null
+          lat: number | null
+          line1: string
+          line2: string | null
+          lng: number | null
+          owner_id: string
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          label?: string | null
+          lat?: number | null
+          line1: string
+          line2?: string | null
+          lng?: number | null
+          owner_id: string
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          label?: string | null
+          lat?: number | null
+          line1?: string
+          line2?: string | null
+          lng?: number | null
+          owner_id?: string
+        }
+        Relationships: []
+      }
+      admin_logs: {
+        Row: {
+          action: string
+          admin_id: string
+          created_at: string
+          id: string
+          target_id: string | null
+          target_type: string | null
+        }
+        Insert: {
+          action: string
+          admin_id: string
+          created_at?: string
+          id?: string
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Update: {
+          action?: string
+          admin_id?: string
+          created_at?: string
+          id?: string
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Relationships: []
+      }
+      availability_exceptions: {
+        Row: {
+          date: string
+          id: string
+          is_blocked: boolean
+          reason: string | null
+          worker_id: string
+        }
+        Insert: {
+          date: string
+          id?: string
+          is_blocked?: boolean
+          reason?: string | null
+          worker_id: string
+        }
+        Update: {
+          date?: string
+          id?: string
+          is_blocked?: boolean
+          reason?: string | null
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "availability_exceptions_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      availability_rules: {
+        Row: {
+          day_of_week: number
+          end_time: string
+          id: string
+          is_recurring: boolean
+          start_time: string
+          worker_id: string
+        }
+        Insert: {
+          day_of_week: number
+          end_time: string
+          id?: string
+          is_recurring?: boolean
+          start_time: string
+          worker_id: string
+        }
+        Update: {
+          day_of_week?: number
+          end_time?: string
+          id?: string
+          is_recurring?: boolean
+          start_time?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "availability_rules_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      booking_status_history: {
+        Row: {
+          booking_id: string
+          changed_at: string
+          changed_by: string | null
+          id: string
+          note: string | null
+          status: Database["public"]["Enums"]["booking_status"]
+        }
+        Insert: {
+          booking_id: string
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          note?: string | null
+          status: Database["public"]["Enums"]["booking_status"]
+        }
+        Update: {
+          booking_id?: string
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          note?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_status_history_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bookings: {
+        Row: {
+          address_id: string | null
+          category_id: string | null
+          client_id: string
+          created_at: string
+          id: string
+          is_emergency: boolean
+          is_instant_booking: boolean
+          notes: string | null
+          photo_urls: string[]
+          price_estimate: number | null
+          price_final: number | null
+          scheduled_end: string
+          scheduled_start: string
+          status: Database["public"]["Enums"]["booking_status"]
+          updated_at: string
+          worker_id: string
+        }
+        Insert: {
+          address_id?: string | null
+          category_id?: string | null
+          client_id: string
+          created_at?: string
+          id?: string
+          is_emergency?: boolean
+          is_instant_booking?: boolean
+          notes?: string | null
+          photo_urls?: string[]
+          price_estimate?: number | null
+          price_final?: number | null
+          scheduled_end: string
+          scheduled_start: string
+          status?: Database["public"]["Enums"]["booking_status"]
+          updated_at?: string
+          worker_id: string
+        }
+        Update: {
+          address_id?: string | null
+          category_id?: string | null
+          client_id?: string
+          created_at?: string
+          id?: string
+          is_emergency?: boolean
+          is_instant_booking?: boolean
+          notes?: string | null
+          photo_urls?: string[]
+          price_estimate?: number | null
+          price_final?: number | null
+          scheduled_end?: string
+          scheduled_start?: string
+          status?: Database["public"]["Enums"]["booking_status"]
+          updated_at?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_address_id_fkey"
+            columns: ["address_id"]
+            isOneToOne: false
+            referencedRelation: "addresses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      call_requests: {
+        Row: {
+          booking_id: string | null
+          channel_token: string | null
+          conversation_id: string | null
+          created_at: string
+          ended_at: string | null
+          id: string
+          requested_by: string
+          started_at: string | null
+          status: Database["public"]["Enums"]["call_status"]
+        }
+        Insert: {
+          booking_id?: string | null
+          channel_token?: string | null
+          conversation_id?: string | null
+          created_at?: string
+          ended_at?: string | null
+          id?: string
+          requested_by: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["call_status"]
+        }
+        Update: {
+          booking_id?: string | null
+          channel_token?: string | null
+          conversation_id?: string | null
+          created_at?: string
+          ended_at?: string | null
+          id?: string
+          requested_by?: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["call_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "call_requests_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "call_requests_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          icon: string | null
+          id: string
+          name: string
+          parent_category_id: string | null
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          icon?: string | null
+          id?: string
+          name: string
+          parent_category_id?: string | null
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          icon?: string | null
+          id?: string
+          name?: string
+          parent_category_id?: string | null
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_parent_category_id_fkey"
+            columns: ["parent_category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clients: {
+        Row: {
+          created_at: string
+          default_address_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          default_address_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          default_address_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_default_address_id_fkey"
+            columns: ["default_address_id"]
+            isOneToOne: false
+            referencedRelation: "addresses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          booking_id: string | null
+          client_id: string
+          created_at: string
+          id: string
+          worker_id: string
+        }
+        Insert: {
+          booking_id?: string | null
+          client_id: string
+          created_at?: string
+          id?: string
+          worker_id: string
+        }
+        Update: {
+          booking_id?: string | null
+          client_id?: string
+          created_at?: string
+          id?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          code: string
+          created_at: string
+          discount_type: Database["public"]["Enums"]["discount_type"]
+          discount_value: number
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          usage_limit: number | null
+          used_count: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          discount_type: Database["public"]["Enums"]["discount_type"]
+          discount_value: number
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          usage_limit?: number | null
+          used_count?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          discount_type?: Database["public"]["Enums"]["discount_type"]
+          discount_value?: number
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          usage_limit?: number | null
+          used_count?: number
+        }
+        Relationships: []
+      }
+      favorites: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          worker_id: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          worker_id: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          booking_id: string
+          id: string
+          issued_at: string
+          payment_id: string | null
+          pdf_url: string | null
+        }
+        Insert: {
+          booking_id: string
+          id?: string
+          issued_at?: string
+          payment_id?: string | null
+          pdf_url?: string | null
+        }
+        Update: {
+          booking_id?: string
+          id?: string
+          issued_at?: string
+          payment_id?: string | null
+          pdf_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          content: string | null
+          conversation_id: string
+          created_at: string
+          file_url: string | null
+          id: string
+          read_at: string | null
+          sender_id: string
+          type: Database["public"]["Enums"]["message_type"]
+        }
+        Insert: {
+          content?: string | null
+          conversation_id: string
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          read_at?: string | null
+          sender_id: string
+          type?: Database["public"]["Enums"]["message_type"]
+        }
+        Update: {
+          content?: string | null
+          conversation_id?: string
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          read_at?: string | null
+          sender_id?: string
+          type?: Database["public"]["Enums"]["message_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          is_read: boolean
+          related_entity_id: string | null
+          related_entity_type: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          related_entity_id?: string | null
+          related_entity_type?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          related_entity_id?: string | null
+          related_entity_type?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          booking_id: string
+          client_id: string
+          created_at: string
+          id: string
+          method: Database["public"]["Enums"]["payment_method"]
+          platform_fee: number
+          status: Database["public"]["Enums"]["payment_status"]
+          stripe_payment_intent_id: string | null
+          updated_at: string
+          worker_id: string
+          worker_payout: number
+        }
+        Insert: {
+          amount: number
+          booking_id: string
+          client_id: string
+          created_at?: string
+          id?: string
+          method: Database["public"]["Enums"]["payment_method"]
+          platform_fee?: number
+          status?: Database["public"]["Enums"]["payment_status"]
+          stripe_payment_intent_id?: string | null
+          updated_at?: string
+          worker_id: string
+          worker_payout?: number
+        }
+        Update: {
+          amount?: number
+          booking_id?: string
+          client_id?: string
+          created_at?: string
+          id?: string
+          method?: Database["public"]["Enums"]["payment_method"]
+          platform_fee?: number
+          status?: Database["public"]["Enums"]["payment_status"]
+          stripe_payment_intent_id?: string | null
+          updated_at?: string
+          worker_id?: string
+          worker_payout?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portfolio_items: {
+        Row: {
+          caption: string | null
+          created_at: string
+          id: string
+          image_url: string
+          sort_order: number
+          worker_id: string
+        }
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          image_url: string
+          sort_order?: number
+          worker_id: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string
+          sort_order?: number
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_items_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          dark_mode: boolean
+          email: string | null
+          full_name: string | null
+          id: string
+          is_active: boolean
+          locale: string
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          dark_mode?: boolean
+          email?: string | null
+          full_name?: string | null
+          id: string
+          is_active?: boolean
+          locale?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          dark_mode?: boolean
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          is_active?: boolean
+          locale?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          created_at: string
+          id: string
+          referee_id: string
+          referrer_id: string
+          reward_status: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          referee_id: string
+          referrer_id: string
+          reward_status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          referee_id?: string
+          referrer_id?: string
+          reward_status?: string
+        }
+        Relationships: []
+      }
+      reports_disputes: {
+        Row: {
+          booking_id: string | null
+          created_at: string
+          evidence_urls: string[]
+          id: string
+          raised_by: string
+          reason: string
+          resolution_notes: string | null
+          status: Database["public"]["Enums"]["dispute_status"]
+          updated_at: string
+        }
+        Insert: {
+          booking_id?: string | null
+          created_at?: string
+          evidence_urls?: string[]
+          id?: string
+          raised_by: string
+          reason: string
+          resolution_notes?: string | null
+          status?: Database["public"]["Enums"]["dispute_status"]
+          updated_at?: string
+        }
+        Update: {
+          booking_id?: string | null
+          created_at?: string
+          evidence_urls?: string[]
+          id?: string
+          raised_by?: string
+          reason?: string
+          resolution_notes?: string | null
+          status?: Database["public"]["Enums"]["dispute_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_disputes_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          booking_id: string
+          client_id: string
+          comment: string | null
+          created_at: string
+          id: string
+          rating_cleanliness: number | null
+          rating_communication: number | null
+          rating_overall: number
+          rating_professionalism: number | null
+          rating_punctuality: number | null
+          worker_id: string
+          worker_reply: string | null
+        }
+        Insert: {
+          booking_id: string
+          client_id: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating_cleanliness?: number | null
+          rating_communication?: number | null
+          rating_overall: number
+          rating_professionalism?: number | null
+          rating_punctuality?: number | null
+          worker_id: string
+          worker_reply?: string | null
+        }
+        Update: {
+          booking_id?: string
+          client_id?: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating_cleanliness?: number | null
+          rating_communication?: number | null
+          rating_overall?: number
+          rating_professionalism?: number | null
+          rating_punctuality?: number | null
+          worker_id?: string
+          worker_reply?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skills: {
+        Row: {
+          id: string
+          name: string
+        }
+        Insert: {
+          id?: string
+          name: string
+        }
+        Update: {
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wallet_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          related_booking_id: string | null
+          type: Database["public"]["Enums"]["wallet_tx_type"]
+          wallet_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          related_booking_id?: string | null
+          type: Database["public"]["Enums"]["wallet_tx_type"]
+          wallet_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          related_booking_id?: string | null
+          type?: Database["public"]["Enums"]["wallet_tx_type"]
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_transactions_related_booking_id_fkey"
+            columns: ["related_booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_transactions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      wallets: {
+        Row: {
+          balance: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          balance?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      worker_categories: {
+        Row: {
+          category_id: string
+          worker_id: string
+        }
+        Insert: {
+          category_id: string
+          worker_id: string
+        }
+        Update: {
+          category_id?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worker_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "worker_categories_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      worker_documents: {
+        Row: {
+          created_at: string
+          file_url: string
+          id: string
+          notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["document_status"]
+          type: Database["public"]["Enums"]["document_type"]
+          worker_id: string
+        }
+        Insert: {
+          created_at?: string
+          file_url: string
+          id?: string
+          notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["document_status"]
+          type: Database["public"]["Enums"]["document_type"]
+          worker_id: string
+        }
+        Update: {
+          created_at?: string
+          file_url?: string
+          id?: string
+          notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["document_status"]
+          type?: Database["public"]["Enums"]["document_type"]
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worker_documents_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      worker_skills: {
+        Row: {
+          skill_id: string
+          worker_id: string
+        }
+        Insert: {
+          skill_id: string
+          worker_id: string
+        }
+        Update: {
+          skill_id?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worker_skills_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "worker_skills_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      workers: {
+        Row: {
+          age: number | null
+          bio: string | null
+          created_at: string
+          current_lat: number | null
+          current_lng: number | null
+          daily_rate: number | null
+          gender: string | null
+          hourly_rate: number | null
+          is_available_now: boolean
+          languages: string[]
+          nationality: string | null
+          profile_completion_pct: number
+          rating_avg: number
+          rating_count: number
+          response_time_minutes_avg: number | null
+          trust_score: number
+          updated_at: string
+          user_id: string
+          verification_status: Database["public"]["Enums"]["verification_status"]
+          years_experience: number
+        }
+        Insert: {
+          age?: number | null
+          bio?: string | null
+          created_at?: string
+          current_lat?: number | null
+          current_lng?: number | null
+          daily_rate?: number | null
+          gender?: string | null
+          hourly_rate?: number | null
+          is_available_now?: boolean
+          languages?: string[]
+          nationality?: string | null
+          profile_completion_pct?: number
+          rating_avg?: number
+          rating_count?: number
+          response_time_minutes_avg?: number | null
+          trust_score?: number
+          updated_at?: string
+          user_id: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+          years_experience?: number
+        }
+        Update: {
+          age?: number | null
+          bio?: string | null
+          created_at?: string
+          current_lat?: number | null
+          current_lng?: number | null
+          daily_rate?: number | null
+          gender?: string | null
+          hourly_rate?: number | null
+          is_available_now?: boolean
+          languages?: string[]
+          nationality?: string | null
+          profile_completion_pct?: number
+          rating_avg?: number
+          rating_count?: number
+          response_time_minutes_avg?: number | null
+          trust_score?: number
+          updated_at?: string
+          user_id?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+          years_experience?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: { Args: { _uid: string }; Returns: boolean }
+      workers_within_radius: {
+        Args: { _km: number; _lat: number; _lng: number }
+        Returns: {
+          age: number | null
+          bio: string | null
+          created_at: string
+          current_lat: number | null
+          current_lng: number | null
+          daily_rate: number | null
+          gender: string | null
+          hourly_rate: number | null
+          is_available_now: boolean
+          languages: string[]
+          nationality: string | null
+          profile_completion_pct: number
+          rating_avg: number
+          rating_count: number
+          response_time_minutes_avg: number | null
+          trust_score: number
+          updated_at: string
+          user_id: string
+          verification_status: Database["public"]["Enums"]["verification_status"]
+          years_experience: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "workers"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "client" | "worker" | "admin"
+      booking_status:
+        | "pending"
+        | "accepted"
+        | "rejected"
+        | "worker_on_the_way"
+        | "arrived"
+        | "in_progress"
+        | "completed"
+        | "cancelled"
+        | "refunded"
+      call_status: "pending" | "accepted" | "declined" | "ended"
+      discount_type: "percent" | "fixed"
+      dispute_status: "open" | "under_review" | "resolved"
+      document_status: "pending" | "approved" | "rejected"
+      document_type:
+        | "id"
+        | "police_clearance"
+        | "certificate"
+        | "license"
+        | "resume"
+      message_type:
+        | "text"
+        | "image"
+        | "document"
+        | "voice"
+        | "location"
+        | "booking_card"
+      payment_method: "card" | "apple_pay" | "google_pay" | "wallet" | "cash"
+      payment_status:
+        | "pending"
+        | "held_escrow"
+        | "released"
+        | "refunded"
+        | "failed"
+      verification_status: "unverified" | "pending" | "verified" | "rejected"
+      wallet_tx_type: "credit" | "debit" | "withdrawal" | "referral_bonus"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +1305,48 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["client", "worker", "admin"],
+      booking_status: [
+        "pending",
+        "accepted",
+        "rejected",
+        "worker_on_the_way",
+        "arrived",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "refunded",
+      ],
+      call_status: ["pending", "accepted", "declined", "ended"],
+      discount_type: ["percent", "fixed"],
+      dispute_status: ["open", "under_review", "resolved"],
+      document_status: ["pending", "approved", "rejected"],
+      document_type: [
+        "id",
+        "police_clearance",
+        "certificate",
+        "license",
+        "resume",
+      ],
+      message_type: [
+        "text",
+        "image",
+        "document",
+        "voice",
+        "location",
+        "booking_card",
+      ],
+      payment_method: ["card", "apple_pay", "google_pay", "wallet", "cash"],
+      payment_status: [
+        "pending",
+        "held_escrow",
+        "released",
+        "refunded",
+        "failed",
+      ],
+      verification_status: ["unverified", "pending", "verified", "rejected"],
+      wallet_tx_type: ["credit", "debit", "withdrawal", "referral_bonus"],
+    },
   },
 } as const
