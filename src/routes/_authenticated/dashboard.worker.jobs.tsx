@@ -15,12 +15,11 @@ export const Route = createFileRoute("/_authenticated/dashboard/worker/jobs")({
   component: Jobs,
 });
 
-const NEXT: Record<string, string | null> = {
+const NEXT: Partial<Record<BookingStatus, BookingStatus>> = {
   accepted: "worker_on_the_way",
   worker_on_the_way: "arrived",
   arrived: "in_progress",
   in_progress: "completed",
-  completed: null,
 };
 
 const NEXT_LABEL: Record<string, string> = {
@@ -48,7 +47,7 @@ function Jobs() {
     },
   });
 
-  const advance = async (id: string, current: string, clientId: string) => {
+  const advance = async (id: string, current: BookingStatus, clientId: string) => {
     const next = NEXT[current];
     if (!next) return;
     const { error } = await supabase.from("bookings").update({ status: next }).eq("id", id);
@@ -66,7 +65,7 @@ function Jobs() {
         await supabase.from("payments").insert({
           booking_id: id, client_id: booking.client_id, worker_id: booking.worker_id,
           amount, platform_fee: fee, worker_payout: amount - fee,
-          method: "card", status: "captured",
+          method: "card", status: "held_escrow",
         });
       }
     }
