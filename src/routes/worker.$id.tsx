@@ -146,12 +146,14 @@ function WorkerProfile() {
                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
                   <div className="font-display text-2xl font-bold">${worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
                 </div>
-                <Button className="w-full" size="lg">Book now</Button>
-                <Button className="w-full" size="lg" variant="outline">Send request</Button>
+                <Button className="w-full" size="lg" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
+                <Button className="w-full" size="lg" variant="outline" onClick={startMessage}>Send message</Button>
                 <div className="grid grid-cols-3 gap-2 pt-2">
-                  <Button size="icon" variant="ghost" aria-label="Message"><MessageSquare className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
                   <Button size="icon" variant="ghost" aria-label="Request call"><Phone className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Favorite"><Heart className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label="Favorite" onClick={toggleFav}>
+                    <Heart className={"size-4 " + (isFav ? "fill-destructive text-destructive" : "")} />
+                  </Button>
                 </div>
                 <Button size="sm" variant="ghost" className="w-full"><Share2 className="me-2 size-4" /> Share</Button>
               </CardContent>
