@@ -19,7 +19,7 @@ import { Route as WorkerIdRouteImport } from './routes/worker.$id'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardWorkerOverviewRouteImport } from './routes/_authenticated/dashboard.worker.overview'
-import { Route as AuthenticatedDashboardClientOverviewRouteImport } from './routes/_authenticated/dashboard.client.overview'
+import { Route as AuthenticatedDashboardClientOverviewRouteImport } from './routes/_authenticated/dashboard/client/overview'
 
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
