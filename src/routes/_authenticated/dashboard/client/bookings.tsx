@@ -1,0 +1,89 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/empty-state";
+import { Calendar, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/_authenticated/dashboard/client/bookings")({
+  component: ClientBookings,
+});
+
+const STATUS_COLOR: Record<string, string> = {
+  pending: "bg-warning/15 text-warning-foreground",
+  accepted: "bg-primary/15 text-primary",
+  worker_on_the_way: "bg-primary/15 text-primary",
+  arrived: "bg-primary/15 text-primary",
+  in_progress: "bg-primary/15 text-primary",
+  completed: "bg-success/15 text-success-foreground",
+  rejected: "bg-destructive/15 text-destructive",
+  cancelled: "bg-muted text-muted-foreground",
+  refunded: "bg-muted text-muted-foreground",
+};
+
+function ClientBookings() {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  const { data, isLoading } = useQuery({
+    queryKey: ["client-bookings", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data: bookings } = await supabase
+        .from("bookings").select("*")
+        .eq("client_id", user!.id)
+        .order("scheduled_start", { ascending: false });
+      const workerIds = Array.from(new Set((bookings ?? []).map((b) => b.worker_id)));
+      const { data: profs } = workerIds.length
+        ? await supabase.from("profiles").select("id, full_name, avatar_url").in("id", workerIds)
+        : { data: [] as { id: string; full_name: string | null; avatar_url: string | null }[] };
+      const map = new Map((profs ?? []).map((p) => [p.id, p]));
+      return (bookings ?? []).map((b) => ({ ...b, worker: map.get(b.worker_id) }));
+    },
+  });
+
+  const cancel = async (id: string) => {
+    const { error } = await supabase.from("bookings").update({ status: "cancelled" }).eq("id", id);
+    if (error) toast.error(error.message); else { toast.success("Cancelled"); qc.invalidateQueries({ queryKey: ["client-bookings"] }); }
+  };
+
+  return (
+    <div className="space-y-6">
+      <h1 className="font-display text-3xl font-bold">My bookings</h1>
+      {isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
+      ) : !data || data.length === 0 ? (
+        <EmptyState icon={Calendar} title="No bookings yet" description="Find a worker and book your first job." actionLabel="Browse workers" actionHref="/search" />
+      ) : (
+        <div className="space-y-3">
+          {data.map((b) => (
+            <Card key={b.id} className="shadow-soft">
+              <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <div className="font-display font-semibold">{b.worker?.full_name ?? "Worker"}</div>
+                    <Badge className={STATUS_COLOR[b.status] ?? ""}>{b.status.replaceAll("_", " ")}</Badge>
+                  </div>
+                  <div className="mt-1 text-sm text-muted-foreground">{new Date(b.scheduled_start).toLocaleString()} · {b.notes?.slice(0, 80) ?? ""}</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="text-right">
+                    <div className="text-xs uppercase text-muted-foreground">Est.</div>
+                    <div className="font-semibold">${Number(b.price_estimate ?? 0).toFixed(2)}</div>
+                  </div>
+                  <Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: b.worker_id }}>View</Link></Button>
+                  {(b.status === "pending" || b.status === "accepted") && (
+                    <Button size="sm" variant="ghost" onClick={() => cancel(b.id)}>Cancel</Button>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

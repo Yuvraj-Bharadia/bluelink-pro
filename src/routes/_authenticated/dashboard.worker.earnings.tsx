@@ -1,0 +1,47 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/empty-state";
+import { Wallet, Loader2 } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/dashboard/worker/earnings")({
+  component: Earnings,
+});
+
+function Earnings() {
+  const { user } = useAuth();
+  const { data, isLoading } = useQuery({
+    queryKey: ["worker-earnings", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data: payments } = await supabase.from("payments").select("*").eq("worker_id", user!.id).order("created_at", { ascending: false });
+      const total = (payments ?? []).reduce((s, p) => s + Number(p.worker_payout ?? 0), 0);
+      return { payments: payments ?? [], total };
+    },
+  });
+
+  if (isLoading) return <Loader2 className="mx-auto size-5 animate-spin" />;
+
+  return (
+    <div className="space-y-6">
+      <h1 className="font-display text-3xl font-bold">Earnings</h1>
+      <Card className="shadow-lifted"><CardHeader><CardTitle className="text-sm text-muted-foreground">Total earned</CardTitle></CardHeader>
+        <CardContent><div className="font-display text-4xl font-bold">${data?.total.toFixed(2) ?? "0.00"}</div></CardContent>
+      </Card>
+      {!data || data.payments.length === 0 ? (
+        <EmptyState icon={Wallet} title="No earnings yet" description="Complete a job to receive your first payout." />
+      ) : (
+        <div className="space-y-2">
+          {data.payments.map((p) => (
+            <Card key={p.id} className="shadow-soft"><CardContent className="flex items-center justify-between p-4">
+              <div className="text-sm text-muted-foreground">{new Date(p.created_at).toLocaleString()}</div>
+              <div className="font-semibold">+${Number(p.worker_payout).toFixed(2)}</div>
+            </CardContent></Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

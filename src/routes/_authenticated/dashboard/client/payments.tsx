@@ -1,0 +1,46 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/empty-state";
+import { Wallet, Loader2 } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/dashboard/client/payments")({
+  component: Payments,
+});
+
+function Payments() {
+  const { user } = useAuth();
+  const { data, isLoading } = useQuery({
+    queryKey: ["client-payments", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data } = await supabase.from("payments").select("*").eq("client_id", user!.id).order("created_at", { ascending: false });
+      return data ?? [];
+    },
+  });
+
+  return (
+    <div className="space-y-6">
+      <h1 className="font-display text-3xl font-bold">Payments</h1>
+      {isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> :
+        !data || data.length === 0 ? (
+          <EmptyState icon={Wallet} title="No payments yet" description="Payments will appear here after you complete a booking." />
+        ) : (
+          <div className="space-y-3">
+            {data.map((p) => (
+              <Card key={p.id} className="shadow-soft"><CardContent className="flex items-center justify-between p-5">
+                <div>
+                  <div className="font-semibold">${Number(p.amount).toFixed(2)}</div>
+                  <div className="text-xs text-muted-foreground">{new Date(p.created_at).toLocaleString()} · {p.method}</div>
+                </div>
+                <Badge variant="outline">{p.status}</Badge>
+              </CardContent></Card>
+            ))}
+          </div>
+        )}
+    </div>
+  );
+}

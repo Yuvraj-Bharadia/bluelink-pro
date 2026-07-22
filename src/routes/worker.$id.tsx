@@ -1,12 +1,14 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Star, MapPin, Shield, MessageSquare, Phone, Heart, Share2, Clock, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/worker/$id")({
   component: WorkerProfile,
@@ -20,6 +22,36 @@ export const Route = createFileRoute("/worker/$id")({
 
 function WorkerProfile() {
   const { id } = Route.useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+
+  const { data: favData } = useQuery({
+    queryKey: ["fav", user?.id, id],
+    enabled: !!user,
+    queryFn: async () => (await supabase.from("favorites").select("id").eq("client_id", user!.id).eq("worker_id", id).maybeSingle()).data,
+  });
+  const isFav = !!favData;
+
+  const toggleFav = async () => {
+    if (!user) { navigate({ to: "/auth" }); return; }
+    if (isFav) await supabase.from("favorites").delete().match({ client_id: user.id, worker_id: id });
+    else await supabase.from("favorites").insert({ client_id: user.id, worker_id: id });
+    qc.invalidateQueries({ queryKey: ["fav"] });
+  };
+
+  const startMessage = async () => {
+    if (!user) { navigate({ to: "/auth" }); return; }
+    const { data: existing } = await supabase.from("conversations").select("id").eq("client_id", user.id).eq("worker_id", id).maybeSingle();
+    let convId = existing?.id;
+    if (!convId) {
+      const { data: created, error } = await supabase.from("conversations").insert({ client_id: user.id, worker_id: id }).select("id").single();
+      if (error) { toast.error(error.message); return; }
+      convId = created.id;
+    }
+    navigate({ to: "/dashboard/client/messages" });
+  };
+
   const { data, isLoading } = useQuery({
     queryKey: ["worker", id],
     queryFn: async () => {
@@ -114,12 +146,14 @@ function WorkerProfile() {
                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
                   <div className="font-display text-2xl font-bold">${worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
                 </div>
-                <Button className="w-full" size="lg">Book now</Button>
-                <Button className="w-full" size="lg" variant="outline">Send request</Button>
+                <Button className="w-full" size="lg" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
+                <Button className="w-full" size="lg" variant="outline" onClick={startMessage}>Send message</Button>
                 <div className="grid grid-cols-3 gap-2 pt-2">
-                  <Button size="icon" variant="ghost" aria-label="Message"><MessageSquare className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
                   <Button size="icon" variant="ghost" aria-label="Request call"><Phone className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Favorite"><Heart className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label="Favorite" onClick={toggleFav}>
+                    <Heart className={"size-4 " + (isFav ? "fill-destructive text-destructive" : "")} />
+                  </Button>
                 </div>
                 <Button size="sm" variant="ghost" className="w-full"><Share2 className="me-2 size-4" /> Share</Button>
               </CardContent>
