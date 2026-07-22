@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import type { Database } from "@/integrations/supabase/types";
+type BookingStatus = Database["public"]["Enums"]["booking_status"];
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/empty-state";
 import { Calendar, Loader2 } from "lucide-react";

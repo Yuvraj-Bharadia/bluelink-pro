@@ -30,7 +30,7 @@ function Requests() {
     },
   });
 
-  const transition = async (id: string, status: string, clientId: string) => {
+  const transition = async (id: string, status: "accepted" | "rejected", clientId: string) => {
     const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
     if (error) { toast.error(error.message); return; }
     await supabase.from("notifications").insert({
