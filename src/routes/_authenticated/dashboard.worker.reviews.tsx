@@ -1,0 +1,45 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { Card, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/empty-state";
+import { Star, Loader2 } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/dashboard/worker/reviews")({
+  component: Reviews,
+});
+
+function Reviews() {
+  const { user } = useAuth();
+  const { data, isLoading } = useQuery({
+    queryKey: ["worker-reviews", user?.id],
+    enabled: !!user,
+    queryFn: async () => (await supabase.from("reviews").select("*").eq("worker_id", user!.id).order("created_at", { ascending: false })).data ?? [],
+  });
+
+  if (isLoading) return <Loader2 className="mx-auto size-5 animate-spin" />;
+
+  return (
+    <div className="space-y-6">
+      <h1 className="font-display text-3xl font-bold">Reviews</h1>
+      {!data || data.length === 0 ? (
+        <EmptyState icon={Star} title="No reviews yet" description="Reviews from clients will appear here." />
+      ) : (
+        <div className="space-y-3">
+          {data.map((r) => (
+            <Card key={r.id} className="shadow-soft"><CardContent className="p-5">
+              <div className="flex items-center gap-1">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className={"size-4 " + (i < r.rating_overall ? "fill-warning text-warning" : "text-muted-foreground")} />
+                ))}
+              </div>
+              {r.comment && <p className="mt-2 text-sm">{r.comment}</p>}
+              <div className="mt-2 text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</div>
+            </CardContent></Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
