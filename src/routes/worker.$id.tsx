@@ -22,6 +22,36 @@ export const Route = createFileRoute("/worker/$id")({
 
 function WorkerProfile() {
   const { id } = Route.useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+
+  const { data: favData } = useQuery({
+    queryKey: ["fav", user?.id, id],
+    enabled: !!user,
+    queryFn: async () => (await supabase.from("favorites").select("id").eq("client_id", user!.id).eq("worker_id", id).maybeSingle()).data,
+  });
+  const isFav = !!favData;
+
+  const toggleFav = async () => {
+    if (!user) { navigate({ to: "/auth" }); return; }
+    if (isFav) await supabase.from("favorites").delete().match({ client_id: user.id, worker_id: id });
+    else await supabase.from("favorites").insert({ client_id: user.id, worker_id: id });
+    qc.invalidateQueries({ queryKey: ["fav"] });
+  };
+
+  const startMessage = async () => {
+    if (!user) { navigate({ to: "/auth" }); return; }
+    const { data: existing } = await supabase.from("conversations").select("id").eq("client_id", user.id).eq("worker_id", id).maybeSingle();
+    let convId = existing?.id;
+    if (!convId) {
+      const { data: created, error } = await supabase.from("conversations").insert({ client_id: user.id, worker_id: id }).select("id").single();
+      if (error) { toast.error(error.message); return; }
+      convId = created.id;
+    }
+    navigate({ to: "/dashboard/client/messages" });
+  };
+
   const { data, isLoading } = useQuery({
     queryKey: ["worker", id],
     queryFn: async () => {
