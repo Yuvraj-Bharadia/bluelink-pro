@@ -23,6 +23,9 @@ const WORKER_NAV = [
   { to: "/dashboard/worker/overview", label: "Overview", icon: Home },
   { to: "/dashboard/worker/requests", label: "Requests", icon: Briefcase },
   { to: "/dashboard/worker/jobs", label: "Jobs", icon: Calendar },
+  { to: "/dashboard/worker/calendar", label: "Calendar", icon: CalendarDays },
+  { to: "/dashboard/worker/availability", label: "Availability", icon: Clock },
+  { to: "/dashboard/worker/messages", label: "Messages", icon: MessageSquare },
   { to: "/dashboard/worker/earnings", label: "Earnings", icon: Wallet },
   { to: "/dashboard/worker/reviews", label: "Reviews", icon: Star },
   { to: "/dashboard/worker/analytics", label: "Analytics", icon: BarChart3 },
@@ -101,6 +104,8 @@ function DashboardLayout() {
       </aside>
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mb-4 flex justify-end md:hidden"><NotificationsBell /></div>
+          <div className="mb-4 hidden justify-end md:flex"><NotificationsBell /></div>
           <Outlet />
         </div>
       </main>

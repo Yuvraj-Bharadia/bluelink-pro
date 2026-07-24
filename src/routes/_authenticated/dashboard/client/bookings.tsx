@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/empty-state";
+import { ReviewDialog } from "@/components/review-dialog";
 import { Calendar, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -37,11 +38,15 @@ function ClientBookings() {
         .eq("client_id", user!.id)
         .order("scheduled_start", { ascending: false });
       const workerIds = Array.from(new Set((bookings ?? []).map((b) => b.worker_id)));
-      const { data: profs } = workerIds.length
-        ? await supabase.from("profiles").select("id, full_name, avatar_url").in("id", workerIds)
-        : { data: [] as { id: string; full_name: string | null; avatar_url: string | null }[] };
+      const [{ data: profs }, { data: reviews }] = await Promise.all([
+        workerIds.length
+          ? supabase.from("profiles").select("id, full_name, avatar_url").in("id", workerIds)
+          : Promise.resolve({ data: [] as { id: string; full_name: string | null; avatar_url: string | null }[] }),
+        supabase.from("reviews").select("booking_id").eq("client_id", user!.id),
+      ]);
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
-      return (bookings ?? []).map((b) => ({ ...b, worker: map.get(b.worker_id) }));
+      const reviewed = new Set((reviews ?? []).map((r) => r.booking_id));
+      return (bookings ?? []).map((b) => ({ ...b, worker: map.get(b.worker_id), reviewed: reviewed.has(b.id) }));
     },
   });
 
@@ -77,6 +82,9 @@ function ClientBookings() {
                   <Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: b.worker_id }}>View</Link></Button>
                   {(b.status === "pending" || b.status === "accepted") && (
                     <Button size="sm" variant="ghost" onClick={() => cancel(b.id)}>Cancel</Button>
+                  )}
+                  {b.status === "completed" && !b.reviewed && (
+                    <ReviewDialog bookingId={b.id} workerId={b.worker_id} onSubmitted={() => qc.invalidateQueries({ queryKey: ["client-bookings"] })} />
                   )}
                 </div>
               </CardContent>
