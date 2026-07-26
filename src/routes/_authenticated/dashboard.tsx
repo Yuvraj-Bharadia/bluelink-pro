@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays } from "lucide-react";
+import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -29,8 +29,10 @@ const WORKER_NAV = [
   { to: "/dashboard/worker/earnings", label: "Earnings", icon: Wallet },
   { to: "/dashboard/worker/reviews", label: "Reviews", icon: Star },
   { to: "/dashboard/worker/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/dashboard/worker/documents", label: "Verification", icon: ShieldCheck },
   { to: "/dashboard/worker/profile", label: "Profile", icon: User },
 ] as const;
+
 
 function DashboardLayout() {
   const { user } = useAuth();

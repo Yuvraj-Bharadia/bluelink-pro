@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/empty-state";
 import { ReviewDialog } from "@/components/review-dialog";
+import { ReportDialog } from "@/components/report-dialog";
+
 import { Calendar, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -86,6 +88,8 @@ function ClientBookings() {
                   {b.status === "completed" && !b.reviewed && (
                     <ReviewDialog bookingId={b.id} workerId={b.worker_id} onSubmitted={() => qc.invalidateQueries({ queryKey: ["client-bookings"] })} />
                   )}
+                  <ReportDialog bookingId={b.id} />
+
                 </div>
               </CardContent>
             </Card>
