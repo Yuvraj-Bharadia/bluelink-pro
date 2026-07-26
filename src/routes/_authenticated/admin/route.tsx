@@ -1,0 +1,65 @@
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { fetchUserRole, useAuth } from "@/lib/auth";
+import { Loader2, ShieldAlert, ShieldCheck, Tags, Ticket } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/admin")({
+  component: AdminLayout,
+});
+
+const NAV = [
+  { to: "/admin", label: "Verifications", icon: ShieldCheck, exact: true },
+  { to: "/admin/disputes", label: "Disputes", icon: ShieldAlert, exact: false },
+  { to: "/admin/categories", label: "Categories", icon: Tags, exact: false },
+  { to: "/admin/coupons", label: "Coupons", icon: Ticket, exact: false },
+] as const;
+
+
+function AdminLayout() {
+  const { user, loading } = useAuth();
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    if (!user) return;
+    fetchUserRole(user.id).then((r) => setAllowed(r === "admin"));
+  }, [user]);
+
+  if (loading || allowed === null) {
+    return <div className="flex min-h-screen items-center justify-center"><Loader2 className="size-6 animate-spin text-muted-foreground" /></div>;
+  }
+
+  if (!allowed) {
+    return (
+      <div className="mx-auto max-w-md px-6 py-24 text-center">
+        <h1 className="font-display text-2xl font-bold">Admins only</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Your account doesn’t have access to the admin console.</p>
+        <Link to="/" className="mt-6 inline-block text-sm font-medium text-primary">Back to BlueLink</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-secondary/30">
+      <div className="border-b bg-background">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6 lg:px-8">
+          <Link to="/" className="me-4 font-display font-bold">BlueLink <span className="text-muted-foreground">admin</span></Link>
+          {NAV.map((n) => {
+            const active = n.exact ? pathname === n.to || pathname === `${n.to}/` : pathname.startsWith(n.to);
+            const Icon = n.icon;
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                className={"flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors " + (active ? "bg-primary-soft text-primary" : "text-muted-foreground hover:bg-muted")}
+              >
+                <Icon className="size-4" /> {n.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8"><Outlet /></div>
+    </div>
+  );
+}

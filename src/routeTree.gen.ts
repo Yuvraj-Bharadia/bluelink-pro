@@ -18,7 +18,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkerIdRouteImport } from './routes/worker.$id'
 import { Route as BookWorkerIdRouteImport } from './routes/book.$workerId'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminDisputesRouteImport } from './routes/_authenticated/admin/disputes'
+import { Route as AuthenticatedAdminCouponsRouteImport } from './routes/_authenticated/admin/coupons'
+import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
 import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
 import { Route as AuthenticatedDashboardWorkerProfileRouteImport } from './routes/_authenticated/dashboard.worker.profile'
@@ -26,6 +31,7 @@ import { Route as AuthenticatedDashboardWorkerOverviewRouteImport } from './rout
 import { Route as AuthenticatedDashboardWorkerMessagesRouteImport } from './routes/_authenticated/dashboard.worker.messages'
 import { Route as AuthenticatedDashboardWorkerJobsRouteImport } from './routes/_authenticated/dashboard.worker.jobs'
 import { Route as AuthenticatedDashboardWorkerEarningsRouteImport } from './routes/_authenticated/dashboard.worker.earnings'
+import { Route as AuthenticatedDashboardWorkerDocumentsRouteImport } from './routes/_authenticated/dashboard.worker.documents'
 import { Route as AuthenticatedDashboardWorkerCalendarRouteImport } from './routes/_authenticated/dashboard.worker.calendar'
 import { Route as AuthenticatedDashboardWorkerAvailabilityRouteImport } from './routes/_authenticated/dashboard.worker.availability'
 import { Route as AuthenticatedDashboardWorkerAnalyticsRouteImport } from './routes/_authenticated/dashboard.worker.analytics'
@@ -80,11 +86,39 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardIndexRoute =
   AuthenticatedDashboardIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminDisputesRoute =
+  AuthenticatedAdminDisputesRouteImport.update({
+    id: '/disputes',
+    path: '/disputes',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminCouponsRoute =
+  AuthenticatedAdminCouponsRouteImport.update({
+    id: '/coupons',
+    path: '/coupons',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminCategoriesRoute =
+  AuthenticatedAdminCategoriesRouteImport.update({
+    id: '/categories',
+    path: '/categories',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedDashboardWorkerReviewsRoute =
   AuthenticatedDashboardWorkerReviewsRouteImport.update({
@@ -126,6 +160,12 @@ const AuthenticatedDashboardWorkerEarningsRoute =
   AuthenticatedDashboardWorkerEarningsRouteImport.update({
     id: '/worker/earnings',
     path: '/worker/earnings',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerDocumentsRoute =
+  AuthenticatedDashboardWorkerDocumentsRouteImport.update({
+    id: '/worker/documents',
+    path: '/worker/documents',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardWorkerCalendarRoute =
@@ -189,9 +229,14 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
+  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
+  '/admin/disputes': typeof AuthenticatedAdminDisputesRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/client/bookings': typeof AuthenticatedDashboardClientBookingsRoute
   '/dashboard/client/favorites': typeof AuthenticatedDashboardClientFavoritesRoute
@@ -202,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
   '/dashboard/worker/calendar': typeof AuthenticatedDashboardWorkerCalendarRoute
+  '/dashboard/worker/documents': typeof AuthenticatedDashboardWorkerDocumentsRoute
   '/dashboard/worker/earnings': typeof AuthenticatedDashboardWorkerEarningsRoute
   '/dashboard/worker/jobs': typeof AuthenticatedDashboardWorkerJobsRoute
   '/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -218,6 +264,10 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
+  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
+  '/admin/disputes': typeof AuthenticatedAdminDisputesRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/client/bookings': typeof AuthenticatedDashboardClientBookingsRoute
   '/dashboard/client/favorites': typeof AuthenticatedDashboardClientFavoritesRoute
@@ -228,6 +278,7 @@ export interface FileRoutesByTo {
   '/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
   '/dashboard/worker/calendar': typeof AuthenticatedDashboardWorkerCalendarRoute
+  '/dashboard/worker/documents': typeof AuthenticatedDashboardWorkerDocumentsRoute
   '/dashboard/worker/earnings': typeof AuthenticatedDashboardWorkerEarningsRoute
   '/dashboard/worker/jobs': typeof AuthenticatedDashboardWorkerJobsRoute
   '/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -244,9 +295,14 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
+  '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/_authenticated/admin/coupons': typeof AuthenticatedAdminCouponsRoute
+  '/_authenticated/admin/disputes': typeof AuthenticatedAdminDisputesRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/client/bookings': typeof AuthenticatedDashboardClientBookingsRoute
   '/_authenticated/dashboard/client/favorites': typeof AuthenticatedDashboardClientFavoritesRoute
@@ -257,6 +313,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/_authenticated/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
   '/_authenticated/dashboard/worker/calendar': typeof AuthenticatedDashboardWorkerCalendarRoute
+  '/_authenticated/dashboard/worker/documents': typeof AuthenticatedDashboardWorkerDocumentsRoute
   '/_authenticated/dashboard/worker/earnings': typeof AuthenticatedDashboardWorkerEarningsRoute
   '/_authenticated/dashboard/worker/jobs': typeof AuthenticatedDashboardWorkerJobsRoute
   '/_authenticated/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -273,9 +330,14 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/search'
+    | '/admin'
     | '/dashboard'
     | '/book/$workerId'
     | '/worker/$id'
+    | '/admin/categories'
+    | '/admin/coupons'
+    | '/admin/disputes'
+    | '/admin/'
     | '/dashboard/'
     | '/dashboard/client/bookings'
     | '/dashboard/client/favorites'
@@ -286,6 +348,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/analytics'
     | '/dashboard/worker/availability'
     | '/dashboard/worker/calendar'
+    | '/dashboard/worker/documents'
     | '/dashboard/worker/earnings'
     | '/dashboard/worker/jobs'
     | '/dashboard/worker/messages'
@@ -302,6 +365,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/book/$workerId'
     | '/worker/$id'
+    | '/admin/categories'
+    | '/admin/coupons'
+    | '/admin/disputes'
+    | '/admin'
     | '/dashboard'
     | '/dashboard/client/bookings'
     | '/dashboard/client/favorites'
@@ -312,6 +379,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/analytics'
     | '/dashboard/worker/availability'
     | '/dashboard/worker/calendar'
+    | '/dashboard/worker/documents'
     | '/dashboard/worker/earnings'
     | '/dashboard/worker/jobs'
     | '/dashboard/worker/messages'
@@ -327,9 +395,14 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/search'
+    | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/book/$workerId'
     | '/worker/$id'
+    | '/_authenticated/admin/categories'
+    | '/_authenticated/admin/coupons'
+    | '/_authenticated/admin/disputes'
+    | '/_authenticated/admin/'
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/client/bookings'
     | '/_authenticated/dashboard/client/favorites'
@@ -340,6 +413,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/worker/analytics'
     | '/_authenticated/dashboard/worker/availability'
     | '/_authenticated/dashboard/worker/calendar'
+    | '/_authenticated/dashboard/worker/documents'
     | '/_authenticated/dashboard/worker/earnings'
     | '/_authenticated/dashboard/worker/jobs'
     | '/_authenticated/dashboard/worker/messages'
@@ -425,12 +499,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard/': {
       id: '/_authenticated/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/disputes': {
+      id: '/_authenticated/admin/disputes'
+      path: '/disputes'
+      fullPath: '/admin/disputes'
+      preLoaderRoute: typeof AuthenticatedAdminDisputesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/coupons': {
+      id: '/_authenticated/admin/coupons'
+      path: '/coupons'
+      fullPath: '/admin/coupons'
+      preLoaderRoute: typeof AuthenticatedAdminCouponsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/categories': {
+      id: '/_authenticated/admin/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/dashboard/worker/reviews': {
       id: '/_authenticated/dashboard/worker/reviews'
@@ -479,6 +588,13 @@ declare module '@tanstack/react-router' {
       path: '/worker/earnings'
       fullPath: '/dashboard/worker/earnings'
       preLoaderRoute: typeof AuthenticatedDashboardWorkerEarningsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/documents': {
+      id: '/_authenticated/dashboard/worker/documents'
+      path: '/worker/documents'
+      fullPath: '/dashboard/worker/documents'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerDocumentsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/worker/calendar': {
@@ -547,6 +663,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
+  AuthenticatedAdminCouponsRoute: typeof AuthenticatedAdminCouponsRoute
+  AuthenticatedAdminDisputesRoute: typeof AuthenticatedAdminDisputesRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
+    AuthenticatedAdminCouponsRoute: AuthenticatedAdminCouponsRoute,
+    AuthenticatedAdminDisputesRoute: AuthenticatedAdminDisputesRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
   AuthenticatedDashboardClientBookingsRoute: typeof AuthenticatedDashboardClientBookingsRoute
@@ -558,6 +694,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardWorkerAnalyticsRoute: typeof AuthenticatedDashboardWorkerAnalyticsRoute
   AuthenticatedDashboardWorkerAvailabilityRoute: typeof AuthenticatedDashboardWorkerAvailabilityRoute
   AuthenticatedDashboardWorkerCalendarRoute: typeof AuthenticatedDashboardWorkerCalendarRoute
+  AuthenticatedDashboardWorkerDocumentsRoute: typeof AuthenticatedDashboardWorkerDocumentsRoute
   AuthenticatedDashboardWorkerEarningsRoute: typeof AuthenticatedDashboardWorkerEarningsRoute
   AuthenticatedDashboardWorkerJobsRoute: typeof AuthenticatedDashboardWorkerJobsRoute
   AuthenticatedDashboardWorkerMessagesRoute: typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -588,6 +725,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardWorkerAvailabilityRoute,
     AuthenticatedDashboardWorkerCalendarRoute:
       AuthenticatedDashboardWorkerCalendarRoute,
+    AuthenticatedDashboardWorkerDocumentsRoute:
+      AuthenticatedDashboardWorkerDocumentsRoute,
     AuthenticatedDashboardWorkerEarningsRoute:
       AuthenticatedDashboardWorkerEarningsRoute,
     AuthenticatedDashboardWorkerJobsRoute:
@@ -610,10 +749,12 @@ const AuthenticatedDashboardRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
 }
 
