@@ -18,6 +18,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkerIdRouteImport } from './routes/worker.$id'
 import { Route as BookWorkerIdRouteImport } from './routes/book.$workerId'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
 import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
@@ -79,6 +80,11 @@ const BookWorkerIdRoute = BookWorkerIdRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardIndexRoute =
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/admin': typeof AuthenticatedAdminRouteRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
@@ -224,6 +231,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/admin': typeof AuthenticatedAdminRouteRoute
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
@@ -253,6 +261,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
@@ -283,6 +292,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/search'
+    | '/admin'
     | '/dashboard'
     | '/book/$workerId'
     | '/worker/$id'
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/search'
+    | '/admin'
     | '/book/$workerId'
     | '/worker/$id'
     | '/dashboard'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/search'
+    | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/book/$workerId'
     | '/worker/$id'
@@ -436,6 +448,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard/': {
@@ -633,10 +652,12 @@ const AuthenticatedDashboardRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
 }
 

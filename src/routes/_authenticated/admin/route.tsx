@@ -9,10 +9,11 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const NAV = [
   { to: "/admin", label: "Verifications", icon: ShieldCheck, exact: true },
-  { to: "/admin/disputes", label: "Disputes", icon: ShieldAlert },
-  { to: "/admin/categories", label: "Categories", icon: Tags },
-  { to: "/admin/coupons", label: "Coupons", icon: Ticket },
+  { to: "/admin/disputes", label: "Disputes", icon: ShieldAlert, exact: false },
+  { to: "/admin/categories", label: "Categories", icon: Tags, exact: false },
+  { to: "/admin/coupons", label: "Coupons", icon: Ticket, exact: false },
 ] as const;
+
 
 function AdminLayout() {
   const { user, loading } = useAuth();
