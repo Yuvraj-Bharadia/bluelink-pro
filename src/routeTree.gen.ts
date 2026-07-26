@@ -26,6 +26,7 @@ import { Route as AuthenticatedDashboardWorkerOverviewRouteImport } from './rout
 import { Route as AuthenticatedDashboardWorkerMessagesRouteImport } from './routes/_authenticated/dashboard.worker.messages'
 import { Route as AuthenticatedDashboardWorkerJobsRouteImport } from './routes/_authenticated/dashboard.worker.jobs'
 import { Route as AuthenticatedDashboardWorkerEarningsRouteImport } from './routes/_authenticated/dashboard.worker.earnings'
+import { Route as AuthenticatedDashboardWorkerDocumentsRouteImport } from './routes/_authenticated/dashboard.worker.documents'
 import { Route as AuthenticatedDashboardWorkerCalendarRouteImport } from './routes/_authenticated/dashboard.worker.calendar'
 import { Route as AuthenticatedDashboardWorkerAvailabilityRouteImport } from './routes/_authenticated/dashboard.worker.availability'
 import { Route as AuthenticatedDashboardWorkerAnalyticsRouteImport } from './routes/_authenticated/dashboard.worker.analytics'
@@ -128,6 +129,12 @@ const AuthenticatedDashboardWorkerEarningsRoute =
     path: '/worker/earnings',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardWorkerDocumentsRoute =
+  AuthenticatedDashboardWorkerDocumentsRouteImport.update({
+    id: '/worker/documents',
+    path: '/worker/documents',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardWorkerCalendarRoute =
   AuthenticatedDashboardWorkerCalendarRouteImport.update({
     id: '/worker/calendar',
@@ -202,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
   '/dashboard/worker/calendar': typeof AuthenticatedDashboardWorkerCalendarRoute
+  '/dashboard/worker/documents': typeof AuthenticatedDashboardWorkerDocumentsRoute
   '/dashboard/worker/earnings': typeof AuthenticatedDashboardWorkerEarningsRoute
   '/dashboard/worker/jobs': typeof AuthenticatedDashboardWorkerJobsRoute
   '/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -228,6 +236,7 @@ export interface FileRoutesByTo {
   '/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
   '/dashboard/worker/calendar': typeof AuthenticatedDashboardWorkerCalendarRoute
+  '/dashboard/worker/documents': typeof AuthenticatedDashboardWorkerDocumentsRoute
   '/dashboard/worker/earnings': typeof AuthenticatedDashboardWorkerEarningsRoute
   '/dashboard/worker/jobs': typeof AuthenticatedDashboardWorkerJobsRoute
   '/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -257,6 +266,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/_authenticated/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
   '/_authenticated/dashboard/worker/calendar': typeof AuthenticatedDashboardWorkerCalendarRoute
+  '/_authenticated/dashboard/worker/documents': typeof AuthenticatedDashboardWorkerDocumentsRoute
   '/_authenticated/dashboard/worker/earnings': typeof AuthenticatedDashboardWorkerEarningsRoute
   '/_authenticated/dashboard/worker/jobs': typeof AuthenticatedDashboardWorkerJobsRoute
   '/_authenticated/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -286,6 +296,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/analytics'
     | '/dashboard/worker/availability'
     | '/dashboard/worker/calendar'
+    | '/dashboard/worker/documents'
     | '/dashboard/worker/earnings'
     | '/dashboard/worker/jobs'
     | '/dashboard/worker/messages'
@@ -312,6 +323,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/analytics'
     | '/dashboard/worker/availability'
     | '/dashboard/worker/calendar'
+    | '/dashboard/worker/documents'
     | '/dashboard/worker/earnings'
     | '/dashboard/worker/jobs'
     | '/dashboard/worker/messages'
@@ -340,6 +352,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/worker/analytics'
     | '/_authenticated/dashboard/worker/availability'
     | '/_authenticated/dashboard/worker/calendar'
+    | '/_authenticated/dashboard/worker/documents'
     | '/_authenticated/dashboard/worker/earnings'
     | '/_authenticated/dashboard/worker/jobs'
     | '/_authenticated/dashboard/worker/messages'
@@ -481,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardWorkerEarningsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/worker/documents': {
+      id: '/_authenticated/dashboard/worker/documents'
+      path: '/worker/documents'
+      fullPath: '/dashboard/worker/documents'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerDocumentsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/worker/calendar': {
       id: '/_authenticated/dashboard/worker/calendar'
       path: '/worker/calendar'
@@ -558,6 +578,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardWorkerAnalyticsRoute: typeof AuthenticatedDashboardWorkerAnalyticsRoute
   AuthenticatedDashboardWorkerAvailabilityRoute: typeof AuthenticatedDashboardWorkerAvailabilityRoute
   AuthenticatedDashboardWorkerCalendarRoute: typeof AuthenticatedDashboardWorkerCalendarRoute
+  AuthenticatedDashboardWorkerDocumentsRoute: typeof AuthenticatedDashboardWorkerDocumentsRoute
   AuthenticatedDashboardWorkerEarningsRoute: typeof AuthenticatedDashboardWorkerEarningsRoute
   AuthenticatedDashboardWorkerJobsRoute: typeof AuthenticatedDashboardWorkerJobsRoute
   AuthenticatedDashboardWorkerMessagesRoute: typeof AuthenticatedDashboardWorkerMessagesRoute
@@ -588,6 +609,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardWorkerAvailabilityRoute,
     AuthenticatedDashboardWorkerCalendarRoute:
       AuthenticatedDashboardWorkerCalendarRoute,
+    AuthenticatedDashboardWorkerDocumentsRoute:
+      AuthenticatedDashboardWorkerDocumentsRoute,
     AuthenticatedDashboardWorkerEarningsRoute:
       AuthenticatedDashboardWorkerEarningsRoute,
     AuthenticatedDashboardWorkerJobsRoute:
