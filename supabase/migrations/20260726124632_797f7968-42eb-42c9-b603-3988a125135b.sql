@@ -1,0 +1,1 @@
+CREATE POLICY "docs admin read" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'worker-documents' AND public.is_admin(auth.uid()));
