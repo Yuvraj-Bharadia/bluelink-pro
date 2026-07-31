@@ -5,6 +5,7 @@ import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardLayout,
