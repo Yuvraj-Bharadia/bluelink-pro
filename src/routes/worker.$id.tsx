@@ -62,12 +62,28 @@ function WorkerProfile() {
         .maybeSingle();
       if (error) throw error;
       if (!worker) throw notFound();
-      const [{ data: profile }, { data: reviews }, { data: portfolio }] = await Promise.all([
+      const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }] = await Promise.all([
         supabase.from("profiles").select("full_name, avatar_url").eq("id", id).maybeSingle(),
-        supabase.from("reviews").select("*").eq("worker_id", id).limit(10),
-        supabase.from("portfolio_items").select("*").eq("worker_id", id).limit(12),
+        supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(10),
+        supabase.from("portfolio_items").select("*").eq("worker_id", id).order("sort_order").limit(12),
+        supabase.from("worker_categories").select("category_id").eq("worker_id", id),
+        supabase.from("worker_skills").select("skill_id").eq("worker_id", id),
       ]);
-      return { worker, profile, reviews: reviews ?? [], portfolio: portfolio ?? [] };
+      const catIds = (wcats ?? []).map((c) => c.category_id);
+      const skillIds = (wskills ?? []).map((s) => s.skill_id);
+      const [{ data: cats }, { data: skills }] = await Promise.all([
+        catIds.length ? supabase.from("categories").select("id, name").in("id", catIds) : Promise.resolve({ data: [] as { id: string; name: string }[] }),
+        skillIds.length ? supabase.from("skills").select("id, name").in("id", skillIds) : Promise.resolve({ data: [] as { id: string; name: string }[] }),
+      ]);
+      const gallery = await Promise.all(
+        (portfolio ?? []).map(async (p) => {
+          if (/^https?:\/\//.test(p.image_url)) return { ...p, src: p.image_url };
+          const { data: signed } = await supabase.storage.from("portfolio").createSignedUrl(p.image_url, 3600);
+          return { ...p, src: signed?.signedUrl ?? null };
+        }),
+      );
+      return { worker, profile, reviews: reviews ?? [], portfolio: gallery, cats: cats ?? [], skills: skills ?? [] };
+
     },
   });
 
