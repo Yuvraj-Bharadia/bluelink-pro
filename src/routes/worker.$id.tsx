@@ -140,18 +140,72 @@ function WorkerProfile() {
                 </CardContent></Card>
               </TabsContent>
               <TabsContent value="services" className="mt-4">
-                <Card><CardContent className="p-6 text-sm text-muted-foreground">Service catalog coming soon.</CardContent></Card>
+                <Card><CardContent className="p-6">
+                  {cats.length === 0 && skills.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">This worker hasn't listed services yet.</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {cats.length > 0 && (
+                        <div>
+                          <div className="text-xs uppercase tracking-wide text-muted-foreground">Trades</div>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {cats.map((c) => <Badge key={c.id} variant="secondary">{c.name}</Badge>)}
+                          </div>
+                        </div>
+                      )}
+                      {skills.length > 0 && (
+                        <div>
+                          <div className="text-xs uppercase tracking-wide text-muted-foreground">Skills</div>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {skills.map((s) => <Badge key={s.id} variant="outline">{s.name}</Badge>)}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </CardContent></Card>
               </TabsContent>
               <TabsContent value="portfolio" className="mt-4">
-                <Card><CardContent className="p-6 text-sm text-muted-foreground">
-                  {portfolio.length === 0 ? "No portfolio items yet." : `${portfolio.length} items`}
+                <Card><CardContent className="p-6">
+                  {portfolio.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">No portfolio items yet.</p>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {portfolio.map((p) => (
+                        <figure key={p.id} className="overflow-hidden rounded-xl border">
+                          {p.src ? (
+                            <img src={p.src} alt={p.caption ?? "Portfolio work sample"} loading="lazy" className="aspect-square w-full object-cover" />
+                          ) : (
+                            <div className="aspect-square w-full bg-muted" />
+                          )}
+                          {p.caption && <figcaption className="p-2 text-xs text-muted-foreground">{p.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                 </CardContent></Card>
               </TabsContent>
               <TabsContent value="reviews" className="mt-4">
-                <Card><CardContent className="p-6 text-sm text-muted-foreground">
-                  {reviews.length === 0 ? "No reviews yet." : `${reviews.length} reviews`}
+                <Card><CardContent className="space-y-4 p-6">
+                  {reviews.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">No reviews yet.</p>
+                  ) : reviews.map((r) => (
+                    <div key={r.id} className="border-b pb-4 last:border-0 last:pb-0">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-0.5">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star key={i} className={"size-3.5 " + (i < r.rating_overall ? "fill-warning text-warning" : "text-muted-foreground/40")} />
+                          ))}
+                        </div>
+                        <span className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</span>
+                      </div>
+                      {r.comment && <p className="mt-2 text-sm text-muted-foreground">{r.comment}</p>}
+                      {r.worker_reply && <p className="mt-2 rounded-lg bg-muted p-3 text-sm"><span className="font-medium">Reply:</span> {r.worker_reply}</p>}
+                    </div>
+                  ))}
                 </CardContent></Card>
               </TabsContent>
+
             </Tabs>
           </div>
 
