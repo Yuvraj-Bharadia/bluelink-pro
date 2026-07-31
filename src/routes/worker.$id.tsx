@@ -11,7 +11,18 @@ import { Star, MapPin, Shield, MessageSquare, Phone, Heart, Share2, Clock, Loade
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/worker/$id")({
+  head: () => ({
+    meta: [
+      { title: "Worker profile — BlueLink" },
+      { name: "description", content: "View ratings, verified credentials, portfolio and availability, then book this pro on BlueLink." },
+      { property: "og:title", content: "Worker profile — BlueLink" },
+      { property: "og:description", content: "Ratings, credentials, portfolio and booking for this BlueLink pro." },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: WorkerProfile,
+
   errorComponent: () => (
     <div className="p-12 text-center text-muted-foreground">Couldn't load this worker.</div>
   ),
