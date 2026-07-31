@@ -37,12 +37,14 @@ const WORKER_NAV = [
 function DashboardLayout() {
   const { user } = useAuth();
   const [role, setRole] = useState<AppRole | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     if (!user) return;
+    supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }).then(({ data }) => setIsAdmin(!!data));
     fetchUserRole(user.id).then((r) => {
       setRole(r);
       setLoaded(true);
@@ -52,6 +54,7 @@ function DashboardLayout() {
       }
     });
   }, [user, navigate, pathname]);
+
 
   if (!loaded || !role) {
     return (
