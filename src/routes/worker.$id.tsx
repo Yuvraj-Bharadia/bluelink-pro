@@ -63,6 +63,28 @@ function WorkerProfile() {
     navigate({ to: "/dashboard/client/messages" });
   };
 
+  const requestCall = async () => {
+    if (!user) { navigate({ to: "/auth" }); return; }
+    const { data: conv } = await supabase.from("conversations").select("id").eq("client_id", user.id).eq("worker_id", id).maybeSingle();
+    const { error } = await supabase.from("call_requests").insert({ requested_by: user.id, conversation_id: conv?.id ?? null });
+    if (error) { toast.error(error.message); return; }
+    await supabase.from("notifications").insert({
+      user_id: id, type: "call_request", title: "Call requested", body: "A client would like to speak with you.",
+    });
+    toast.success("Call request sent");
+  };
+
+  const share = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: "BlueLink worker", url }); return; } catch { /* cancelled */ }
+    }
+    await navigator.clipboard.writeText(url);
+    toast.success("Link copied");
+  };
+
+
+
   const { data, isLoading } = useQuery({
     queryKey: ["worker", id],
     queryFn: async () => {
