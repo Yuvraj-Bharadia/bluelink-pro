@@ -49,8 +49,10 @@ function SearchPage() {
   const { q, category, verified, sort } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
 
-  const setParam = (patch: Partial<{ q: string; category?: string; verified: boolean; sort: "rating" | "price_low" | "price_high" }>) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }) });
+  type SearchParams = z.infer<typeof searchSchema>;
+  const setParam = (patch: Partial<SearchParams>) =>
+    navigate({ search: (prev: SearchParams) => ({ ...prev, ...patch }) });
+
 
   const { data: categories } = useQuery({
     queryKey: ["categories"],
