@@ -95,6 +95,14 @@ function DashboardLayout() {
           })}
         </nav>
         <div className="border-t p-3">
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            >
+              <ShieldCheck className="size-4" /> Admin console
+            </Link>
+          )}
           <Button
             variant="ghost"
             className="w-full justify-start"
@@ -109,8 +117,8 @@ function DashboardLayout() {
       </aside>
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-4 flex justify-end md:hidden"><NotificationsBell /></div>
-          <div className="mb-4 hidden justify-end md:flex"><NotificationsBell /></div>
+          <div className="mb-4 flex items-center justify-end gap-1"><ThemeToggle /><NotificationsBell /></div>
+
           <Outlet />
         </div>
       </main>
