@@ -94,7 +94,7 @@ function WorkerProfile() {
     </div>
   );
   if (!data) return null;
-  const { worker, profile, reviews, portfolio } = data;
+  const { worker, profile, reviews, portfolio, cats, skills } = data;
 
   return (
     <div className="min-h-screen bg-background">
