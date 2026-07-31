@@ -231,12 +231,13 @@ function WorkerProfile() {
                 <Button className="w-full" size="lg" variant="outline" onClick={startMessage}>Send message</Button>
                 <div className="grid grid-cols-3 gap-2 pt-2">
                   <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Request call"><Phone className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label="Request call" onClick={requestCall}><Phone className="size-4" /></Button>
                   <Button size="icon" variant="ghost" aria-label="Favorite" onClick={toggleFav}>
                     <Heart className={"size-4 " + (isFav ? "fill-destructive text-destructive" : "")} />
                   </Button>
                 </div>
-                <Button size="sm" variant="ghost" className="w-full"><Share2 className="me-2 size-4" /> Share</Button>
+                <Button size="sm" variant="ghost" className="w-full" onClick={share}><Share2 className="me-2 size-4" /> Share</Button>
+
               </CardContent>
             </Card>
           </aside>
