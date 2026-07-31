@@ -7,13 +7,16 @@ import { SiteHeader } from "@/components/site-header";
 import { EmptyState } from "@/components/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Search as SearchIcon, MapPin, Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const searchSchema = z.object({
   q: fallback(z.string(), "").default(""),
   category: fallback(z.string().optional(), undefined).optional(),
+  verified: fallback(z.boolean(), false).default(false),
+  sort: fallback(z.enum(["rating", "price_low", "price_high"]), "rating").default("rating"),
 });
 
 export const Route = createFileRoute("/search")({
@@ -21,9 +24,11 @@ export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "Browse workers — BlueLink" },
-      { name: "description", content: "Search verified workers on BlueLink by trade, rating, and location." },
+      { name: "description", content: "Search verified workers on BlueLink by trade, rating, and price." },
       { property: "og:title", content: "Browse workers — BlueLink" },
       { property: "og:description", content: "Search verified workers on BlueLink." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SearchPage,
@@ -41,30 +46,57 @@ type WorkerRow = {
 };
 
 function SearchPage() {
-  const { q, category } = Route.useSearch();
+  const { q, category, verified, sort } = Route.useSearch();
+  const navigate = useNavigate({ from: "/search" });
+
+  type SearchParams = z.infer<typeof searchSchema>;
+  const setParam = (patch: Partial<SearchParams>) =>
+    navigate({ search: (prev: SearchParams) => ({ ...prev, ...patch }) });
+
+
+  const { data: categories } = useQuery({
+    queryKey: ["categories"],
+    queryFn: async () => (await supabase.from("categories").select("id, name, slug").order("sort_order")).data ?? [],
+  });
 
   const { data: workers, isLoading } = useQuery({
-    queryKey: ["workers-search", q, category],
+    queryKey: ["workers-search", q, category, verified, sort],
     queryFn: async (): Promise<WorkerRow[]> => {
+      let limitIds: string[] | null = null;
+      if (category) {
+        const cat = (categories ?? []).find((c) => c.slug === category);
+        if (!cat) return [];
+        const { data: wc } = await supabase.from("worker_categories").select("worker_id").eq("category_id", cat.id);
+        limitIds = (wc ?? []).map((r) => r.worker_id);
+        if (limitIds.length === 0) return [];
+      }
+
       let query = supabase
         .from("workers")
         .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status")
-        .limit(24);
-      if (q) query = query.ilike("bio", `%${q}%`);
+        .limit(48);
+      if (verified) query = query.eq("verification_status", "verified");
+      if (limitIds) query = query.in("user_id", limitIds);
+      if (sort === "rating") query = query.order("rating_avg", { ascending: false });
+      else query = query.order("hourly_rate", { ascending: sort === "price_low", nullsFirst: false });
+
       const { data: ws } = await query;
       if (!ws || ws.length === 0) return [];
       const ids = ws.map((w) => w.user_id);
-      const { data: profs } = await supabase
-        .from("profiles")
-        .select("id, full_name, avatar_url")
-        .in("id", ids);
+      const { data: profs } = await supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids);
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
-      return ws.map((w) => ({
+      const rows = ws.map((w) => ({
         ...w,
         full_name: map.get(w.user_id)?.full_name ?? null,
         avatar_url: map.get(w.user_id)?.avatar_url ?? null,
       }));
+      if (!q) return rows;
+      const needle = q.toLowerCase();
+      return rows.filter(
+        (r) => (r.bio ?? "").toLowerCase().includes(needle) || (r.full_name ?? "").toLowerCase().includes(needle),
+      );
     },
+    enabled: !category || !!categories,
   });
 
   return (
@@ -78,10 +110,30 @@ function SearchPage() {
               {q ? <>Results for "<span className="font-medium text-foreground">{q}</span>"</> : "Browse verified pros near you."}
             </p>
           </div>
-          <form className="flex w-full max-w-md items-center gap-2 rounded-xl border bg-card p-1.5 shadow-soft sm:w-auto">
+          <form
+            className="flex w-full max-w-md items-center gap-2 rounded-xl border bg-card p-1.5 shadow-soft sm:w-auto"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const value = new FormData(e.currentTarget).get("q");
+              setParam({ q: typeof value === "string" ? value : "" });
+            }}
+          >
             <SearchIcon className="ms-2 size-4 text-muted-foreground" />
             <Input name="q" defaultValue={q} placeholder="Search skills, keywords…" className="border-0 shadow-none focus-visible:ring-0" />
+            <Button type="submit" size="sm">Search</Button>
           </form>
+        </div>
+
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <Chip active={!category} onClick={() => setParam({ category: undefined })}>All trades</Chip>
+          {(categories ?? []).map((c) => (
+            <Chip key={c.id} active={category === c.slug} onClick={() => setParam({ category: c.slug })}>{c.name}</Chip>
+          ))}
+          <span className="mx-2 h-5 w-px bg-border" />
+          <Chip active={verified} onClick={() => setParam({ verified: !verified })}>Verified only</Chip>
+          <Chip active={sort === "rating"} onClick={() => setParam({ sort: "rating" })}>Top rated</Chip>
+          <Chip active={sort === "price_low"} onClick={() => setParam({ sort: "price_low" })}>Price ↑</Chip>
+          <Chip active={sort === "price_high"} onClick={() => setParam({ sort: "price_high" })}>Price ↓</Chip>
         </div>
 
         {isLoading ? (
@@ -146,5 +198,20 @@ function SearchPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={
+        "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors " +
+        (active ? "border-primary bg-primary-soft text-primary" : "text-muted-foreground hover:bg-muted")
+      }
+    >
+      {children}
+    </button>
   );
 }

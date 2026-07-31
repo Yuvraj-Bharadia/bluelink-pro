@@ -11,7 +11,18 @@ import { Star, MapPin, Shield, MessageSquare, Phone, Heart, Share2, Clock, Loade
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/worker/$id")({
+  head: () => ({
+    meta: [
+      { title: "Worker profile — BlueLink" },
+      { name: "description", content: "View ratings, verified credentials, portfolio and availability, then book this pro on BlueLink." },
+      { property: "og:title", content: "Worker profile — BlueLink" },
+      { property: "og:description", content: "Ratings, credentials, portfolio and booking for this BlueLink pro." },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: WorkerProfile,
+
   errorComponent: () => (
     <div className="p-12 text-center text-muted-foreground">Couldn't load this worker.</div>
   ),
@@ -52,6 +63,28 @@ function WorkerProfile() {
     navigate({ to: "/dashboard/client/messages" });
   };
 
+  const requestCall = async () => {
+    if (!user) { navigate({ to: "/auth" }); return; }
+    const { data: conv } = await supabase.from("conversations").select("id").eq("client_id", user.id).eq("worker_id", id).maybeSingle();
+    const { error } = await supabase.from("call_requests").insert({ requested_by: user.id, conversation_id: conv?.id ?? null });
+    if (error) { toast.error(error.message); return; }
+    await supabase.from("notifications").insert({
+      user_id: id, type: "call_request", title: "Call requested", body: "A client would like to speak with you.",
+    });
+    toast.success("Call request sent");
+  };
+
+  const share = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: "BlueLink worker", url }); return; } catch { /* cancelled */ }
+    }
+    await navigator.clipboard.writeText(url);
+    toast.success("Link copied");
+  };
+
+
+
   const { data, isLoading } = useQuery({
     queryKey: ["worker", id],
     queryFn: async () => {
@@ -62,12 +95,28 @@ function WorkerProfile() {
         .maybeSingle();
       if (error) throw error;
       if (!worker) throw notFound();
-      const [{ data: profile }, { data: reviews }, { data: portfolio }] = await Promise.all([
+      const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }] = await Promise.all([
         supabase.from("profiles").select("full_name, avatar_url").eq("id", id).maybeSingle(),
-        supabase.from("reviews").select("*").eq("worker_id", id).limit(10),
-        supabase.from("portfolio_items").select("*").eq("worker_id", id).limit(12),
+        supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(10),
+        supabase.from("portfolio_items").select("*").eq("worker_id", id).order("sort_order").limit(12),
+        supabase.from("worker_categories").select("category_id").eq("worker_id", id),
+        supabase.from("worker_skills").select("skill_id").eq("worker_id", id),
       ]);
-      return { worker, profile, reviews: reviews ?? [], portfolio: portfolio ?? [] };
+      const catIds = (wcats ?? []).map((c) => c.category_id);
+      const skillIds = (wskills ?? []).map((s) => s.skill_id);
+      const [{ data: cats }, { data: skills }] = await Promise.all([
+        catIds.length ? supabase.from("categories").select("id, name").in("id", catIds) : Promise.resolve({ data: [] as { id: string; name: string }[] }),
+        skillIds.length ? supabase.from("skills").select("id, name").in("id", skillIds) : Promise.resolve({ data: [] as { id: string; name: string }[] }),
+      ]);
+      const gallery = await Promise.all(
+        (portfolio ?? []).map(async (p) => {
+          if (/^https?:\/\//.test(p.image_url)) return { ...p, src: p.image_url };
+          const { data: signed } = await supabase.storage.from("portfolio").createSignedUrl(p.image_url, 3600);
+          return { ...p, src: signed?.signedUrl ?? null };
+        }),
+      );
+      return { worker, profile, reviews: reviews ?? [], portfolio: gallery, cats: cats ?? [], skills: skills ?? [] };
+
     },
   });
 
@@ -78,7 +127,7 @@ function WorkerProfile() {
     </div>
   );
   if (!data) return null;
-  const { worker, profile, reviews, portfolio } = data;
+  const { worker, profile, reviews, portfolio, cats, skills } = data;
 
   return (
     <div className="min-h-screen bg-background">
@@ -124,18 +173,72 @@ function WorkerProfile() {
                 </CardContent></Card>
               </TabsContent>
               <TabsContent value="services" className="mt-4">
-                <Card><CardContent className="p-6 text-sm text-muted-foreground">Service catalog coming soon.</CardContent></Card>
+                <Card><CardContent className="p-6">
+                  {cats.length === 0 && skills.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">This worker hasn't listed services yet.</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {cats.length > 0 && (
+                        <div>
+                          <div className="text-xs uppercase tracking-wide text-muted-foreground">Trades</div>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {cats.map((c) => <Badge key={c.id} variant="secondary">{c.name}</Badge>)}
+                          </div>
+                        </div>
+                      )}
+                      {skills.length > 0 && (
+                        <div>
+                          <div className="text-xs uppercase tracking-wide text-muted-foreground">Skills</div>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {skills.map((s) => <Badge key={s.id} variant="outline">{s.name}</Badge>)}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </CardContent></Card>
               </TabsContent>
               <TabsContent value="portfolio" className="mt-4">
-                <Card><CardContent className="p-6 text-sm text-muted-foreground">
-                  {portfolio.length === 0 ? "No portfolio items yet." : `${portfolio.length} items`}
+                <Card><CardContent className="p-6">
+                  {portfolio.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">No portfolio items yet.</p>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {portfolio.map((p) => (
+                        <figure key={p.id} className="overflow-hidden rounded-xl border">
+                          {p.src ? (
+                            <img src={p.src} alt={p.caption ?? "Portfolio work sample"} loading="lazy" className="aspect-square w-full object-cover" />
+                          ) : (
+                            <div className="aspect-square w-full bg-muted" />
+                          )}
+                          {p.caption && <figcaption className="p-2 text-xs text-muted-foreground">{p.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                 </CardContent></Card>
               </TabsContent>
               <TabsContent value="reviews" className="mt-4">
-                <Card><CardContent className="p-6 text-sm text-muted-foreground">
-                  {reviews.length === 0 ? "No reviews yet." : `${reviews.length} reviews`}
+                <Card><CardContent className="space-y-4 p-6">
+                  {reviews.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">No reviews yet.</p>
+                  ) : reviews.map((r) => (
+                    <div key={r.id} className="border-b pb-4 last:border-0 last:pb-0">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-0.5">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star key={i} className={"size-3.5 " + (i < r.rating_overall ? "fill-warning text-warning" : "text-muted-foreground/40")} />
+                          ))}
+                        </div>
+                        <span className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</span>
+                      </div>
+                      {r.comment && <p className="mt-2 text-sm text-muted-foreground">{r.comment}</p>}
+                      {r.worker_reply && <p className="mt-2 rounded-lg bg-muted p-3 text-sm"><span className="font-medium">Reply:</span> {r.worker_reply}</p>}
+                    </div>
+                  ))}
                 </CardContent></Card>
               </TabsContent>
+
             </Tabs>
           </div>
 
@@ -150,12 +253,13 @@ function WorkerProfile() {
                 <Button className="w-full" size="lg" variant="outline" onClick={startMessage}>Send message</Button>
                 <div className="grid grid-cols-3 gap-2 pt-2">
                   <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Request call"><Phone className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label="Request call" onClick={requestCall}><Phone className="size-4" /></Button>
                   <Button size="icon" variant="ghost" aria-label="Favorite" onClick={toggleFav}>
                     <Heart className={"size-4 " + (isFav ? "fill-destructive text-destructive" : "")} />
                   </Button>
                 </div>
-                <Button size="sm" variant="ghost" className="w-full"><Share2 className="me-2 size-4" /> Share</Button>
+                <Button size="sm" variant="ghost" className="w-full" onClick={share}><Share2 className="me-2 size-4" /> Share</Button>
+
               </CardContent>
             </Card>
           </aside>

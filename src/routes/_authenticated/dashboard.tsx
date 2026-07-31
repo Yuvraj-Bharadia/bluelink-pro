@@ -5,6 +5,7 @@ import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardLayout,
@@ -37,12 +38,14 @@ const WORKER_NAV = [
 function DashboardLayout() {
   const { user } = useAuth();
   const [role, setRole] = useState<AppRole | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     if (!user) return;
+    supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }).then(({ data }) => setIsAdmin(!!data));
     fetchUserRole(user.id).then((r) => {
       setRole(r);
       setLoaded(true);
@@ -52,6 +55,7 @@ function DashboardLayout() {
       }
     });
   }, [user, navigate, pathname]);
+
 
   if (!loaded || !role) {
     return (
@@ -92,6 +96,14 @@ function DashboardLayout() {
           })}
         </nav>
         <div className="border-t p-3">
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            >
+              <ShieldCheck className="size-4" /> Admin console
+            </Link>
+          )}
           <Button
             variant="ghost"
             className="w-full justify-start"
@@ -106,8 +118,8 @@ function DashboardLayout() {
       </aside>
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-4 flex justify-end md:hidden"><NotificationsBell /></div>
-          <div className="mb-4 hidden justify-end md:flex"><NotificationsBell /></div>
+          <div className="mb-4 flex items-center justify-end gap-1"><ThemeToggle /><NotificationsBell /></div>
+
           <Outlet />
         </div>
       </main>
