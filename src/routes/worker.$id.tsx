@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Star, MapPin, Shield, MessageSquare, Phone, Heart, Share2, Clock, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { BookingRequestDialog } from "@/components/booking-request-dialog";
 
 export const Route = createFileRoute("/worker/$id")({
   head: () => ({
