@@ -95,12 +95,15 @@ function WorkerProfile() {
         .maybeSingle();
       if (error) throw error;
       if (!worker) throw notFound();
-      const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }] = await Promise.all([
+      const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }, { data: custom }, { data: areas }, { data: whatsapp }] = await Promise.all([
         supabase.from("profiles").select("full_name, avatar_url").eq("id", id).maybeSingle(),
-        supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(10),
+        supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(20),
         supabase.from("portfolio_items").select("*").eq("worker_id", id).order("sort_order").limit(12),
         supabase.from("worker_categories").select("category_id").eq("worker_id", id),
         supabase.from("worker_skills").select("skill_id").eq("worker_id", id),
+        supabase.from("worker_custom_skills").select("id, name").eq("worker_id", id),
+        supabase.from("service_areas").select("id, name, lat, lng, radius_km").eq("worker_id", id).eq("is_home_base", false),
+        supabase.rpc("get_public_whatsapp", { _worker: id }),
       ]);
       const catIds = (wcats ?? []).map((c) => c.category_id);
       const skillIds = (wskills ?? []).map((s) => s.skill_id);
@@ -115,7 +118,10 @@ function WorkerProfile() {
           return { ...p, src: signed?.signedUrl ?? null };
         }),
       );
-      return { worker, profile, reviews: reviews ?? [], portfolio: gallery, cats: cats ?? [], skills: skills ?? [] };
+      return {
+        worker, profile, reviews: reviews ?? [], portfolio: gallery, cats: cats ?? [], skills: skills ?? [],
+        custom: custom ?? [], areas: areas ?? [], whatsapp: (whatsapp as string | null) ?? null,
+      };
 
     },
   });
