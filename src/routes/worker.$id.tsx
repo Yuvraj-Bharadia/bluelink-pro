@@ -133,7 +133,10 @@ function WorkerProfile() {
     </div>
   );
   if (!data) return null;
-  const { worker, profile, reviews, portfolio, cats, skills } = data;
+  const { worker, profile, reviews, portfolio, cats, skills, custom, areas, whatsapp } = data;
+  const waHref = whatsapp
+    ? `https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hi, I found you on BlueLink and would like to book you.")}`
+    : null;
 
   return (
     <div className="min-h-screen bg-background">
