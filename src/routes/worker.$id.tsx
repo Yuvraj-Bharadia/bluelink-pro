@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Star, MapPin, Shield, MessageSquare, Phone, Heart, Share2, Clock, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { BookingRequestDialog } from "@/components/booking-request-dialog";
 
 export const Route = createFileRoute("/worker/$id")({
   head: () => ({
@@ -95,12 +96,15 @@ function WorkerProfile() {
         .maybeSingle();
       if (error) throw error;
       if (!worker) throw notFound();
-      const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }] = await Promise.all([
+      const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }, { data: custom }, { data: areas }, { data: whatsapp }] = await Promise.all([
         supabase.from("profiles").select("full_name, avatar_url").eq("id", id).maybeSingle(),
-        supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(10),
+        supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(20),
         supabase.from("portfolio_items").select("*").eq("worker_id", id).order("sort_order").limit(12),
         supabase.from("worker_categories").select("category_id").eq("worker_id", id),
         supabase.from("worker_skills").select("skill_id").eq("worker_id", id),
+        supabase.from("worker_custom_skills").select("id, name").eq("worker_id", id),
+        supabase.from("service_areas").select("id, name, lat, lng, radius_km").eq("worker_id", id).eq("is_home_base", false),
+        supabase.rpc("get_public_whatsapp", { _worker: id }),
       ]);
       const catIds = (wcats ?? []).map((c) => c.category_id);
       const skillIds = (wskills ?? []).map((s) => s.skill_id);
@@ -115,7 +119,10 @@ function WorkerProfile() {
           return { ...p, src: signed?.signedUrl ?? null };
         }),
       );
-      return { worker, profile, reviews: reviews ?? [], portfolio: gallery, cats: cats ?? [], skills: skills ?? [] };
+      return {
+        worker, profile, reviews: reviews ?? [], portfolio: gallery, cats: cats ?? [], skills: skills ?? [],
+        custom: custom ?? [], areas: areas ?? [], whatsapp: (whatsapp as string | null) ?? null,
+      };
 
     },
   });
@@ -127,7 +134,10 @@ function WorkerProfile() {
     </div>
   );
   if (!data) return null;
-  const { worker, profile, reviews, portfolio, cats, skills } = data;
+  const { worker, profile, reviews, portfolio, cats, skills, custom, areas, whatsapp } = data;
+  const waHref = whatsapp
+    ? `https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hi, I found you on BlueLink and would like to book you.")}`
+    : null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -249,8 +259,14 @@ function WorkerProfile() {
                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
                   <div className="font-display text-2xl font-bold">${worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
                 </div>
-                <Button className="w-full" size="lg" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
-                <Button className="w-full" size="lg" variant="outline" onClick={startMessage}>Send message</Button>
+                <BookingRequestDialog workerId={id} workerName={profile?.full_name ?? "this worker"} services={cats} />
+                {waHref && (
+                  <Button className="w-full" size="lg" variant="outline" asChild>
+                    <a href={waHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                  </Button>
+                )}
+                <Button className="w-full" variant="outline" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
+                <Button className="w-full" variant="ghost" onClick={startMessage}>Send message</Button>
                 <div className="grid grid-cols-3 gap-2 pt-2">
                   <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
                   <Button size="icon" variant="ghost" aria-label="Request call" onClick={requestCall}><Phone className="size-4" /></Button>
@@ -259,7 +275,32 @@ function WorkerProfile() {
                   </Button>
                 </div>
                 <Button size="sm" variant="ghost" className="w-full" onClick={share}><Share2 className="me-2 size-4" /> Share</Button>
-
+                {areas.length > 0 && (
+                  <div className="border-t pt-3">
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Service areas</div>
+                    <div className="mt-2 space-y-1.5">
+                      {areas.map((a) => (
+                        <a
+                          key={a.id}
+                          href={`https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}`}
+                          target="_blank" rel="noopener noreferrer"
+                          className="flex items-center justify-between text-sm hover:underline"
+                        >
+                          <span className="flex items-center gap-1"><MapPin className="size-3.5" />{a.name}</span>
+                          <span className="text-xs text-muted-foreground">{Number(a.radius_km)} km</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {custom.length > 0 && (
+                  <div className="border-t pt-3">
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Also offers</div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {custom.map((c) => <Badge key={c.id} variant="outline">{c.name}</Badge>)}
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </aside>
