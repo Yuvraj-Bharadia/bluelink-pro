@@ -1,61 +1,65 @@
-# BlueLink — Plan & Stack Reconciliation
+# BlueLink: Calendar-Driven Booking, Skills, Reviews, Maps & Contact
 
-Before writing code, I need to flag stack items that don't fit Lovable's environment as you asked, then agree on a phased build. This is a multi-week scope; shipping it all in one turn would produce broken placeholder UI, which you explicitly told me not to do.
+Large upgrade delivered in priority order, built on the existing schema and design system. Nothing existing gets thrown away — bookings, requests, jobs, and the admin console keep working.
 
-## Stack: what changes and why
+## 1. Worker availability calendar and booking system (highest priority)
 
-| You asked | Lovable reality | Proposal |
-|---|---|---|
-| **Next.js App Router** | Lovable's React template is **TanStack Start** (Vite + file-based routing in `src/routes/`, server functions, server routes). Next.js is not supported. | Build on TanStack Start. Routing/SSR/server-functions map 1:1 to your page spec. |
-| **Supabase** direct | Lovable Cloud *is* Supabase under the hood (Postgres, Auth, Storage, Realtime, Edge Functions all available). | Enable Lovable Cloud. Same DB/RLS/Storage/Realtime. |
-| **Stripe + Stripe Connect payouts** | Lovable has built-in Stripe Payments (managed, no keys). **Connect Express for third-party payouts is NOT part of the managed integration** — it requires BYOK Stripe with your own account, Connect onboarding, and webhook wiring. | Phase 1: escrow-style charges via managed Stripe + cash-on-service. Phase 2: switch to BYOK Stripe once you're ready to onboard workers to Connect. I'll structure the payments table so the swap is isolated. |
-| **Mapbox GL JS** | Available via the Mapbox connector (public token for GL JS in browser, secret token via gateway for geocoding). Google Maps connector is also available and often easier — but you asked for Mapbox, so Mapbox. | Connect Mapbox; do not mix with Google Maps. |
-| **Twilio calls / masked numbers** | No Twilio connector. Would need BYOK Twilio secrets. | Stub `call_requests` flow end-to-end with a "Connecting…" state and clear `TODO: TWILIO_*` env markers, exactly as you specified. |
-| **Resend email** | Available via connector (or Supabase Auth handles auth emails natively). | Use Supabase for auth emails; Resend connector for transactional (booking status, payouts). |
-| **FullCalendar, Framer Motion, shadcn/ui, Tailwind, lucide** | All fine. | Use as-is. |
-| **Vercel hosting** | Lovable publishes to its own Cloudflare-Workers-backed hosting. Same "env vars only, no other infra" property holds. | Publish via Lovable. |
+- New **calendar events** store covering three kinds of blocks: platform bookings, worker-added external jobs (WhatsApp/offline), and time-off blocks.
+- Worker calendar page rebuilt as a week view with colour-coded slots: green available, red booked, grey unavailable, amber pending request. Month view kept as a toggle.
+- **Add external job** dialog: title, customer name, service, date, start/end, location, notes, source (WhatsApp / external). Instantly blocks the slot.
+- **Block time** for holidays and time off, plus recurring weekly availability (existing availability editor folded into the calendar page).
+- **Double-booking prevention enforced in the database**: a booking or external job that overlaps an existing accepted block is rejected by a server-side check, not just the UI. Accepting, declining, cancelling, or completing a job updates availability automatically and in real time.
 
-If any of the above is a dealbreaker, tell me now and I'll adjust before touching code.
+## 2. Slot-based booking request flow
 
-## Phasing (each phase is a working slice, not placeholders)
+- Public worker profile gains an **availability picker**: reads recurring hours minus booked/blocked time and shows real bookable slots for the next few weeks.
+- The customer picks a slot, chooses the service, adds details, and submits — the request lands in the worker's Requests page and the slot is held as pending.
+- Accept → confirmed booking on the calendar, slot locked. Decline/expire → slot released.
 
-**Phase 1 — Foundation (this turn if you approve)**
-- Enable Lovable Cloud.
-- Design system: tokens in `src/styles.css` (blue primary, neutrals, dark mode, radii, shadows, typography pair), Tailwind logical props for RTL readiness.
-- Full DB schema you specified (all tables, enums, FKs, indexes on `bookings.status`, `bookings.scheduled_start`, `workers(current_lat,current_lng)`, plus lat/lng bounding-box helpers — PostGIS if the extension is available in Cloud, otherwise bbox + Haversine in SQL).
-- RLS policies for every table per your spec (clients, workers, messages, documents, reviews, admin via service role).
-- `user_roles` table + `has_role()` security-definer (admin as non-self-service seeded role).
-- Auth: email/password + Google, role-selection signup, both onboarding flows, `/verify-email`, `/forgot-password`, `/reset-password`.
-- Route skeleton for every page in Section 7 with real empty states, skeleton loaders, and error/not-found boundaries.
-- Landing page (`/`) built to spec.
+## 3. Expanded services and multi-skill profiles
 
-**Phase 2 — Core loop: search → book → complete → review**
-- `/search` with URL-state filters, list+map split, "Search this area", server-side radius query, "Open now" computed from availability rules.
-- `/worker/[id]` public profile (the polished conversion page — tabs, sticky sidebar/mobile bar, sub-rating bars, portfolio, availability read-view).
-- Booking creation flow, booking state machine enforced via a Postgres function that validates transitions + writes `booking_status_history` + fires notifications atomically.
-- Client + worker booking dashboards, live status timeline, cancel/reschedule with policy.
-- Reviews (one-per-completed-booking enforced in RLS + unique constraint), worker replies.
+- Category tree seeded with the full list (academic tutoring subjects, childcare, pet care, elderly and personal assistance, events, creative and media, admin/virtual, delivery and errands, home services, tech support, coaching and lessons, professional services, and more), grouped under parent categories.
+- Worker profile editor: multi-select categories plus free-text **custom skills** they can add themselves.
+- Search filters by parent category, specific sub-category, and skill keyword.
 
-**Phase 3 — Messaging, payments, availability, calendar**
-- Realtime conversations, typing/read via presence, Storage-backed attachments with signed URLs.
-- Managed Stripe Payments: authorize on booking, capture on completion, auto-confirm window, refund path via admin.
-- Wallet + coupons + invoices (PDF generation via edge function).
-- Availability editor (recurring rules + exceptions), FullCalendar views for both roles.
-- Notifications table + in-app center + Resend transactional emails, per the event→notification map.
+## 4. Reviews and ratings
 
-**Phase 4 — Worker verification, admin, analytics, extras**
-- Worker document uploads (private bucket, signed URLs, admin-only + owner read).
-- Admin panel under `/admin` behind role gate: verification queue, disputes, moderation, categories, coupons, platform analytics.
-- Worker analytics (response/cancel/completion/repeat rates), earnings charts.
-- Favorites, referrals, call-request stub with Twilio TODO.
+- Review is tied to a specific completed booking; one review per booking per customer, enforced in the database.
+- Only the customer on a completed booking can review it; the booking is flagged as reviewed afterwards.
+- Worker rating average and count recalculated automatically on every review.
+- Worker profile shows overall stars, review count, star breakdown, individual reviews with the job's service, and worker replies.
+- Worker can reply once to each review.
 
-**Phase 5 — Stripe Connect swap-in**
-- BYOK Stripe, Connect Express onboarding per worker, payout flow, webhook wiring. Isolated to `payments`/`wallets` modules; no schema churn.
+## 5. Location and Google Maps
 
-## What I need from you
+- Workers define **service areas**: named areas plus a centre point and radius; a "home base" flag stays private. Exact addresses are never exposed publicly — only area names and radius circles.
+- Customers set or detect their location; search sorts and filters by proximity and shows approximate distance.
+- Worker profile shows a map with the service-area circles and an "open in Google Maps" link.
+- Requires the **Google Maps connector** — I will prompt you to connect it. Until then location works with saved coordinates and distance sorting, without the visual map.
 
-1. **Approve the stack substitutions** (TanStack Start instead of Next.js; managed Stripe now, BYOK Stripe Connect in Phase 5; Mapbox via connector; Twilio stubbed).
-2. **Confirm start with Phase 1** in the very next message. I'll enable Cloud, generate the full schema + RLS, ship the design system, auth, onboarding, and the route skeleton with landing page.
-3. Any deviation from the spec you want up front (e.g., drop admin from MVP, drop wallet, English-only for now, etc.) — otherwise I build to the spec as written.
+## 6. Google authentication
 
-Reply "go" (with any deviations) and I'll start Phase 1.
+- Google sign-in and sign-up buttons on the auth page, using Lovable's managed Google provider (no key setup for you), plus account linking for existing email accounts.
+
+## 7. Two contact options
+
+- **Contact through app** (default): the booking/request form above. The worker's email is never shown to the customer.
+- **Email notification** to the worker's registered address with customer name, service, date, time, message, area, and a link to accept/decline in the dashboard. Requires an email sender domain you own — I'll show the setup step when we get there; the in-app request works regardless.
+- **WhatsApp (optional)**: worker toggles "Show my WhatsApp contact" in profile settings and stores a number. If enabled, a WhatsApp button appears on the profile and opens a prefilled chat; if not, the number stays private and is never sent to the browser.
+
+## Technical notes
+
+- New tables: `calendar_events`, `service_areas`, `booking_requests`, `worker_custom_skills`; new columns on `workers` (whatsapp number + public flag, base lat/lng/radius) and `bookings` (reviewed flag).
+- Row-level security on every new table: workers manage only their own calendar, areas, and requests; customers see only their own requests; WhatsApp numbers exposed publicly only through a view that respects the visibility flag.
+- Overlap and time validation run in Postgres (exclusion/trigger checks), so a malicious client cannot double-book.
+- Realtime enabled on calendar events and booking requests so both dashboards update live.
+- Distance uses the existing Haversine helper, extended for service areas.
+
+## Build order
+
+1. Migration: calendar, service areas, requests, review constraints, worker fields, expanded categories.
+2. Worker calendar + external jobs + blocking + double-booking guard.
+3. Public slot picker + request flow + worker request accept/decline wiring.
+4. Multi-skill profile editor + expanded search filters.
+5. Review flow on completed bookings + profile review display + replies.
+6. Google auth, location/maps, WhatsApp toggle, email notifications.
