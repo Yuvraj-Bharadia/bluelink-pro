@@ -258,8 +258,14 @@ function WorkerProfile() {
                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
                   <div className="font-display text-2xl font-bold">${worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
                 </div>
-                <Button className="w-full" size="lg" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
-                <Button className="w-full" size="lg" variant="outline" onClick={startMessage}>Send message</Button>
+                <BookingRequestDialog workerId={id} workerName={profile?.full_name ?? "this worker"} services={cats} />
+                {waHref && (
+                  <Button className="w-full" size="lg" variant="outline" asChild>
+                    <a href={waHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                  </Button>
+                )}
+                <Button className="w-full" variant="outline" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
+                <Button className="w-full" variant="ghost" onClick={startMessage}>Send message</Button>
                 <div className="grid grid-cols-3 gap-2 pt-2">
                   <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
                   <Button size="icon" variant="ghost" aria-label="Request call" onClick={requestCall}><Phone className="size-4" /></Button>
@@ -268,7 +274,32 @@ function WorkerProfile() {
                   </Button>
                 </div>
                 <Button size="sm" variant="ghost" className="w-full" onClick={share}><Share2 className="me-2 size-4" /> Share</Button>
-
+                {areas.length > 0 && (
+                  <div className="border-t pt-3">
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Service areas</div>
+                    <div className="mt-2 space-y-1.5">
+                      {areas.map((a) => (
+                        <a
+                          key={a.id}
+                          href={`https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}`}
+                          target="_blank" rel="noopener noreferrer"
+                          className="flex items-center justify-between text-sm hover:underline"
+                        >
+                          <span className="flex items-center gap-1"><MapPin className="size-3.5" />{a.name}</span>
+                          <span className="text-xs text-muted-foreground">{Number(a.radius_km)} km</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {custom.length > 0 && (
+                  <div className="border-t pt-3">
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Also offers</div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {custom.map((c) => <Badge key={c.id} variant="outline">{c.name}</Badge>)}
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </aside>
