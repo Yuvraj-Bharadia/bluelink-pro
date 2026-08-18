@@ -2,21 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { EmptyState } from "@/components/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search as SearchIcon, MapPin, Star } from "lucide-react";
+import { Search as SearchIcon, MapPin, Star, Crosshair, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { detectLocation, distanceKm, formatKm, loadLocation, saveLocation, type Point } from "@/lib/geo";
 
 const searchSchema = z.object({
   q: fallback(z.string(), "").default(""),
   category: fallback(z.string().optional(), undefined).optional(),
   verified: fallback(z.boolean(), false).default(false),
-  sort: fallback(z.enum(["rating", "price_low", "price_high"]), "rating").default("rating"),
+  sort: fallback(z.enum(["rating", "price_low", "price_high", "distance"]), "rating").default("rating"),
 });
 
 export const Route = createFileRoute("/search")({
@@ -24,7 +27,7 @@ export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "Browse workers — BlueLink" },
-      { name: "description", content: "Search verified workers on BlueLink by trade, rating, and price." },
+      { name: "description", content: "Search verified workers on BlueLink by trade, rating, price, and distance from you." },
       { property: "og:title", content: "Browse workers — BlueLink" },
       { property: "og:description", content: "Search verified workers on BlueLink." },
       { property: "og:type", content: "website" },
@@ -43,31 +46,63 @@ type WorkerRow = {
   verification_status: string | null;
   full_name: string | null;
   avatar_url: string | null;
+  distance_km: number | null;
+  area_name: string | null;
 };
 
 function SearchPage() {
   const { q, category, verified, sort } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
+  const [loc, setLoc] = useState<Point | null>(null);
+  const [locating, setLocating] = useState(false);
+
+  useEffect(() => { setLoc(loadLocation()); }, []);
 
   type SearchParams = z.infer<typeof searchSchema>;
   const setParam = (patch: Partial<SearchParams>) =>
     navigate({ search: (prev: SearchParams) => ({ ...prev, ...patch }) });
 
+  const useMyLocation = async () => {
+    setLocating(true);
+    try {
+      const p = await detectLocation();
+      saveLocation(p);
+      setLoc(p);
+      setParam({ sort: "distance" });
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setLocating(false);
+    }
+  };
+
+  const clearLocation = () => { saveLocation(null); setLoc(null); if (sort === "distance") setParam({ sort: "rating" }); };
 
   const { data: categories } = useQuery({
     queryKey: ["categories"],
-    queryFn: async () => (await supabase.from("categories").select("id, name, slug").order("sort_order")).data ?? [],
+    queryFn: async () =>
+      (await supabase.from("categories").select("id, name, slug, parent_category_id, sort_order").order("sort_order")).data ?? [],
   });
 
+  const parents = useMemo(() => (categories ?? []).filter((c) => !c.parent_category_id), [categories]);
+  const activeCat = useMemo(() => (categories ?? []).find((c) => c.slug === category), [categories, category]);
+  const children = useMemo(() => {
+    if (!activeCat) return [];
+    const parentId = activeCat.parent_category_id ?? activeCat.id;
+    return (categories ?? []).filter((c) => c.parent_category_id === parentId);
+  }, [categories, activeCat]);
+
   const { data: workers, isLoading } = useQuery({
-    queryKey: ["workers-search", q, category, verified, sort],
+    queryKey: ["workers-search", q, category, verified, sort, loc?.lat, loc?.lng],
     queryFn: async (): Promise<WorkerRow[]> => {
       let limitIds: string[] | null = null;
       if (category) {
         const cat = (categories ?? []).find((c) => c.slug === category);
         if (!cat) return [];
-        const { data: wc } = await supabase.from("worker_categories").select("worker_id").eq("category_id", cat.id);
-        limitIds = (wc ?? []).map((r) => r.worker_id);
+        // include sub-categories when a parent trade is selected
+        const catIds = [cat.id, ...(categories ?? []).filter((c) => c.parent_category_id === cat.id).map((c) => c.id)];
+        const { data: wc } = await supabase.from("worker_categories").select("worker_id").in("category_id", catIds);
+        limitIds = [...new Set((wc ?? []).map((r) => r.worker_id))];
         if (limitIds.length === 0) return [];
       }
 
@@ -77,24 +112,48 @@ function SearchPage() {
         .limit(48);
       if (verified) query = query.eq("verification_status", "verified");
       if (limitIds) query = query.in("user_id", limitIds);
-      if (sort === "rating") query = query.order("rating_avg", { ascending: false });
+      if (sort === "rating" || sort === "distance") query = query.order("rating_avg", { ascending: false });
       else query = query.order("hourly_rate", { ascending: sort === "price_low", nullsFirst: false });
 
       const { data: ws } = await query;
       if (!ws || ws.length === 0) return [];
       const ids = ws.map((w) => w.user_id);
-      const { data: profs } = await supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids);
+      const [{ data: profs }, { data: areas }] = await Promise.all([
+        supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids),
+        supabase.from("service_areas").select("worker_id, name, lat, lng, radius_km").in("worker_id", ids),
+      ]);
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
-      const rows = ws.map((w) => ({
+
+      const nearest = new Map<string, { km: number; name: string; radius: number }>();
+      if (loc) {
+        for (const a of areas ?? []) {
+          const km = distanceKm(loc, { lat: a.lat, lng: a.lng });
+          const current = nearest.get(a.worker_id);
+          if (!current || km < current.km) nearest.set(a.worker_id, { km, name: a.name, radius: Number(a.radius_km) });
+        }
+      }
+
+      let rows: WorkerRow[] = ws.map((w) => ({
         ...w,
         full_name: map.get(w.user_id)?.full_name ?? null,
         avatar_url: map.get(w.user_id)?.avatar_url ?? null,
+        distance_km: nearest.get(w.user_id)?.km ?? null,
+        area_name: nearest.get(w.user_id)?.name ?? null,
       }));
-      if (!q) return rows;
-      const needle = q.toLowerCase();
-      return rows.filter(
-        (r) => (r.bio ?? "").toLowerCase().includes(needle) || (r.full_name ?? "").toLowerCase().includes(needle),
-      );
+
+      if (q) {
+        const needle = q.toLowerCase();
+        rows = rows.filter(
+          (r) => (r.bio ?? "").toLowerCase().includes(needle) || (r.full_name ?? "").toLowerCase().includes(needle),
+        );
+      }
+
+      if (loc && sort === "distance") {
+        rows = rows
+          .filter((r) => r.distance_km !== null)
+          .sort((a, b) => (a.distance_km ?? Infinity) - (b.distance_km ?? Infinity));
+      }
+      return rows;
     },
     enabled: !category || !!categories,
   });
@@ -124,16 +183,53 @@ function SearchPage() {
           </form>
         </div>
 
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <Chip active={!category} onClick={() => setParam({ category: undefined })}>All trades</Chip>
-          {(categories ?? []).map((c) => (
-            <Chip key={c.id} active={category === c.slug} onClick={() => setParam({ category: c.slug })}>{c.name}</Chip>
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Chip active={!category} onClick={() => setParam({ category: undefined })}>All services</Chip>
+          {parents.map((c) => (
+            <Chip
+              key={c.id}
+              active={activeCat?.id === c.id || activeCat?.parent_category_id === c.id}
+              onClick={() => setParam({ category: c.slug })}
+            >
+              {c.name}
+            </Chip>
           ))}
-          <span className="mx-2 h-5 w-px bg-border" />
+        </div>
+
+        {children.length > 0 && (
+          <div className="mb-3 flex flex-wrap items-center gap-2 border-s-2 ps-3">
+            {children.map((c) => (
+              <Chip key={c.id} active={category === c.slug} onClick={() => setParam({ category: c.slug })}>{c.name}</Chip>
+            ))}
+          </div>
+        )}
+
+        <div className="mb-6 flex flex-wrap items-center gap-2">
           <Chip active={verified} onClick={() => setParam({ verified: !verified })}>Verified only</Chip>
           <Chip active={sort === "rating"} onClick={() => setParam({ sort: "rating" })}>Top rated</Chip>
           <Chip active={sort === "price_low"} onClick={() => setParam({ sort: "price_low" })}>Price ↑</Chip>
           <Chip active={sort === "price_high"} onClick={() => setParam({ sort: "price_high" })}>Price ↓</Chip>
+          {loc ? (
+            <>
+              <Chip active={sort === "distance"} onClick={() => setParam({ sort: "distance" })}>Nearest first</Chip>
+              <button
+                type="button"
+                onClick={clearLocation}
+                className="flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted"
+              >
+                <X className="size-3" /> Clear location
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={useMyLocation}
+              disabled={locating}
+              className="flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
+            >
+              <Crosshair className="size-3" /> {locating ? "Locating…" : "Use my location"}
+            </button>
+          )}
         </div>
 
         {isLoading ? (
@@ -160,7 +256,11 @@ function SearchPage() {
           <EmptyState
             icon={SearchIcon}
             title="No workers found"
-            description="Try a different search term or clear filters. As BlueLink grows, more verified workers will appear here."
+            description={
+              sort === "distance"
+                ? "No workers have a service area near you yet. Try clearing the location filter."
+                : "Try a different search term or clear filters. As BlueLink grows, more verified workers will appear here."
+            }
           />
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -186,7 +286,8 @@ function SearchPage() {
                     <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{w.bio ?? "No bio yet."}</p>
                     <div className="mt-4 flex items-center justify-between">
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <MapPin className="size-3" /> Nearby
+                        <MapPin className="size-3" />
+                        {w.distance_km !== null ? `${w.area_name} · ${formatKm(w.distance_km)}` : "Nearby"}
                       </div>
                       {w.hourly_rate && <div className="font-display text-sm font-semibold">${w.hourly_rate}/hr</div>}
                     </div>
