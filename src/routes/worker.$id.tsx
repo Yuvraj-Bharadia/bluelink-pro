@@ -230,8 +230,10 @@ function WorkerProfile() {
               </TabsContent>
               <TabsContent value="reviews" className="mt-4">
                 <Card><CardContent className="space-y-4 p-6">
+                  {reviews.length > 0 && <ReviewBreakdown reviews={reviews} />}
                   {reviews.length === 0 ? (
                     <p className="text-sm text-muted-foreground">No reviews yet.</p>
+
                   ) : reviews.map((r) => (
                     <div key={r.id} className="border-b pb-4 last:border-0 last:pb-0">
                       <div className="flex items-center gap-2">
