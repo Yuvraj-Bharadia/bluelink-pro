@@ -320,3 +320,67 @@ function Stat({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
+
+type ReviewRow = {
+  rating_overall: number;
+  rating_cleanliness: number | null;
+  rating_professionalism: number | null;
+  rating_punctuality: number | null;
+  rating_communication: number | null;
+};
+
+function avg(values: (number | null)[]) {
+  const nums = values.filter((v): v is number => typeof v === "number");
+  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
+}
+
+function ReviewBreakdown({ reviews }: { reviews: ReviewRow[] }) {
+  const total = reviews.length;
+  const overall = avg(reviews.map((r) => r.rating_overall)) ?? 0;
+  const buckets = [5, 4, 3, 2, 1].map((star) => ({
+    star,
+    count: reviews.filter((r) => Math.round(r.rating_overall) === star).length,
+  }));
+  const dims = [
+    { label: "Cleanliness", value: avg(reviews.map((r) => r.rating_cleanliness)) },
+    { label: "Professionalism", value: avg(reviews.map((r) => r.rating_professionalism)) },
+    { label: "Punctuality", value: avg(reviews.map((r) => r.rating_punctuality)) },
+    { label: "Communication", value: avg(reviews.map((r) => r.rating_communication)) },
+  ];
+
+  return (
+    <div className="grid gap-6 border-b pb-6 sm:grid-cols-[auto_1fr]">
+      <div className="text-center sm:text-start">
+        <div className="font-display text-4xl font-bold">{overall.toFixed(1)}</div>
+        <div className="mt-1 flex items-center justify-center gap-0.5 sm:justify-start">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} className={"size-4 " + (i < Math.round(overall) ? "fill-warning text-warning" : "text-muted-foreground/40")} />
+          ))}
+        </div>
+        <div className="mt-1 text-xs text-muted-foreground">{total} review{total === 1 ? "" : "s"}</div>
+      </div>
+      <div className="space-y-3">
+        <div className="space-y-1.5">
+          {buckets.map((b) => (
+            <div key={b.star} className="flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="w-3 text-end">{b.star}</span>
+              <Star className="size-3 fill-warning text-warning" />
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-warning" style={{ width: `${total ? (b.count / total) * 100 : 0}%` }} />
+              </div>
+              <span className="w-6 text-end">{b.count}</span>
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-2 pt-1 text-xs">
+          {dims.map((d) => (
+            <div key={d.label} className="flex items-center justify-between">
+              <span className="text-muted-foreground">{d.label}</span>
+              <span className="font-medium">{d.value ? d.value.toFixed(1) : "—"}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
