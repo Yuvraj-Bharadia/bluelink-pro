@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
-import { ChevronLeft, ChevronRight, Loader2, Plus, Ban, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, Plus, Ban, Trash2, CalendarDays } from "lucide-react";
 import { toast } from "sonner";
 import { computeSlots, toIntervals, fmtTime, type Interval } from "@/lib/availability";
 
@@ -90,7 +90,7 @@ function WorkerCalendar() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-bold">Calendar</h1>
+          <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><CalendarDays className="size-5" /></span>Calendar</h1>
           <p className="text-sm text-muted-foreground">Green is bookable, red is booked, grey is blocked, amber is a pending request.</p>
         </div>
         <div className="flex items-center gap-2">

@@ -75,7 +75,7 @@ function Jobs() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold">Jobs</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Calendar className="size-5" /></span>Jobs</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> :
         !data || data.length === 0 ? <EmptyState icon={Calendar} title="No active jobs" description="Accepted bookings show up here." /> : (
           <div className="space-y-3">

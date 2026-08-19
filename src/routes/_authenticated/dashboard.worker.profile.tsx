@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Plus, Trash2, MapPin, Crosshair, X } from "lucide-react";
+import { Loader2, Plus, Trash2, MapPin, Crosshair, X, User } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/profile")({
@@ -166,7 +166,7 @@ function WorkerProfileEdit() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <h1 className="font-display text-3xl font-bold">Profile</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><User className="size-5" /></span>Profile</h1>
 
       <Card className="shadow-soft">
         <CardHeader><CardTitle>Personal</CardTitle></CardHeader>

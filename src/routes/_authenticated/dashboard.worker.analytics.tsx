@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2 } from "lucide-react";
+import { Loader2, BarChart3 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/analytics")({
   component: Analytics,
@@ -39,7 +39,7 @@ function Analytics() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold">Analytics</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><BarChart3 className="size-5" /></span>Analytics</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <Card key={s.k} className="shadow-soft">

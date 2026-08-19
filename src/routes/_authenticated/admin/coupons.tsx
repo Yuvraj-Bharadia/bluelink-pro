@@ -53,7 +53,7 @@ function AdminCoupons() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold">Coupons</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Ticket className="size-5" /></span>Coupons</h1>
       <Card className="shadow-soft">
         <CardHeader><CardTitle className="text-base">Create coupon</CardTitle></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-[1fr_150px_120px_120px_auto] sm:items-end">

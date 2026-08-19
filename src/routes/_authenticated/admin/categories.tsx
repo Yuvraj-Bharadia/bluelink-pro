@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Trash2 } from "lucide-react";
+import { Loader2, Trash2, Tags } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/categories")({
@@ -46,7 +46,7 @@ function AdminCategories() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold">Categories</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Tags className="size-5" /></span>Categories</h1>
       <Card className="shadow-soft">
         <CardHeader><CardTitle className="text-base">Add category</CardTitle></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
