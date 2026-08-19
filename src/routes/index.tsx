@@ -4,7 +4,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiteHeader } from "@/components/site-header";
-import { Search, Shield, Star, Zap, Wrench, Sparkles, Truck, Hammer, Paintbrush, Trees, Zap as ZapIcon, Refrigerator, Ruler, Wind, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  Search, Shield, Star, Zap, Wrench, Sparkles, Truck, Hammer, Paintbrush, Trees,
+  Zap as ZapIcon, Refrigerator, Ruler, Wind, ArrowRight, CheckCircle2,
+  GraduationCap, Baby, Dog, HeartHandshake, PartyPopper, Camera, Laptop, Bike,
+  Home, MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell,
+  ClipboardList, ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset,
+  Calculator, BookOpen, FlaskConical, Atom, Leaf, Palette, Video, Wallet, Tag,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Landing,
