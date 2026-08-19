@@ -4,7 +4,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiteHeader } from "@/components/site-header";
-import { Search, Shield, Star, Zap, Wrench, Sparkles, Truck, Hammer, Paintbrush, Trees, Zap as ZapIcon, Refrigerator, Ruler, Wind, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  Search, Shield, Star, Zap, Wrench, Sparkles, Truck, Hammer, Paintbrush, Trees,
+  Zap as ZapIcon, Refrigerator, Ruler, Wind, ArrowRight, CheckCircle2,
+  GraduationCap, Baby, Dog, HeartHandshake, PartyPopper, Camera, Laptop, Bike,
+  Home, MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell,
+  ClipboardList, ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset,
+  Calculator, BookOpen, FlaskConical, Atom, Leaf, Palette, Video, Wallet, Tag,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -12,7 +19,35 @@ export const Route = createFileRoute("/")({
 
 const ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   Wrench, Zap: ZapIcon, Sparkles, Truck, Hammer, Paintbrush, Trees, Refrigerator, Ruler, Wind,
+  GraduationCap, Baby, Dog, HeartHandshake, PartyPopper, Camera, Laptop, Bike, Home,
+  MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell, ClipboardList,
+  ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset, Calculator, BookOpen,
+  FlaskConical, Atom, Leaf, Palette, Video, Wallet,
 };
+
+/** Slug-keyed fallbacks so every service tile renders a real icon. */
+const SLUG_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
+  babysitting: Baby, childcare: Baby, "pet-sitting": Dog, "dog-walking": Dog,
+  "event-assistance": PartyPopper, "event-staffing": Users, "fitness-coaching": Dumbbell,
+  "tech-support-general": MonitorSmartphone, "computer-setup": Laptop, "device-setup": MonitorSmartphone,
+  "cleaning-service": Sparkles, "elderly-assistance": HeartHandshake, "personal-assistance": HeartHandshake,
+  "house-sitting": Home, "shopping-assistance": ShoppingBag, "driving-assistance": Car,
+  "moving-assistance": Truck, delivery: Package, "delivery-errands": Bike,
+  translation: Languages, photography: Camera, videography: Video, "music-lessons": Music,
+  "art-lessons": Palette, "graphic-design": PenTool, "web-design": Globe,
+  "marketing-assistance": Megaphone, "social-media": Megaphone, "content-creation": PenTool,
+  "sales-assistance": Wallet, "customer-service": Headset, "data-entry": ClipboardList,
+  "admin-assistance": ClipboardList, "virtual-assistance": Laptop, "freelance-professional": Briefcase,
+  "academic-tutoring": GraduationCap, "maths-tutoring": Calculator, "physics-tutoring": Atom,
+  "chemistry-tutoring": FlaskConical, "biology-tutoring": Leaf, "english-tutoring": BookOpen,
+  "arabic-tutoring": Languages, "languages-tutoring": Languages, "cs-tutoring": Laptop,
+  "business-tutoring": Briefcase, "accounting-tutoring": Calculator, "economics-tutoring": Wallet,
+  "exam-prep": BookOpen, "homework-help": BookOpen, "research-assistance": Search,
+};
+
+export function categoryIcon(icon?: string | null, slug?: string | null) {
+  return (icon ? ICON[icon] : undefined) ?? (slug ? SLUG_ICON[slug] : undefined) ?? Tag;
+}
 
 function Landing() {
   const { data: categories } = useQuery({
@@ -21,6 +56,7 @@ function Landing() {
       const { data } = await supabase
         .from("categories")
         .select("id, name, slug, icon")
+        .is("parent_category_id", null)
         .order("sort_order")
         .limit(10);
       return data ?? [];
@@ -98,7 +134,7 @@ function Landing() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
           {(categories ?? Array.from({ length: 10 }).map((_, i) => ({ id: String(i), name: "", slug: "", icon: null }))).map((c) => {
-            const Icon = c.icon ? ICON[c.icon] : null;
+            const Icon = c.name ? categoryIcon(c.icon, c.slug) : null;
             return (
               <Link
                 key={c.id}
