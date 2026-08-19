@@ -134,7 +134,7 @@ function Landing() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
           {(categories ?? Array.from({ length: 10 }).map((_, i) => ({ id: String(i), name: "", slug: "", icon: null }))).map((c) => {
-            const Icon = c.icon ? ICON[c.icon] : null;
+            const Icon = c.name ? categoryIcon(c.icon, c.slug) : null;
             return (
               <Link
                 key={c.id}
