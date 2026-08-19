@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search as SearchIcon, MapPin, Star, Crosshair, X } from "lucide-react";
+import { Search as SearchIcon, MapPin, Star, Crosshair, X, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -164,7 +164,7 @@ function SearchPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-3xl font-bold">Find a worker</h1>
+            <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Search className="size-5" /></span>Find a worker</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {q ? <>Results for "<span className="font-medium text-foreground">{q}</span>"</> : "Browse verified pros near you."}
             </p>

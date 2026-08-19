@@ -26,7 +26,7 @@ function Earnings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold">Earnings</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Wallet className="size-5" /></span>Earnings</h1>
       <Card className="shadow-lifted"><CardHeader><CardTitle className="text-sm text-muted-foreground">Total earned</CardTitle></CardHeader>
         <CardContent><div className="font-display text-4xl font-bold">${data?.total.toFixed(2) ?? "0.00"}</div></CardContent>
       </Card>

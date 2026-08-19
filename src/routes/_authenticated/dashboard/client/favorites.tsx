@@ -38,7 +38,7 @@ function Favorites() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold">Favorites</h1>
+      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Heart className="size-5" /></span>Favorites</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin text-muted-foreground" /> :
         !data || data.length === 0 ? (
           <EmptyState icon={Heart} title="No favorites yet" description="Save workers you love to book again." actionLabel="Browse" actionHref="/search" />

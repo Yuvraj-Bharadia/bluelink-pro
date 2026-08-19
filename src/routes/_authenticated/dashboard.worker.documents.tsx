@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EmptyState } from "@/components/empty-state";
-import { FileText, Loader2, Upload } from "lucide-react";
+import { FileText, Loader2, Upload, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -79,7 +79,7 @@ function WorkerDocuments() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">Verification</h1>
+        <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><ShieldCheck className="size-5" /></span>Verification</h1>
         {data && (
           <Badge className={STATUS_STYLE[data.verification === "verified" ? "approved" : data.verification === "rejected" ? "rejected" : "pending"] ?? ""}>
             {data.verification}
