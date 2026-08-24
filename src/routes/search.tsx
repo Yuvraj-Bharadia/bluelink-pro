@@ -9,7 +9,8 @@ import { EmptyState } from "@/components/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search as SearchIcon, MapPin, Star, Crosshair, X, Search } from "lucide-react";
+import { Search as SearchIcon, MapPin, Star, Crosshair, X, Search, Map as MapIcon, List } from "lucide-react";
+import { WorkersMap, type MapWorker } from "@/components/workers-map";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -48,6 +49,9 @@ type WorkerRow = {
   avatar_url: string | null;
   distance_km: number | null;
   area_name: string | null;
+  lat: number | null;
+  lng: number | null;
+  radius_km: number | null;
 };
 
 function SearchPage() {
@@ -55,6 +59,8 @@ function SearchPage() {
   const navigate = useNavigate({ from: "/search" });
   const [loc, setLoc] = useState<Point | null>(null);
   const [locating, setLocating] = useState(false);
+  const [view, setView] = useState<"list" | "map">("list");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => { setLoc(loadLocation()); }, []);
 
@@ -124,22 +130,34 @@ function SearchPage() {
       ]);
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
 
-      const nearest = new Map<string, { km: number; name: string; radius: number }>();
-      if (loc) {
-        for (const a of areas ?? []) {
+      const nearest = new Map<string, { km: number; name: string; radius: number; lat: number; lng: number }>();
+      const primaryArea = new Map<string, { name: string; radius: number; lat: number; lng: number }>();
+      for (const a of areas ?? []) {
+        if (!primaryArea.has(a.worker_id)) {
+          primaryArea.set(a.worker_id, { name: a.name, radius: Number(a.radius_km), lat: a.lat, lng: a.lng });
+        }
+        if (loc) {
           const km = distanceKm(loc, { lat: a.lat, lng: a.lng });
           const current = nearest.get(a.worker_id);
-          if (!current || km < current.km) nearest.set(a.worker_id, { km, name: a.name, radius: Number(a.radius_km) });
+          if (!current || km < current.km) {
+            nearest.set(a.worker_id, { km, name: a.name, radius: Number(a.radius_km), lat: a.lat, lng: a.lng });
+          }
         }
       }
 
-      let rows: WorkerRow[] = ws.map((w) => ({
-        ...w,
-        full_name: map.get(w.user_id)?.full_name ?? null,
-        avatar_url: map.get(w.user_id)?.avatar_url ?? null,
-        distance_km: nearest.get(w.user_id)?.km ?? null,
-        area_name: nearest.get(w.user_id)?.name ?? null,
-      }));
+      let rows: WorkerRow[] = ws.map((w) => {
+        const pin = nearest.get(w.user_id) ?? primaryArea.get(w.user_id);
+        return {
+          ...w,
+          full_name: map.get(w.user_id)?.full_name ?? null,
+          avatar_url: map.get(w.user_id)?.avatar_url ?? null,
+          distance_km: nearest.get(w.user_id)?.km ?? null,
+          area_name: pin?.name ?? null,
+          lat: pin?.lat ?? null,
+          lng: pin?.lng ?? null,
+          radius_km: pin?.radius ?? null,
+        };
+      });
 
       if (q) {
         const needle = q.toLowerCase();
@@ -157,6 +175,23 @@ function SearchPage() {
     },
     enabled: !category || !!categories,
   });
+
+  const mapWorkers: MapWorker[] = useMemo(
+    () =>
+      (workers ?? [])
+        .filter((w) => w.lat !== null && w.lng !== null)
+        .map((w) => ({
+          id: w.user_id,
+          name: w.full_name ?? "Worker",
+          lat: w.lat as number,
+          lng: w.lng as number,
+          radiusKm: w.radius_km,
+          subtitle: [w.area_name, w.hourly_rate ? `$${w.hourly_rate}/hr` : null].filter(Boolean).join(" · "),
+        })),
+    [workers],
+  );
+
+  const selected = useMemo(() => (workers ?? []).find((w) => w.user_id === selectedId) ?? null, [workers, selectedId]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -230,9 +265,66 @@ function SearchPage() {
               <Crosshair className="size-3" /> {locating ? "Locating…" : "Use my location"}
             </button>
           )}
+          <div className="ms-auto flex overflow-hidden rounded-full border">
+            <button
+              type="button"
+              onClick={() => setView("list")}
+              className={"flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors " + (view === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+            >
+              <List className="size-3" /> List
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("map")}
+              className={"flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors " + (view === "map" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+            >
+              <MapIcon className="size-3" /> Map
+            </button>
+          </div>
         </div>
 
-        {isLoading ? (
+        {view === "map" && !isLoading && (
+          <div className="mb-6">
+            {mapWorkers.length === 0 ? (
+              <EmptyState
+                icon={MapIcon}
+                title="Nothing to map yet"
+                description="None of these workers have published a service area. Switch to the list view to browse them."
+              />
+            ) : (
+              <>
+                <WorkersMap
+                  workers={mapWorkers}
+                  center={loc}
+                  showRadius
+                  className="h-[520px] w-full"
+                  onSelect={(id) => setSelectedId(id)}
+                />
+                {selected && (
+                  <Card className="mt-3">
+                    <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+                      <div>
+                        <div className="font-display font-semibold">{selected.full_name ?? "Worker"}</div>
+                        <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1"><Star className="size-3 fill-warning text-warning" />{selected.rating_avg?.toFixed?.(1) ?? "New"}</span>
+                          <span className="flex items-center gap-1"><MapPin className="size-3" />{selected.area_name}{selected.distance_km !== null ? ` · ${formatKm(selected.distance_km)}` : ""}</span>
+                          {selected.hourly_rate && <span>${selected.hourly_rate}/hr</span>}
+                        </div>
+                      </div>
+                      <Button asChild size="sm">
+                        <Link to="/worker/$id" params={{ id: selected.user_id }}>View profile</Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
+
+
+        {view === "map" ? null : isLoading ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <Card key={i} className="animate-pulse">
