@@ -9,7 +9,8 @@ import { EmptyState } from "@/components/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search as SearchIcon, MapPin, Star, Crosshair, X, Search } from "lucide-react";
+import { Search as SearchIcon, MapPin, Star, Crosshair, X, Search, Map as MapIcon, List } from "lucide-react";
+import { WorkersMap, type MapWorker } from "@/components/workers-map";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -58,6 +59,8 @@ function SearchPage() {
   const navigate = useNavigate({ from: "/search" });
   const [loc, setLoc] = useState<Point | null>(null);
   const [locating, setLocating] = useState(false);
+  const [view, setView] = useState<"list" | "map">("list");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => { setLoc(loadLocation()); }, []);
 
@@ -172,6 +175,23 @@ function SearchPage() {
     },
     enabled: !category || !!categories,
   });
+
+  const mapWorkers: MapWorker[] = useMemo(
+    () =>
+      (workers ?? [])
+        .filter((w) => w.lat !== null && w.lng !== null)
+        .map((w) => ({
+          id: w.user_id,
+          name: w.full_name ?? "Worker",
+          lat: w.lat as number,
+          lng: w.lng as number,
+          radiusKm: w.radius_km,
+          subtitle: [w.area_name, w.hourly_rate ? `$${w.hourly_rate}/hr` : null].filter(Boolean).join(" · "),
+        })),
+    [workers],
+  );
+
+  const selected = useMemo(() => (workers ?? []).find((w) => w.user_id === selectedId) ?? null, [workers, selectedId]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -304,7 +324,7 @@ function SearchPage() {
 
 
 
-        {isLoading ? (
+        {view === "map" ? null : isLoading ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <Card key={i} className="animate-pulse">
