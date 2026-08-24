@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
+import { WorkersMap } from "@/components/workers-map";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -280,6 +281,19 @@ function WorkerProfile() {
                 {areas.length > 0 && (
                   <div className="border-t pt-3">
                     <div className="text-xs uppercase tracking-wide text-muted-foreground">Service areas</div>
+                    <WorkersMap
+                      className="mt-2 h-48 w-full"
+                      showRadius
+                      zoom={10}
+                      workers={areas.map((a) => ({
+                        id: a.id,
+                        name: a.name,
+                        lat: a.lat,
+                        lng: a.lng,
+                        radiusKm: Number(a.radius_km),
+                        subtitle: `${Number(a.radius_km)} km radius`,
+                      }))}
+                    />
                     <div className="mt-2 space-y-1.5">
                       {areas.map((a) => (
                         <a
