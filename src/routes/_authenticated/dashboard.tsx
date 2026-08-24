@@ -72,7 +72,7 @@ function DashboardLayout() {
       <aside className="hidden w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground md:flex md:flex-col">
         <div className="flex h-16 items-center gap-2 border-b px-6">
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground font-display font-bold">B</span>
+            <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8 object-contain" />
             <span className="font-display font-bold">BlueLink</span>
           </Link>
         </div>
