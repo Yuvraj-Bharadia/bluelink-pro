@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
+import logoMark from "@/assets/bluelink-logo.png";
 
 export function SiteHeader() {
   const { user } = useAuth();
