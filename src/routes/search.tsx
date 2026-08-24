@@ -48,6 +48,9 @@ type WorkerRow = {
   avatar_url: string | null;
   distance_km: number | null;
   area_name: string | null;
+  lat: number | null;
+  lng: number | null;
+  radius_km: number | null;
 };
 
 function SearchPage() {
@@ -124,22 +127,34 @@ function SearchPage() {
       ]);
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
 
-      const nearest = new Map<string, { km: number; name: string; radius: number }>();
-      if (loc) {
-        for (const a of areas ?? []) {
+      const nearest = new Map<string, { km: number; name: string; radius: number; lat: number; lng: number }>();
+      const primaryArea = new Map<string, { name: string; radius: number; lat: number; lng: number }>();
+      for (const a of areas ?? []) {
+        if (!primaryArea.has(a.worker_id)) {
+          primaryArea.set(a.worker_id, { name: a.name, radius: Number(a.radius_km), lat: a.lat, lng: a.lng });
+        }
+        if (loc) {
           const km = distanceKm(loc, { lat: a.lat, lng: a.lng });
           const current = nearest.get(a.worker_id);
-          if (!current || km < current.km) nearest.set(a.worker_id, { km, name: a.name, radius: Number(a.radius_km) });
+          if (!current || km < current.km) {
+            nearest.set(a.worker_id, { km, name: a.name, radius: Number(a.radius_km), lat: a.lat, lng: a.lng });
+          }
         }
       }
 
-      let rows: WorkerRow[] = ws.map((w) => ({
-        ...w,
-        full_name: map.get(w.user_id)?.full_name ?? null,
-        avatar_url: map.get(w.user_id)?.avatar_url ?? null,
-        distance_km: nearest.get(w.user_id)?.km ?? null,
-        area_name: nearest.get(w.user_id)?.name ?? null,
-      }));
+      let rows: WorkerRow[] = ws.map((w) => {
+        const pin = nearest.get(w.user_id) ?? primaryArea.get(w.user_id);
+        return {
+          ...w,
+          full_name: map.get(w.user_id)?.full_name ?? null,
+          avatar_url: map.get(w.user_id)?.avatar_url ?? null,
+          distance_km: nearest.get(w.user_id)?.km ?? null,
+          area_name: pin?.name ?? null,
+          lat: pin?.lat ?? null,
+          lng: pin?.lng ?? null,
+          radius_km: pin?.radius ?? null,
+        };
+      });
 
       if (q) {
         const needle = q.toLowerCase();
