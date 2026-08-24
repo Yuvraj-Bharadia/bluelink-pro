@@ -98,7 +98,7 @@ function AuthPage() {
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="hidden bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)] text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
         <Link to="/" className="flex items-center gap-2">
-          <span className="grid size-9 place-items-center rounded-lg bg-white/15 font-display font-bold">B</span>
+          <span className="grid size-9 place-items-center rounded-lg bg-background/90 p-1.5"><img src={logoMark} alt="BlueLink logo" width={24} height={24} className="size-full object-contain" /></span>
           <span className="font-display text-lg font-bold">BlueLink</span>
         </Link>
         <div className="max-w-md">
