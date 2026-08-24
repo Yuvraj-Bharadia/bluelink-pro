@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
+import logoMark from "@/assets/bluelink-logo.png";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardLayout,
@@ -72,7 +73,7 @@ function DashboardLayout() {
       <aside className="hidden w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground md:flex md:flex-col">
         <div className="flex h-16 items-center gap-2 border-b px-6">
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground font-display font-bold">B</span>
+            <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8 object-contain" />
             <span className="font-display font-bold">BlueLink</span>
           </Link>
         </div>

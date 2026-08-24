@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
+import logoMark from "@/assets/bluelink-logo.png";
 
 export function SiteHeader() {
   const { user } = useAuth();
@@ -23,12 +24,13 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2">
-          <span
-            aria-hidden
-            className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground font-display font-bold"
-          >
-            B
-          </span>
+          <img
+            src={logoMark}
+            alt="BlueLink logo"
+            width={32}
+            height={32}
+            className="size-8 object-contain"
+          />
           <span className="font-display text-lg font-bold tracking-tight">BlueLink</span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
