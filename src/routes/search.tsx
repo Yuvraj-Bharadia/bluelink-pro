@@ -245,7 +245,64 @@ function SearchPage() {
               <Crosshair className="size-3" /> {locating ? "Locating…" : "Use my location"}
             </button>
           )}
+          <div className="ms-auto flex overflow-hidden rounded-full border">
+            <button
+              type="button"
+              onClick={() => setView("list")}
+              className={"flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors " + (view === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+            >
+              <List className="size-3" /> List
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("map")}
+              className={"flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors " + (view === "map" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+            >
+              <MapIcon className="size-3" /> Map
+            </button>
+          </div>
         </div>
+
+        {view === "map" && !isLoading && (
+          <div className="mb-6">
+            {mapWorkers.length === 0 ? (
+              <EmptyState
+                icon={MapIcon}
+                title="Nothing to map yet"
+                description="None of these workers have published a service area. Switch to the list view to browse them."
+              />
+            ) : (
+              <>
+                <WorkersMap
+                  workers={mapWorkers}
+                  center={loc}
+                  showRadius
+                  className="h-[520px] w-full"
+                  onSelect={(id) => setSelectedId(id)}
+                />
+                {selected && (
+                  <Card className="mt-3">
+                    <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+                      <div>
+                        <div className="font-display font-semibold">{selected.full_name ?? "Worker"}</div>
+                        <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1"><Star className="size-3 fill-warning text-warning" />{selected.rating_avg?.toFixed?.(1) ?? "New"}</span>
+                          <span className="flex items-center gap-1"><MapPin className="size-3" />{selected.area_name}{selected.distance_km !== null ? ` · ${formatKm(selected.distance_km)}` : ""}</span>
+                          {selected.hourly_rate && <span>${selected.hourly_rate}/hr</span>}
+                        </div>
+                      </div>
+                      <Button asChild size="sm">
+                        <Link to="/worker/$id" params={{ id: selected.user_id }}>View profile</Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
+
 
         {isLoading ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
