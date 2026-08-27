@@ -37,28 +37,36 @@ const WORKER_NAV = [
 
 
 function DashboardLayout() {
-  const { user } = useAuth();
-  const [role, setRole] = useState<AppRole | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
+  const { data: role, isLoading: roleLoading } = useQuery({
+    queryKey: ["user-role", user?.id],
+    enabled: !!user,
+    staleTime: 5 * 60_000,
+    retry: 1,
+    queryFn: async () => (await fetchUserRole(user!.id)) ?? ("client" as AppRole),
+  });
+
+  const { data: isAdmin } = useQuery({
+    queryKey: ["is-admin", user?.id],
+    enabled: !!user,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data } = await supabase.rpc("has_role", { _user_id: user!.id, _role: "admin" });
+      return !!data;
+    },
+  });
+
   useEffect(() => {
-    if (!user) return;
-    supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }).then(({ data }) => setIsAdmin(!!data));
-    fetchUserRole(user.id).then((r) => {
-      setRole(r);
-      setLoaded(true);
-      if (pathname === "/dashboard" || pathname === "/dashboard/") {
-        if (r === "worker") navigate({ to: "/dashboard/worker/overview" });
-        else navigate({ to: "/dashboard/client/overview" });
-      }
-    });
-  }, [user, navigate, pathname]);
+    if (!role) return;
+    if (pathname === "/dashboard" || pathname === "/dashboard/") {
+      navigate({ to: role === "worker" ? "/dashboard/worker/overview" : "/dashboard/client/overview", replace: true });
+    }
+  }, [role, pathname, navigate]);
 
-
-  if (!loaded || !role) {
+  if ((authLoading || roleLoading) && !role) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <Loader2 className="size-6 animate-spin text-muted-foreground" />
