@@ -845,8 +845,62 @@ export type Database = {
         }
         Relationships: []
       }
+      raffle_entries: {
+        Row: {
+          created_at: string
+          draw_name: string
+          id: string
+          reason: string
+          referral_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          draw_name?: string
+          id?: string
+          reason?: string
+          referral_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          draw_name?: string
+          id?: string
+          reason?: string
+          referral_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "raffle_entries_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "referrals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_codes: {
+        Row: {
+          code: string
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       referrals: {
         Row: {
+          code: string | null
           created_at: string
           id: string
           referee_id: string
@@ -854,6 +908,7 @@ export type Database = {
           reward_status: string
         }
         Insert: {
+          code?: string | null
           created_at?: string
           id?: string
           referee_id: string
@@ -861,6 +916,7 @@ export type Database = {
           reward_status?: string
         }
         Update: {
+          code?: string | null
           created_at?: string
           id?: string
           referee_id?: string
@@ -1342,6 +1398,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ensure_referral_code: { Args: { _uid: string }; Returns: string }
       get_public_whatsapp: { Args: { _worker: string }; Returns: string }
       has_role: {
         Args: {
@@ -1351,6 +1408,15 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: { _uid: string }; Returns: boolean }
+      my_referral_code: { Args: never; Returns: string }
+      my_referrals: {
+        Args: never
+        Returns: {
+          joined_at: string
+          referee_name: string
+          reward_status: string
+        }[]
+      }
       workers_within_radius: {
         Args: { _km: number; _lat: number; _lng: number }
         Returns: {
