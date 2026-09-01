@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { fetchUserRole, useAuth } from "@/lib/auth";
-import { Loader2, ShieldAlert, ShieldCheck, Tags, Ticket } from "lucide-react";
+import { Briefcase, Gift, HardHat, Loader2, ShieldAlert, ShieldCheck, Tags, Ticket, UserRound } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
@@ -9,10 +9,15 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const NAV = [
   { to: "/admin", label: "Verifications", icon: ShieldCheck, exact: true },
+  { to: "/admin/workers", label: "Workers", icon: HardHat, exact: false },
+  { to: "/admin/customers", label: "Customers", icon: UserRound, exact: false },
+  { to: "/admin/jobs", label: "Jobs", icon: Briefcase, exact: false },
+  { to: "/admin/referrals", label: "Referrals", icon: Gift, exact: false },
   { to: "/admin/disputes", label: "Disputes", icon: ShieldAlert, exact: false },
   { to: "/admin/categories", label: "Categories", icon: Tags, exact: false },
   { to: "/admin/coupons", label: "Coupons", icon: Ticket, exact: false },
 ] as const;
+
 
 
 function AdminLayout() {
