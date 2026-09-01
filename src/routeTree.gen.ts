@@ -29,6 +29,7 @@ import { Route as AuthenticatedAdminCouponsRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
 import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
+import { Route as AuthenticatedDashboardWorkerReferralsRouteImport } from './routes/_authenticated/dashboard.worker.referrals'
 import { Route as AuthenticatedDashboardWorkerProfileRouteImport } from './routes/_authenticated/dashboard.worker.profile'
 import { Route as AuthenticatedDashboardWorkerOverviewRouteImport } from './routes/_authenticated/dashboard.worker.overview'
 import { Route as AuthenticatedDashboardWorkerMessagesRouteImport } from './routes/_authenticated/dashboard.worker.messages'
@@ -148,6 +149,12 @@ const AuthenticatedDashboardWorkerRequestsRoute =
   AuthenticatedDashboardWorkerRequestsRouteImport.update({
     id: '/worker/requests',
     path: '/worker/requests',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerReferralsRoute =
+  AuthenticatedDashboardWorkerReferralsRouteImport.update({
+    id: '/worker/referrals',
+    path: '/worker/referrals',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardWorkerProfileRoute =
@@ -274,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
   '/dashboard/worker/overview': typeof AuthenticatedDashboardWorkerOverviewRoute
   '/dashboard/worker/profile': typeof AuthenticatedDashboardWorkerProfileRoute
+  '/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
 }
@@ -308,6 +316,7 @@ export interface FileRoutesByTo {
   '/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
   '/dashboard/worker/overview': typeof AuthenticatedDashboardWorkerOverviewRoute
   '/dashboard/worker/profile': typeof AuthenticatedDashboardWorkerProfileRoute
+  '/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
 }
@@ -346,6 +355,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/worker/messages': typeof AuthenticatedDashboardWorkerMessagesRoute
   '/_authenticated/dashboard/worker/overview': typeof AuthenticatedDashboardWorkerOverviewRoute
   '/_authenticated/dashboard/worker/profile': typeof AuthenticatedDashboardWorkerProfileRoute
+  '/_authenticated/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/_authenticated/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/_authenticated/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
 }
@@ -384,6 +394,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/messages'
     | '/dashboard/worker/overview'
     | '/dashboard/worker/profile'
+    | '/dashboard/worker/referrals'
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
   fileRoutesByTo: FileRoutesByTo
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/messages'
     | '/dashboard/worker/overview'
     | '/dashboard/worker/profile'
+    | '/dashboard/worker/referrals'
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
   id:
@@ -455,6 +467,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/worker/messages'
     | '/_authenticated/dashboard/worker/overview'
     | '/_authenticated/dashboard/worker/profile'
+    | '/_authenticated/dashboard/worker/referrals'
     | '/_authenticated/dashboard/worker/requests'
     | '/_authenticated/dashboard/worker/reviews'
   fileRoutesById: FileRoutesById
@@ -615,6 +628,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardWorkerRequestsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/worker/referrals': {
+      id: '/_authenticated/dashboard/worker/referrals'
+      path: '/worker/referrals'
+      fullPath: '/dashboard/worker/referrals'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerReferralsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/worker/profile': {
       id: '/_authenticated/dashboard/worker/profile'
       path: '/worker/profile'
@@ -760,6 +780,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardWorkerMessagesRoute: typeof AuthenticatedDashboardWorkerMessagesRoute
   AuthenticatedDashboardWorkerOverviewRoute: typeof AuthenticatedDashboardWorkerOverviewRoute
   AuthenticatedDashboardWorkerProfileRoute: typeof AuthenticatedDashboardWorkerProfileRoute
+  AuthenticatedDashboardWorkerReferralsRoute: typeof AuthenticatedDashboardWorkerReferralsRoute
   AuthenticatedDashboardWorkerRequestsRoute: typeof AuthenticatedDashboardWorkerRequestsRoute
   AuthenticatedDashboardWorkerReviewsRoute: typeof AuthenticatedDashboardWorkerReviewsRoute
 }
@@ -797,6 +818,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardWorkerOverviewRoute,
     AuthenticatedDashboardWorkerProfileRoute:
       AuthenticatedDashboardWorkerProfileRoute,
+    AuthenticatedDashboardWorkerReferralsRoute:
+      AuthenticatedDashboardWorkerReferralsRoute,
     AuthenticatedDashboardWorkerRequestsRoute:
       AuthenticatedDashboardWorkerRequestsRoute,
     AuthenticatedDashboardWorkerReviewsRoute:
