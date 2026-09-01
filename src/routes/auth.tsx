@@ -16,6 +16,7 @@ import { fetchUserRole } from "@/lib/auth";
 const searchSchema = z.object({
   mode: fallback(z.string(), "login").default("login"),
   role: fallback(z.string(), "").default(""),
+  ref: fallback(z.string(), "").default(""),
 });
 
 export const Route = createFileRoute("/auth")({
@@ -24,14 +25,16 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
-  const { mode, role: initialRole } = Route.useSearch();
+  const { mode, role: initialRole, ref: initialRef } = Route.useSearch();
   const navigate = useNavigate();
   const [tab, setTab] = useState<"login" | "signup">(mode === "signup" ? "signup" : "login");
-  const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" ? "worker" : "client");
+  const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" || initialRef ? "worker" : "client");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [referralCode, setReferralCode] = useState(initialRef ?? "");
   const [loading, setLoading] = useState(false);
+
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
