@@ -1,6 +1,8 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { fetchUserRole, useAuth } from "@/lib/auth";
+import { useAuth } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
+
 import { Briefcase, Gift, HardHat, Loader2, ShieldAlert, ShieldCheck, Tags, Ticket, UserRound } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
