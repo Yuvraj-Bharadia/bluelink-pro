@@ -1,7 +1,9 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { fetchUserRole, useAuth } from "@/lib/auth";
-import { Loader2, ShieldAlert, ShieldCheck, Tags, Ticket } from "lucide-react";
+import { useAuth } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
+
+import { Briefcase, Gift, HardHat, Loader2, ShieldAlert, ShieldCheck, Tags, Ticket, UserRound } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
@@ -9,10 +11,15 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const NAV = [
   { to: "/admin", label: "Verifications", icon: ShieldCheck, exact: true },
+  { to: "/admin/workers", label: "Workers", icon: HardHat, exact: false },
+  { to: "/admin/customers", label: "Customers", icon: UserRound, exact: false },
+  { to: "/admin/jobs", label: "Jobs", icon: Briefcase, exact: false },
+  { to: "/admin/referrals", label: "Referrals", icon: Gift, exact: false },
   { to: "/admin/disputes", label: "Disputes", icon: ShieldAlert, exact: false },
   { to: "/admin/categories", label: "Categories", icon: Tags, exact: false },
   { to: "/admin/coupons", label: "Coupons", icon: Ticket, exact: false },
 ] as const;
+
 
 
 function AdminLayout() {
@@ -22,8 +29,9 @@ function AdminLayout() {
 
   useEffect(() => {
     if (!user) return;
-    fetchUserRole(user.id).then((r) => setAllowed(r === "admin"));
+    supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }).then(({ data }) => setAllowed(!!data));
   }, [user]);
+
 
   if (loading || allowed === null) {
     return <div className="flex min-h-screen items-center justify-center"><Loader2 className="size-6 animate-spin text-muted-foreground" /></div>;

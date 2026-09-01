@@ -16,6 +16,7 @@ import { fetchUserRole } from "@/lib/auth";
 const searchSchema = z.object({
   mode: fallback(z.string(), "login").default("login"),
   role: fallback(z.string(), "").default(""),
+  ref: fallback(z.string(), "").default(""),
 });
 
 export const Route = createFileRoute("/auth")({
@@ -24,14 +25,16 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
-  const { mode, role: initialRole } = Route.useSearch();
+  const { mode, role: initialRole, ref: initialRef } = Route.useSearch();
   const navigate = useNavigate();
   const [tab, setTab] = useState<"login" | "signup">(mode === "signup" ? "signup" : "login");
-  const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" ? "worker" : "client");
+  const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" || initialRef ? "worker" : "client");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [referralCode, setReferralCode] = useState(initialRef ?? "");
   const [loading, setLoading] = useState(false);
+
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -56,9 +59,16 @@ function AuthPage() {
           password,
           options: {
             emailRedirectTo: window.location.origin,
-            data: { full_name: fullName, role },
+            data: {
+              full_name: fullName,
+              role,
+              ...(role === "worker" && referralCode.trim()
+                ? { referral_code: referralCode.trim().toUpperCase() }
+                : {}),
+            },
           },
         });
+
         if (error) throw error;
         if (!data.session) {
           toast.success("Check your email to confirm your account.");
@@ -181,6 +191,23 @@ function AuthPage() {
                   <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={2} maxLength={100} />
                 </div>
               )}
+              {tab === "signup" && role === "worker" && (
+                <div>
+                  <Label htmlFor="referralCode">Referral code <span className="text-muted-foreground">(optional)</span></Label>
+                  <Input
+                    id="referralCode"
+                    value={referralCode}
+                    onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                    placeholder="BLXXXXXX"
+                    maxLength={12}
+                    className="font-mono"
+                  />
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Joined through a friend? Enter their code — you both get a free entry in the AED 500 raffle.
+                  </p>
+                </div>
+              )}
+
               <div>
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />

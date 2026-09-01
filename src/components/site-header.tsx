@@ -33,14 +33,24 @@ export function SiteHeader() {
           />
           <span className="font-display text-lg font-bold tracking-tight">BlueLink</span>
         </Link>
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           <Link to="/search" className="text-sm text-muted-foreground hover:text-foreground">
             Browse workers
           </Link>
-          <Link to="/auth" search={{ mode: "signup", role: "worker" }} className="text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }} className="text-sm text-muted-foreground hover:text-foreground">
             Become a worker
           </Link>
+          <Link to="/referrals" className="text-sm text-muted-foreground hover:text-foreground">
+            Refer & win
+          </Link>
+          <Link to="/about" className="text-sm text-muted-foreground hover:text-foreground">
+            About
+          </Link>
+          <Link to="/b2b" className="text-sm text-muted-foreground hover:text-foreground">
+            B2B
+          </Link>
         </nav>
+
         <div className="flex items-center gap-2">
           <ThemeToggle />
           {user ? (
