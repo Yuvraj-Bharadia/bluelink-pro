@@ -27,8 +27,9 @@ function AdminLayout() {
 
   useEffect(() => {
     if (!user) return;
-    fetchUserRole(user.id).then((r) => setAllowed(r === "admin"));
+    supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }).then(({ data }) => setAllowed(!!data));
   }, [user]);
+
 
   if (loading || allowed === null) {
     return <div className="flex min-h-screen items-center justify-center"><Loader2 className="size-6 animate-spin text-muted-foreground" /></div>;
