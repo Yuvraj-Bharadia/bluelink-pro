@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReferralsRouteImport } from './routes/referrals'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as B2bRouteImport } from './routes/b2b'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -52,6 +53,11 @@ const SearchRoute = SearchRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferralsRoute = ReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/b2b': typeof B2bRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/referrals': typeof ReferralsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -276,6 +283,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/b2b': typeof B2bRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/referrals': typeof ReferralsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/book/$workerId': typeof BookWorkerIdRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/b2b': typeof B2bRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/referrals': typeof ReferralsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -348,6 +357,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/b2b'
     | '/forgot-password'
+    | '/referrals'
     | '/reset-password'
     | '/search'
     | '/admin'
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/b2b'
     | '/forgot-password'
+    | '/referrals'
     | '/reset-password'
     | '/search'
     | '/book/$workerId'
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/b2b'
     | '/forgot-password'
+    | '/referrals'
     | '/reset-password'
     | '/search'
     | '/_authenticated/admin'
@@ -454,6 +466,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   B2bRoute: typeof B2bRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  ReferralsRoute: typeof ReferralsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   BookWorkerIdRoute: typeof BookWorkerIdRoute
@@ -474,6 +487,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referrals': {
+      id: '/referrals'
+      path: '/referrals'
+      fullPath: '/referrals'
+      preLoaderRoute: typeof ReferralsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -808,6 +828,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   B2bRoute: B2bRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  ReferralsRoute: ReferralsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   BookWorkerIdRoute: BookWorkerIdRoute,
