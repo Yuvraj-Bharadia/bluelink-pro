@@ -59,9 +59,16 @@ function AuthPage() {
           password,
           options: {
             emailRedirectTo: window.location.origin,
-            data: { full_name: fullName, role },
+            data: {
+              full_name: fullName,
+              role,
+              ...(role === "worker" && referralCode.trim()
+                ? { referral_code: referralCode.trim().toUpperCase() }
+                : {}),
+            },
           },
         });
+
         if (error) throw error;
         if (!data.session) {
           toast.success("Check your email to confirm your account.");
