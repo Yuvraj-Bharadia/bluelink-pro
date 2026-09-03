@@ -33,7 +33,9 @@ const WORKER_NAV = [
   { to: "/dashboard/worker/reviews", label: "Reviews", icon: Star },
   { to: "/dashboard/worker/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/dashboard/worker/documents", label: "Verification", icon: ShieldCheck },
+  { to: "/dashboard/worker/referrals", label: "Refer & win", icon: Gift },
   { to: "/dashboard/worker/profile", label: "Profile", icon: User },
+
 ] as const;
 
 
