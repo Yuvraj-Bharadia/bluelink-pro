@@ -219,10 +219,14 @@ function Landing() {
       <footer className="border-t">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
           <div>© {new Date().getFullYear()} BlueLink. All rights reserved.</div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             <Link to="/">Home</Link>
             <Link to="/search">Browse</Link>
+            <Link to="/referrals">Refer &amp; win</Link>
+            <Link to="/about">About us</Link>
+            <Link to="/b2b">B2B</Link>
           </div>
+
         </div>
       </footer>
     </div>

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck } from "lucide-react";
+import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import logoMark from "@/assets/bluelink-logo.png";
@@ -33,7 +33,9 @@ const WORKER_NAV = [
   { to: "/dashboard/worker/reviews", label: "Reviews", icon: Star },
   { to: "/dashboard/worker/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/dashboard/worker/documents", label: "Verification", icon: ShieldCheck },
+  { to: "/dashboard/worker/referrals", label: "Refer & win", icon: Gift },
   { to: "/dashboard/worker/profile", label: "Profile", icon: User },
+
 ] as const;
 
 
