@@ -9,75 +9,54 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ReferralsRouteImport } from './routes/referrals'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as B2bRouteImport } from './routes/b2b'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkerIdRouteImport } from './routes/worker.$id'
-import { Route as BookWorkerIdRouteImport } from './routes/book.$workerId'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as B2bRouteImport } from './routes/b2b'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as ReferralsRouteImport } from './routes/referrals'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
-import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as BookWorkerIdRouteImport } from './routes/book.$workerId'
+import { Route as WorkerIdRouteImport } from './routes/worker.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
-import { Route as AuthenticatedAdminWorkersRouteImport } from './routes/_authenticated/admin/workers'
-import { Route as AuthenticatedAdminReferralsRouteImport } from './routes/_authenticated/admin/referrals'
-import { Route as AuthenticatedAdminJobsRouteImport } from './routes/_authenticated/admin/jobs'
-import { Route as AuthenticatedAdminDisputesRouteImport } from './routes/_authenticated/admin/disputes'
-import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin/customers'
-import { Route as AuthenticatedAdminCouponsRouteImport } from './routes/_authenticated/admin/coupons'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
-import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
-import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
-import { Route as AuthenticatedDashboardWorkerReferralsRouteImport } from './routes/_authenticated/dashboard.worker.referrals'
-import { Route as AuthenticatedDashboardWorkerProfileRouteImport } from './routes/_authenticated/dashboard.worker.profile'
-import { Route as AuthenticatedDashboardWorkerOverviewRouteImport } from './routes/_authenticated/dashboard.worker.overview'
-import { Route as AuthenticatedDashboardWorkerMessagesRouteImport } from './routes/_authenticated/dashboard.worker.messages'
-import { Route as AuthenticatedDashboardWorkerJobsRouteImport } from './routes/_authenticated/dashboard.worker.jobs'
-import { Route as AuthenticatedDashboardWorkerEarningsRouteImport } from './routes/_authenticated/dashboard.worker.earnings'
-import { Route as AuthenticatedDashboardWorkerDocumentsRouteImport } from './routes/_authenticated/dashboard.worker.documents'
-import { Route as AuthenticatedDashboardWorkerCalendarRouteImport } from './routes/_authenticated/dashboard.worker.calendar'
-import { Route as AuthenticatedDashboardWorkerAvailabilityRouteImport } from './routes/_authenticated/dashboard.worker.availability'
-import { Route as AuthenticatedDashboardWorkerAnalyticsRouteImport } from './routes/_authenticated/dashboard.worker.analytics'
-import { Route as AuthenticatedDashboardClientSettingsRouteImport } from './routes/_authenticated/dashboard/client/settings'
-import { Route as AuthenticatedDashboardClientPaymentsRouteImport } from './routes/_authenticated/dashboard/client/payments'
-import { Route as AuthenticatedDashboardClientOverviewRouteImport } from './routes/_authenticated/dashboard/client/overview'
-import { Route as AuthenticatedDashboardClientMessagesRouteImport } from './routes/_authenticated/dashboard/client/messages'
-import { Route as AuthenticatedDashboardClientFavoritesRouteImport } from './routes/_authenticated/dashboard/client/favorites'
+import { Route as AuthenticatedAdminCouponsRouteImport } from './routes/_authenticated/admin/coupons'
+import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin/customers'
+import { Route as AuthenticatedAdminDisputesRouteImport } from './routes/_authenticated/admin/disputes'
+import { Route as AuthenticatedAdminJobsRouteImport } from './routes/_authenticated/admin/jobs'
+import { Route as AuthenticatedAdminReferralsRouteImport } from './routes/_authenticated/admin/referrals'
+import { Route as AuthenticatedAdminWorkersRouteImport } from './routes/_authenticated/admin/workers'
+import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardClientBookingsRouteImport } from './routes/_authenticated/dashboard/client/bookings'
+import { Route as AuthenticatedDashboardClientFavoritesRouteImport } from './routes/_authenticated/dashboard/client/favorites'
+import { Route as AuthenticatedDashboardClientMessagesRouteImport } from './routes/_authenticated/dashboard/client/messages'
+import { Route as AuthenticatedDashboardClientOverviewRouteImport } from './routes/_authenticated/dashboard/client/overview'
+import { Route as AuthenticatedDashboardClientPaymentsRouteImport } from './routes/_authenticated/dashboard/client/payments'
+import { Route as AuthenticatedDashboardClientSettingsRouteImport } from './routes/_authenticated/dashboard/client/settings'
+import { Route as AuthenticatedDashboardWorkerAnalyticsRouteImport } from './routes/_authenticated/dashboard.worker.analytics'
+import { Route as AuthenticatedDashboardWorkerAvailabilityRouteImport } from './routes/_authenticated/dashboard.worker.availability'
+import { Route as AuthenticatedDashboardWorkerCalendarRouteImport } from './routes/_authenticated/dashboard.worker.calendar'
+import { Route as AuthenticatedDashboardWorkerDocumentsRouteImport } from './routes/_authenticated/dashboard.worker.documents'
+import { Route as AuthenticatedDashboardWorkerEarningsRouteImport } from './routes/_authenticated/dashboard.worker.earnings'
+import { Route as AuthenticatedDashboardWorkerJobsRouteImport } from './routes/_authenticated/dashboard.worker.jobs'
+import { Route as AuthenticatedDashboardWorkerMessagesRouteImport } from './routes/_authenticated/dashboard.worker.messages'
+import { Route as AuthenticatedDashboardWorkerOverviewRouteImport } from './routes/_authenticated/dashboard.worker.overview'
+import { Route as AuthenticatedDashboardWorkerProfileRouteImport } from './routes/_authenticated/dashboard.worker.profile'
+import { Route as AuthenticatedDashboardWorkerReferralsRouteImport } from './routes/_authenticated/dashboard.worker.referrals'
+import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
+import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
 
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReferralsRoute = ReferralsRouteImport.update({
-  id: '/referrals',
-  path: '/referrals',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const B2bRoute = B2bRouteImport.update({
-  id: '/b2b',
-  path: '/b2b',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -85,13 +64,49 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const B2bRoute = B2bRouteImport.update({
+  id: '/b2b',
+  path: '/b2b',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferralsRoute = ReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const BookWorkerIdRoute = BookWorkerIdRouteImport.update({
+  id: '/book/$workerId',
+  path: '/book/$workerId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerIdRoute = WorkerIdRouteImport.update({
@@ -99,59 +114,15 @@ const WorkerIdRoute = WorkerIdRouteImport.update({
   path: '/worker/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BookWorkerIdRoute = BookWorkerIdRouteImport.update({
-  id: '/book/$workerId',
-  path: '/book/$workerId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedDashboardIndexRoute =
-  AuthenticatedDashboardIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
-const AuthenticatedAdminWorkersRoute =
-  AuthenticatedAdminWorkersRouteImport.update({
-    id: '/workers',
-    path: '/workers',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminReferralsRoute =
-  AuthenticatedAdminReferralsRouteImport.update({
-    id: '/referrals',
-    path: '/referrals',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminJobsRoute = AuthenticatedAdminJobsRouteImport.update({
-  id: '/jobs',
-  path: '/jobs',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
-const AuthenticatedAdminDisputesRoute =
-  AuthenticatedAdminDisputesRouteImport.update({
-    id: '/disputes',
-    path: '/disputes',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminCustomersRoute =
-  AuthenticatedAdminCustomersRouteImport.update({
-    id: '/customers',
-    path: '/customers',
+const AuthenticatedAdminCategoriesRoute =
+  AuthenticatedAdminCategoriesRouteImport.update({
+    id: '/categories',
+    path: '/categories',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminCouponsRoute =
@@ -160,106 +131,45 @@ const AuthenticatedAdminCouponsRoute =
     path: '/coupons',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedAdminCategoriesRoute =
-  AuthenticatedAdminCategoriesRouteImport.update({
-    id: '/categories',
-    path: '/categories',
+const AuthenticatedAdminCustomersRoute =
+  AuthenticatedAdminCustomersRouteImport.update({
+    id: '/customers',
+    path: '/customers',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedDashboardWorkerReviewsRoute =
-  AuthenticatedDashboardWorkerReviewsRouteImport.update({
-    id: '/worker/reviews',
-    path: '/worker/reviews',
+const AuthenticatedAdminDisputesRoute =
+  AuthenticatedAdminDisputesRouteImport.update({
+    id: '/disputes',
+    path: '/disputes',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminJobsRoute = AuthenticatedAdminJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminReferralsRoute =
+  AuthenticatedAdminReferralsRouteImport.update({
+    id: '/referrals',
+    path: '/referrals',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminWorkersRoute =
+  AuthenticatedAdminWorkersRouteImport.update({
+    id: '/workers',
+    path: '/workers',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedDashboardIndexRoute =
+  AuthenticatedDashboardIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const AuthenticatedDashboardWorkerRequestsRoute =
-  AuthenticatedDashboardWorkerRequestsRouteImport.update({
-    id: '/worker/requests',
-    path: '/worker/requests',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerReferralsRoute =
-  AuthenticatedDashboardWorkerReferralsRouteImport.update({
-    id: '/worker/referrals',
-    path: '/worker/referrals',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerProfileRoute =
-  AuthenticatedDashboardWorkerProfileRouteImport.update({
-    id: '/worker/profile',
-    path: '/worker/profile',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerOverviewRoute =
-  AuthenticatedDashboardWorkerOverviewRouteImport.update({
-    id: '/worker/overview',
-    path: '/worker/overview',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerMessagesRoute =
-  AuthenticatedDashboardWorkerMessagesRouteImport.update({
-    id: '/worker/messages',
-    path: '/worker/messages',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerJobsRoute =
-  AuthenticatedDashboardWorkerJobsRouteImport.update({
-    id: '/worker/jobs',
-    path: '/worker/jobs',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerEarningsRoute =
-  AuthenticatedDashboardWorkerEarningsRouteImport.update({
-    id: '/worker/earnings',
-    path: '/worker/earnings',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerDocumentsRoute =
-  AuthenticatedDashboardWorkerDocumentsRouteImport.update({
-    id: '/worker/documents',
-    path: '/worker/documents',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerCalendarRoute =
-  AuthenticatedDashboardWorkerCalendarRouteImport.update({
-    id: '/worker/calendar',
-    path: '/worker/calendar',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerAvailabilityRoute =
-  AuthenticatedDashboardWorkerAvailabilityRouteImport.update({
-    id: '/worker/availability',
-    path: '/worker/availability',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardWorkerAnalyticsRoute =
-  AuthenticatedDashboardWorkerAnalyticsRouteImport.update({
-    id: '/worker/analytics',
-    path: '/worker/analytics',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardClientSettingsRoute =
-  AuthenticatedDashboardClientSettingsRouteImport.update({
-    id: '/client/settings',
-    path: '/client/settings',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardClientPaymentsRoute =
-  AuthenticatedDashboardClientPaymentsRouteImport.update({
-    id: '/client/payments',
-    path: '/client/payments',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardClientOverviewRoute =
-  AuthenticatedDashboardClientOverviewRouteImport.update({
-    id: '/client/overview',
-    path: '/client/overview',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardClientMessagesRoute =
-  AuthenticatedDashboardClientMessagesRouteImport.update({
-    id: '/client/messages',
-    path: '/client/messages',
+const AuthenticatedDashboardClientBookingsRoute =
+  AuthenticatedDashboardClientBookingsRouteImport.update({
+    id: '/client/bookings',
+    path: '/client/bookings',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardClientFavoritesRoute =
@@ -268,10 +178,100 @@ const AuthenticatedDashboardClientFavoritesRoute =
     path: '/client/favorites',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const AuthenticatedDashboardClientBookingsRoute =
-  AuthenticatedDashboardClientBookingsRouteImport.update({
-    id: '/client/bookings',
-    path: '/client/bookings',
+const AuthenticatedDashboardClientMessagesRoute =
+  AuthenticatedDashboardClientMessagesRouteImport.update({
+    id: '/client/messages',
+    path: '/client/messages',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardClientOverviewRoute =
+  AuthenticatedDashboardClientOverviewRouteImport.update({
+    id: '/client/overview',
+    path: '/client/overview',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardClientPaymentsRoute =
+  AuthenticatedDashboardClientPaymentsRouteImport.update({
+    id: '/client/payments',
+    path: '/client/payments',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardClientSettingsRoute =
+  AuthenticatedDashboardClientSettingsRouteImport.update({
+    id: '/client/settings',
+    path: '/client/settings',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerAnalyticsRoute =
+  AuthenticatedDashboardWorkerAnalyticsRouteImport.update({
+    id: '/worker/analytics',
+    path: '/worker/analytics',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerAvailabilityRoute =
+  AuthenticatedDashboardWorkerAvailabilityRouteImport.update({
+    id: '/worker/availability',
+    path: '/worker/availability',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerCalendarRoute =
+  AuthenticatedDashboardWorkerCalendarRouteImport.update({
+    id: '/worker/calendar',
+    path: '/worker/calendar',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerDocumentsRoute =
+  AuthenticatedDashboardWorkerDocumentsRouteImport.update({
+    id: '/worker/documents',
+    path: '/worker/documents',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerEarningsRoute =
+  AuthenticatedDashboardWorkerEarningsRouteImport.update({
+    id: '/worker/earnings',
+    path: '/worker/earnings',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerJobsRoute =
+  AuthenticatedDashboardWorkerJobsRouteImport.update({
+    id: '/worker/jobs',
+    path: '/worker/jobs',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerMessagesRoute =
+  AuthenticatedDashboardWorkerMessagesRouteImport.update({
+    id: '/worker/messages',
+    path: '/worker/messages',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerOverviewRoute =
+  AuthenticatedDashboardWorkerOverviewRouteImport.update({
+    id: '/worker/overview',
+    path: '/worker/overview',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerProfileRoute =
+  AuthenticatedDashboardWorkerProfileRouteImport.update({
+    id: '/worker/profile',
+    path: '/worker/profile',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerReferralsRoute =
+  AuthenticatedDashboardWorkerReferralsRouteImport.update({
+    id: '/worker/referrals',
+    path: '/worker/referrals',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerRequestsRoute =
+  AuthenticatedDashboardWorkerRequestsRouteImport.update({
+    id: '/worker/requests',
+    path: '/worker/requests',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardWorkerReviewsRoute =
+  AuthenticatedDashboardWorkerReviewsRouteImport.update({
+    id: '/worker/reviews',
+    path: '/worker/reviews',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 
@@ -539,53 +539,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/referrals': {
-      id: '/referrals'
-      path: '/referrals'
-      fullPath: '/referrals'
-      preLoaderRoute: typeof ReferralsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/b2b': {
-      id: '/b2b'
-      path: '/b2b'
-      fullPath: '/b2b'
-      preLoaderRoute: typeof B2bRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -595,11 +553,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/b2b': {
+      id: '/b2b'
+      path: '/b2b'
+      fullPath: '/b2b'
+      preLoaderRoute: typeof B2bRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referrals': {
+      id: '/referrals'
+      path: '/referrals'
+      fullPath: '/referrals'
+      preLoaderRoute: typeof ReferralsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/book/$workerId': {
+      id: '/book/$workerId'
+      path: '/book/$workerId'
+      fullPath: '/book/$workerId'
+      preLoaderRoute: typeof BookWorkerIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/$id': {
@@ -609,81 +630,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/book/$workerId': {
-      id: '/book/$workerId'
-      path: '/book/$workerId'
-      fullPath: '/book/$workerId'
-      preLoaderRoute: typeof BookWorkerIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/dashboard/': {
-      id: '/_authenticated/dashboard/'
-      path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/workers': {
-      id: '/_authenticated/admin/workers'
-      path: '/workers'
-      fullPath: '/admin/workers'
-      preLoaderRoute: typeof AuthenticatedAdminWorkersRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/referrals': {
-      id: '/_authenticated/admin/referrals'
-      path: '/referrals'
-      fullPath: '/admin/referrals'
-      preLoaderRoute: typeof AuthenticatedAdminReferralsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/jobs': {
-      id: '/_authenticated/admin/jobs'
-      path: '/jobs'
-      fullPath: '/admin/jobs'
-      preLoaderRoute: typeof AuthenticatedAdminJobsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/disputes': {
-      id: '/_authenticated/admin/disputes'
-      path: '/disputes'
-      fullPath: '/admin/disputes'
-      preLoaderRoute: typeof AuthenticatedAdminDisputesRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/customers': {
-      id: '/_authenticated/admin/customers'
-      path: '/customers'
-      fullPath: '/admin/customers'
-      preLoaderRoute: typeof AuthenticatedAdminCustomersRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/coupons': {
-      id: '/_authenticated/admin/coupons'
-      path: '/coupons'
-      fullPath: '/admin/coupons'
-      preLoaderRoute: typeof AuthenticatedAdminCouponsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/categories': {
@@ -693,116 +644,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/dashboard/worker/reviews': {
-      id: '/_authenticated/dashboard/worker/reviews'
-      path: '/worker/reviews'
-      fullPath: '/dashboard/worker/reviews'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerReviewsRouteImport
+    '/_authenticated/admin/coupons': {
+      id: '/_authenticated/admin/coupons'
+      path: '/coupons'
+      fullPath: '/admin/coupons'
+      preLoaderRoute: typeof AuthenticatedAdminCouponsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/customers': {
+      id: '/_authenticated/admin/customers'
+      path: '/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AuthenticatedAdminCustomersRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/disputes': {
+      id: '/_authenticated/admin/disputes'
+      path: '/disputes'
+      fullPath: '/admin/disputes'
+      preLoaderRoute: typeof AuthenticatedAdminDisputesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/jobs': {
+      id: '/_authenticated/admin/jobs'
+      path: '/jobs'
+      fullPath: '/admin/jobs'
+      preLoaderRoute: typeof AuthenticatedAdminJobsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/referrals': {
+      id: '/_authenticated/admin/referrals'
+      path: '/referrals'
+      fullPath: '/admin/referrals'
+      preLoaderRoute: typeof AuthenticatedAdminReferralsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/workers': {
+      id: '/_authenticated/admin/workers'
+      path: '/workers'
+      fullPath: '/admin/workers'
+      preLoaderRoute: typeof AuthenticatedAdminWorkersRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/dashboard/': {
+      id: '/_authenticated/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/_authenticated/dashboard/worker/requests': {
-      id: '/_authenticated/dashboard/worker/requests'
-      path: '/worker/requests'
-      fullPath: '/dashboard/worker/requests'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerRequestsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/referrals': {
-      id: '/_authenticated/dashboard/worker/referrals'
-      path: '/worker/referrals'
-      fullPath: '/dashboard/worker/referrals'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerReferralsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/profile': {
-      id: '/_authenticated/dashboard/worker/profile'
-      path: '/worker/profile'
-      fullPath: '/dashboard/worker/profile'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerProfileRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/overview': {
-      id: '/_authenticated/dashboard/worker/overview'
-      path: '/worker/overview'
-      fullPath: '/dashboard/worker/overview'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerOverviewRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/messages': {
-      id: '/_authenticated/dashboard/worker/messages'
-      path: '/worker/messages'
-      fullPath: '/dashboard/worker/messages'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerMessagesRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/jobs': {
-      id: '/_authenticated/dashboard/worker/jobs'
-      path: '/worker/jobs'
-      fullPath: '/dashboard/worker/jobs'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerJobsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/earnings': {
-      id: '/_authenticated/dashboard/worker/earnings'
-      path: '/worker/earnings'
-      fullPath: '/dashboard/worker/earnings'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerEarningsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/documents': {
-      id: '/_authenticated/dashboard/worker/documents'
-      path: '/worker/documents'
-      fullPath: '/dashboard/worker/documents'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerDocumentsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/calendar': {
-      id: '/_authenticated/dashboard/worker/calendar'
-      path: '/worker/calendar'
-      fullPath: '/dashboard/worker/calendar'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerCalendarRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/availability': {
-      id: '/_authenticated/dashboard/worker/availability'
-      path: '/worker/availability'
-      fullPath: '/dashboard/worker/availability'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerAvailabilityRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/worker/analytics': {
-      id: '/_authenticated/dashboard/worker/analytics'
-      path: '/worker/analytics'
-      fullPath: '/dashboard/worker/analytics'
-      preLoaderRoute: typeof AuthenticatedDashboardWorkerAnalyticsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/client/settings': {
-      id: '/_authenticated/dashboard/client/settings'
-      path: '/client/settings'
-      fullPath: '/dashboard/client/settings'
-      preLoaderRoute: typeof AuthenticatedDashboardClientSettingsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/client/payments': {
-      id: '/_authenticated/dashboard/client/payments'
-      path: '/client/payments'
-      fullPath: '/dashboard/client/payments'
-      preLoaderRoute: typeof AuthenticatedDashboardClientPaymentsRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/client/overview': {
-      id: '/_authenticated/dashboard/client/overview'
-      path: '/client/overview'
-      fullPath: '/dashboard/client/overview'
-      preLoaderRoute: typeof AuthenticatedDashboardClientOverviewRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
-    '/_authenticated/dashboard/client/messages': {
-      id: '/_authenticated/dashboard/client/messages'
-      path: '/client/messages'
-      fullPath: '/dashboard/client/messages'
-      preLoaderRoute: typeof AuthenticatedDashboardClientMessagesRouteImport
+    '/_authenticated/dashboard/client/bookings': {
+      id: '/_authenticated/dashboard/client/bookings'
+      path: '/client/bookings'
+      fullPath: '/dashboard/client/bookings'
+      preLoaderRoute: typeof AuthenticatedDashboardClientBookingsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/client/favorites': {
@@ -812,11 +707,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardClientFavoritesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/_authenticated/dashboard/client/bookings': {
-      id: '/_authenticated/dashboard/client/bookings'
-      path: '/client/bookings'
-      fullPath: '/dashboard/client/bookings'
-      preLoaderRoute: typeof AuthenticatedDashboardClientBookingsRouteImport
+    '/_authenticated/dashboard/client/messages': {
+      id: '/_authenticated/dashboard/client/messages'
+      path: '/client/messages'
+      fullPath: '/dashboard/client/messages'
+      preLoaderRoute: typeof AuthenticatedDashboardClientMessagesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/client/overview': {
+      id: '/_authenticated/dashboard/client/overview'
+      path: '/client/overview'
+      fullPath: '/dashboard/client/overview'
+      preLoaderRoute: typeof AuthenticatedDashboardClientOverviewRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/client/payments': {
+      id: '/_authenticated/dashboard/client/payments'
+      path: '/client/payments'
+      fullPath: '/dashboard/client/payments'
+      preLoaderRoute: typeof AuthenticatedDashboardClientPaymentsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/client/settings': {
+      id: '/_authenticated/dashboard/client/settings'
+      path: '/client/settings'
+      fullPath: '/dashboard/client/settings'
+      preLoaderRoute: typeof AuthenticatedDashboardClientSettingsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/analytics': {
+      id: '/_authenticated/dashboard/worker/analytics'
+      path: '/worker/analytics'
+      fullPath: '/dashboard/worker/analytics'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/availability': {
+      id: '/_authenticated/dashboard/worker/availability'
+      path: '/worker/availability'
+      fullPath: '/dashboard/worker/availability'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerAvailabilityRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/calendar': {
+      id: '/_authenticated/dashboard/worker/calendar'
+      path: '/worker/calendar'
+      fullPath: '/dashboard/worker/calendar'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerCalendarRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/documents': {
+      id: '/_authenticated/dashboard/worker/documents'
+      path: '/worker/documents'
+      fullPath: '/dashboard/worker/documents'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerDocumentsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/earnings': {
+      id: '/_authenticated/dashboard/worker/earnings'
+      path: '/worker/earnings'
+      fullPath: '/dashboard/worker/earnings'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerEarningsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/jobs': {
+      id: '/_authenticated/dashboard/worker/jobs'
+      path: '/worker/jobs'
+      fullPath: '/dashboard/worker/jobs'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerJobsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/messages': {
+      id: '/_authenticated/dashboard/worker/messages'
+      path: '/worker/messages'
+      fullPath: '/dashboard/worker/messages'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerMessagesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/overview': {
+      id: '/_authenticated/dashboard/worker/overview'
+      path: '/worker/overview'
+      fullPath: '/dashboard/worker/overview'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerOverviewRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/profile': {
+      id: '/_authenticated/dashboard/worker/profile'
+      path: '/worker/profile'
+      fullPath: '/dashboard/worker/profile'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerProfileRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/referrals': {
+      id: '/_authenticated/dashboard/worker/referrals'
+      path: '/worker/referrals'
+      fullPath: '/dashboard/worker/referrals'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerReferralsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/requests': {
+      id: '/_authenticated/dashboard/worker/requests'
+      path: '/worker/requests'
+      fullPath: '/dashboard/worker/requests'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerRequestsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/worker/reviews': {
+      id: '/_authenticated/dashboard/worker/reviews'
+      path: '/worker/reviews'
+      fullPath: '/dashboard/worker/reviews'
+      preLoaderRoute: typeof AuthenticatedDashboardWorkerReviewsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
   }
