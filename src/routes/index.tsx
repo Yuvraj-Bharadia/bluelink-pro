@@ -14,6 +14,16 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "BlueLink — Find a service" },
+      { name: "description", content: "Find verified service providers near you, book a service and manage your jobs with BlueLink." },
+      { property: "og:title", content: "BlueLink — Find a service" },
+      { property: "og:description", content: "Find verified service providers near you, book a service and manage your jobs with BlueLink." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Landing,
 });
 

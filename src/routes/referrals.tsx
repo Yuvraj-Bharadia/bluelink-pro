@@ -76,7 +76,7 @@ function ReferralsPage() {
           </div>
           <ul className="mt-4 space-y-2 text-muted-foreground">
             <li>• One winner takes AED 500, paid into their BlueLink wallet.</li>
-            <li>• Unlimited entries — every worker you refer is another ticket.</li>
+            <li>• Unlimited entries — every service provider you refer is another ticket.</li>
             <li>• Referred service providers get one entry too, just for joining.</li>
             <li>• Referrals only count when the new service provider signs up with your link and creates a service provider account.</li>
             <li>• BlueLink is always free for service providers — referrals never cost anything.</li>

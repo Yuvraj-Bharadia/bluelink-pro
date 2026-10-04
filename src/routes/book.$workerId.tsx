@@ -19,6 +19,8 @@ export const Route = createFileRoute("/book/$workerId")({
       { name: "description", content: "Book a verified service provider on BlueLink." },
       { property: "og:title", content: "Book a service provider — BlueLink" },
       { property: "og:description", content: "Schedule and confirm your booking." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: BookPage,

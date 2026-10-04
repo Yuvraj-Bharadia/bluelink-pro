@@ -10,7 +10,7 @@ export const Route = createFileRoute("/b2b")({
   head: () => ({
     meta: [
       { title: "B2B & Partnerships — Join BlueLink" },
-      { name: "description", content: "Partner with BlueLink: hire verified UAE service providers at scale, sponsor our mission, or invest in fair access to work for blue-collar and migrant workers." },
+      { name: "description", content: "Partner with BlueLink: hire verified UAE service providers at scale, sponsor our mission, or invest in fair access to work for blue-collar and migrant service providers." },
       { property: "og:title", content: "B2B & Partnerships — Join BlueLink" },
       { property: "og:description", content: "Hire at scale, sponsor, or invest in BlueLink." },
       { property: "og:type", content: "website" },
