@@ -15,9 +15,9 @@ import { BookingRequestDialog } from "@/components/booking-request-dialog";
 export const Route = createFileRoute("/worker/$id")({
   head: () => ({
     meta: [
-      { title: "Worker profile — BlueLink" },
+      { title: "Service provider profile — BlueLink" },
       { name: "description", content: "View ratings, verified credentials, portfolio and availability, then book this pro on BlueLink." },
-      { property: "og:title", content: "Worker profile — BlueLink" },
+      { property: "og:title", content: "Service provider profile — BlueLink" },
       { property: "og:description", content: "Ratings, credentials, portfolio and booking for this BlueLink pro." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,10 +26,10 @@ export const Route = createFileRoute("/worker/$id")({
   component: WorkerProfile,
 
   errorComponent: () => (
-    <div className="p-12 text-center text-muted-foreground">Couldn't load this worker.</div>
+    <div className="p-12 text-center text-muted-foreground">Couldn't load this service provider.</div>
   ),
   notFoundComponent: () => (
-    <div className="p-12 text-center text-muted-foreground">Worker not found.</div>
+    <div className="p-12 text-center text-muted-foreground">Service provider not found.</div>
   ),
 });
 
@@ -79,7 +79,7 @@ function WorkerProfile() {
   const share = async () => {
     const url = window.location.href;
     if (navigator.share) {
-      try { await navigator.share({ title: "BlueLink worker", url }); return; } catch { /* cancelled */ }
+      try { await navigator.share({ title: "BlueLink service provider", url }); return; } catch { /* cancelled */ }
     }
     await navigator.clipboard.writeText(url);
     toast.success("Link copied");
@@ -152,7 +152,7 @@ function WorkerProfile() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h1 className="font-display text-3xl font-bold">{profile?.full_name ?? "Worker"}</h1>
+                  <h1 className="font-display text-3xl font-bold">{profile?.full_name ?? "Service provider"}</h1>
                   {worker.verification_status === "verified" && (
                     <Badge className="gap-1"><Shield className="size-3" /> Verified</Badge>
                   )}
@@ -174,7 +174,7 @@ function WorkerProfile() {
               </TabsList>
               <TabsContent value="about" className="mt-4">
                 <Card><CardContent className="p-6">
-                  <p className="text-sm leading-relaxed text-muted-foreground">{worker.bio ?? "This worker hasn't added a bio yet."}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{worker.bio ?? "This service provider hasn't added a bio yet."}</p>
                   <div className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                     <Stat label="Experience" value={`${worker.years_experience ?? 0} yrs`} />
                     <Stat label="Languages" value={(worker.languages ?? []).join(", ") || "—"} />
@@ -186,7 +186,7 @@ function WorkerProfile() {
               <TabsContent value="services" className="mt-4">
                 <Card><CardContent className="p-6">
                   {cats.length === 0 && skills.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">This worker hasn't listed services yet.</p>
+                    <p className="text-sm text-muted-foreground">This service provider hasn't listed services yet.</p>
                   ) : (
                     <div className="space-y-4">
                       {cats.length > 0 && (
@@ -262,7 +262,7 @@ function WorkerProfile() {
                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
                   <div className="font-display text-2xl font-bold">${worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
                 </div>
-                <BookingRequestDialog workerId={id} workerName={profile?.full_name ?? "this worker"} services={cats} />
+                <BookingRequestDialog workerId={id} workerName={profile?.full_name ?? "this service provider"} services={cats} />
                 {waHref && (
                   <Button className="w-full" size="lg" variant="outline" asChild>
                     <a href={waHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>

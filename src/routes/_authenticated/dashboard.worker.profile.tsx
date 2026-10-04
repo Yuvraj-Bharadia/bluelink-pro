@@ -177,7 +177,7 @@ function WorkerProfileEdit() {
       </Card>
 
       <Card className="shadow-soft">
-        <CardHeader><CardTitle>Worker details</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Service provider details</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           <div><Label>Bio</Label><Textarea rows={4} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} /></div>
           <div className="grid gap-4 sm:grid-cols-2">

@@ -27,10 +27,10 @@ export const Route = createFileRoute("/search")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Browse workers — BlueLink" },
-      { name: "description", content: "Search verified workers on BlueLink by trade, rating, price, and distance from you." },
-      { property: "og:title", content: "Browse workers — BlueLink" },
-      { property: "og:description", content: "Search verified workers on BlueLink." },
+      { title: "Find a service — BlueLink" },
+      { name: "description", content: "Find verified service providers on BlueLink by trade, rating, price, and distance from you." },
+      { property: "og:title", content: "Find a service — BlueLink" },
+      { property: "og:description", content: "Find verified service providers on BlueLink." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -182,7 +182,7 @@ function SearchPage() {
         .filter((w) => w.lat !== null && w.lng !== null)
         .map((w) => ({
           id: w.user_id,
-          name: w.full_name ?? "Worker",
+          name: w.full_name ?? "Service provider",
           lat: w.lat as number,
           lng: w.lng as number,
           radiusKm: w.radius_km,
@@ -199,7 +199,7 @@ function SearchPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Search className="size-5" /></span>Find a worker</h1>
+            <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Search className="size-5" /></span>Find a service</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {q ? <>Results for "<span className="font-medium text-foreground">{q}</span>"</> : "Browse verified pros near you."}
             </p>
@@ -289,7 +289,7 @@ function SearchPage() {
               <EmptyState
                 icon={MapIcon}
                 title="Nothing to map yet"
-                description="None of these workers have published a service area. Switch to the list view to browse them."
+                description="None of these service providers have published a service area. Switch to the list view to browse them."
               />
             ) : (
               <>
@@ -304,7 +304,7 @@ function SearchPage() {
                   <Card className="mt-3">
                     <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
                       <div>
-                        <div className="font-display font-semibold">{selected.full_name ?? "Worker"}</div>
+                        <div className="font-display font-semibold">{selected.full_name ?? "Service provider"}</div>
                         <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1"><Star className="size-3 fill-warning text-warning" />{selected.rating_avg?.toFixed?.(1) ?? "New"}</span>
                           <span className="flex items-center gap-1"><MapPin className="size-3" />{selected.area_name}{selected.distance_km !== null ? ` · ${formatKm(selected.distance_km)}` : ""}</span>
@@ -347,11 +347,11 @@ function SearchPage() {
         ) : !workers || workers.length === 0 ? (
           <EmptyState
             icon={SearchIcon}
-            title="No workers found"
+            title="No service providers found"
             description={
               sort === "distance"
-                ? "No workers have a service area near you yet. Try clearing the location filter."
-                : "Try a different search term or clear filters. As BlueLink grows, more verified workers will appear here."
+                ? "No service providers have a service area near you yet. Try clearing the location filter."
+                : "Try a different search term or clear filters. As BlueLink grows, more verified service providers will appear here."
             }
           />
         ) : (
@@ -366,7 +366,7 @@ function SearchPage() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-display font-semibold">{w.full_name ?? "Worker"}</span>
+                          <span className="font-display font-semibold">{w.full_name ?? "Service provider"}</span>
                           {w.verification_status === "verified" && <Badge variant="secondary" className="text-xs">Verified</Badge>}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">

@@ -115,7 +115,7 @@ function AuthPage() {
         <div className="max-w-md">
           <h2 className="font-display text-3xl font-bold leading-tight">Skilled help, one tap away.</h2>
           <p className="mt-4 text-primary-foreground/85">
-            Join thousands booking verified workers — or start earning on your own schedule.
+            Join thousands booking verified service providers — or start earning on your own schedule.
           </p>
         </div>
         <div className="text-sm text-primary-foreground/70">© {new Date().getFullYear()} BlueLink</div>
@@ -160,7 +160,7 @@ function AuthPage() {
                   >
                     <UserRound className={"size-5 " + (role === "client" ? "text-primary" : "text-muted-foreground")} />
                     <div className="font-semibold">Client</div>
-                    <div className="text-xs text-muted-foreground">I want to hire workers</div>
+                    <div className="text-xs text-muted-foreground">I want to book services</div>
                   </button>
                   <button
                     type="button"
@@ -168,7 +168,7 @@ function AuthPage() {
                     className={"flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-all " + (role === "worker" ? "border-primary bg-primary-soft" : "border-input hover:bg-accent")}
                   >
                     <HardHat className={"size-5 " + (role === "worker" ? "text-primary" : "text-muted-foreground")} />
-                    <div className="font-semibold">Worker</div>
+                    <div className="font-semibold">Service provider</div>
                     <div className="text-xs text-muted-foreground">I want to offer services</div>
                   </button>
                 </div>

@@ -41,13 +41,13 @@ function Favorites() {
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Heart className="size-5" /></span>Favorites</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin text-muted-foreground" /> :
         !data || data.length === 0 ? (
-          <EmptyState icon={Heart} title="No favorites yet" description="Save workers you love to book again." actionLabel="Browse" actionHref="/search" />
+          <EmptyState icon={Heart} title="No favorites yet" description="Save service providers you love to book again." actionLabel="Browse" actionHref="/search" />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((w) => (
               <Card key={w.user_id} className="shadow-soft">
                 <CardContent className="p-5">
-                  <div className="font-display font-semibold">{w.profile?.full_name ?? "Worker"}</div>
+                  <div className="font-display font-semibold">{w.profile?.full_name ?? "Service provider"}</div>
                   <div className="mt-1 text-sm text-muted-foreground">${w.hourly_rate ?? "—"}/hr · ★ {w.rating_avg?.toFixed?.(1) ?? "New"}</div>
                   <div className="mt-4 flex gap-2">
                     <Button asChild size="sm" className="flex-1"><Link to="/worker/$id" params={{ id: w.user_id }}>View</Link></Button>

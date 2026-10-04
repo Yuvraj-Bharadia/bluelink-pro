@@ -91,7 +91,7 @@ export function BookingRequestDialog({
     setOpen(false);
     setSlot(null);
     setMessage("");
-    toast.success("Request sent — the worker will confirm shortly");
+    toast.success("Request sent — the service provider will confirm shortly");
     qc.invalidateQueries({ queryKey: ["worker-slots"] });
   };
 
@@ -100,7 +100,7 @@ export function BookingRequestDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        {trigger ?? <Button className="w-full" size="lg"><CalendarClock className="me-2 size-4" />Contact worker</Button>}
+        {trigger ?? <Button className="w-full" size="lg"><CalendarClock className="me-2 size-4" />Contact provider</Button>}
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
@@ -114,7 +114,7 @@ export function BookingRequestDialog({
             {isLoading ? (
               <div className="py-6 text-center"><Loader2 className="mx-auto size-4 animate-spin" /></div>
             ) : grouped.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">This worker hasn't published availability yet. Try messaging them instead.</p>
+              <p className="mt-2 text-sm text-muted-foreground">This service provider hasn't published availability yet. Try messaging them instead.</p>
             ) : (
               <div className="mt-2 max-h-56 space-y-3 overflow-y-auto rounded-lg border p-3">
                 {grouped.map(([day, items]) => (

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/b2b")({
   head: () => ({
     meta: [
       { title: "B2B & Partnerships — Join BlueLink" },
-      { name: "description", content: "Partner with BlueLink: hire verified UAE workers at scale, sponsor our mission, or invest in fair access to work for blue-collar and migrant workers." },
+      { name: "description", content: "Partner with BlueLink: hire verified UAE service providers at scale, sponsor our mission, or invest in fair access to work for blue-collar and migrant workers." },
       { property: "og:title", content: "B2B & Partnerships — Join BlueLink" },
       { property: "og:description", content: "Hire at scale, sponsor, or invest in BlueLink." },
       { property: "og:type", content: "website" },
@@ -24,13 +24,13 @@ const TRACKS = [
   {
     icon: Building2,
     t: "Businesses hiring at scale",
-    d: "Facilities, hospitality, construction, retail and events teams — source verified workers on demand, with transparent hourly rates and no agency commission.",
+    d: "Facilities, hospitality, construction, retail and events teams — source verified service providers on demand, with transparent hourly rates and no agency commission.",
     points: ["Bulk and recurring bookings", "Verified IDs and trade certifications", "Consolidated monthly invoicing"],
   },
   {
     icon: Handshake,
     t: "NGOs & community partners",
-    d: "We work with labour-welfare groups, camps and community organisations to onboard workers who would never find these jobs online.",
+    d: "We work with labour-welfare groups, camps and community organisations to onboard service providers who would never find these jobs online.",
     points: ["Free onboarding drives", "Multilingual support", "Offline sign-up assistance"],
   },
   {
@@ -54,7 +54,7 @@ function B2BPage() {
           Join us in making work fair.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          BlueLink removes the middlemen between UAE workers and the people who need them. Whether
+          BlueLink removes the middlemen between UAE service providers and the people who need them. Whether
           you hire at scale, run a community programme, or want to invest in the cause — there's a
           way in.
         </p>
@@ -92,9 +92,9 @@ function B2BPage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid gap-4 rounded-3xl border bg-card p-8 shadow-soft sm:grid-cols-3">
           {[
-            { i: Users, k: "Verified workforce", v: "Identity and trade checks on every worker" },
-            { i: HeartHandshake, k: "Zero worker fees", v: "Workers never pay to find a job" },
-            { i: TrendingUp, k: "Transparent pricing", v: "Hourly rates set by workers, visible upfront" },
+            { i: Users, k: "Verified workforce", v: "Identity and trade checks on every service provider" },
+            { i: HeartHandshake, k: "Zero provider fees", v: "Service providers never pay to find a job" },
+            { i: TrendingUp, k: "Transparent pricing", v: "Hourly rates set by service providers, visible upfront" },
           ].map((s) => (
             <div key={s.k}>
               <s.i className="size-5 text-primary" />

@@ -46,7 +46,7 @@ function AdminDisputes() {
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (
-        <EmptyState icon={ShieldAlert} title="No disputes" description="Reports raised by clients or workers land here." />
+        <EmptyState icon={ShieldAlert} title="No disputes" description="Reports raised by clients or service providers land here." />
       ) : (
         <div className="space-y-3">
           {data.map((r) => (

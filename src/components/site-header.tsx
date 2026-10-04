@@ -35,10 +35,10 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
           <Link to="/search" className="text-sm text-muted-foreground hover:text-foreground">
-            Browse workers
+            Find a service
           </Link>
           <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }} className="text-sm text-muted-foreground hover:text-foreground">
-            Become a worker
+            Become a service provider
           </Link>
           <Link to="/referrals" className="text-sm text-muted-foreground hover:text-foreground">
             Refer & win

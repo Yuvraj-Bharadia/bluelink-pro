@@ -7,9 +7,9 @@ import { ArrowRight, Bike, Globe2, HeartHandshake, ShieldCheck, Target, Users } 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About BlueLink — Fair, direct work for UAE workers" },
-      { name: "description", content: "BlueLink connects blue-collar and migrant workers in the UAE directly to fair, verified employment. Meet founder Yuvraj Bharadia and our mission." },
-      { property: "og:title", content: "About BlueLink — Fair, direct work for UAE workers" },
+      { title: "About BlueLink — Fair, direct work for UAE service providers" },
+      { name: "description", content: "BlueLink connects blue-collar and migrant service providers in the UAE directly to fair, verified employment. Meet founder Yuvraj Bharadia and our mission." },
+      { property: "og:title", content: "About BlueLink — Fair, direct work for UAE service providers" },
       { property: "og:description", content: "Our mission, our goals, and the founder behind BlueLink." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -19,8 +19,8 @@ export const Route = createFileRoute("/about")({
 });
 
 const VALUES = [
-  { icon: ShieldCheck, t: "Verified, not filtered", d: "Every worker is identity-checked so trust doesn't cost a commission." },
-  { icon: HeartHandshake, t: "No middlemen", d: "Workers keep what they earn. Clients pay a fair, transparent price." },
+  { icon: ShieldCheck, t: "Verified, not filtered", d: "Every service provider is identity-checked so trust doesn't cost a commission." },
+  { icon: HeartHandshake, t: "No middlemen", d: "Service providers keep what they earn. Clients pay a fair, transparent price." },
   { icon: Globe2, t: "Built for migrants", d: "Multilingual, mobile-first, and designed for people paid by the hour." },
 ];
 
@@ -37,7 +37,7 @@ function AboutPage() {
           Dignity in work begins with fair access to it.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          BlueLink is a UAE platform that connects blue-collar and migrant workers directly to
+          BlueLink is a UAE platform that connects blue-collar and migrant service providers directly to
           verified, fairly-paid jobs — removing the opaque, fee-charging intermediaries that
           dominate how this workforce finds work.
         </p>
@@ -51,7 +51,7 @@ function AboutPage() {
               <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Target className="size-5" /></div>
               <h2 className="mt-4 font-display text-2xl font-bold">Our mission</h2>
               <p className="mt-3 text-muted-foreground">
-                To give every blue-collar and migrant worker in the UAE a direct, dignified route to
+                To give every blue-collar and migrant service provider in the UAE a direct, dignified route to
                 employment — one where they are found on merit, paid on time, and never charged a
                 fee for the right to work.
               </p>
@@ -62,10 +62,10 @@ function AboutPage() {
               <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><ArrowRight className="size-5" /></div>
               <h2 className="mt-4 font-display text-2xl font-bold">Our goals</h2>
               <ul className="mt-3 space-y-2 text-muted-foreground">
-                <li>• Onboard and verify workers across every trade in the UAE.</li>
-                <li>• Keep the platform free for workers, forever.</li>
+                <li>• Onboard and verify service providers across every trade in the UAE.</li>
+                <li>• Keep the platform free for service providers, forever.</li>
                 <li>• Make transparent, on-time payment the default, not a promise.</li>
-                <li>• Partner with employers and NGOs to reach workers offline too.</li>
+                <li>• Partner with employers and NGOs to reach service providers offline too.</li>
               </ul>
             </CardContent>
           </Card>
@@ -100,14 +100,14 @@ function AboutPage() {
           <div className="space-y-4 text-muted-foreground">
             <p>
               Yuvraj Bharadia is the founder of BlueLink, a platform built to connect blue-collar and
-              migrant workers in the UAE directly to fair, verified employment — reducing their
+              migrant service providers in the UAE directly to fair, verified employment — reducing their
               dependence on the opaque, fee-charging intermediaries who dominate how this workforce
               finds jobs.
             </p>
             <p>
-              His commitment to these workers runs across everything he builds: he also founded
+              His commitment to these service providers runs across everything he builds: he also founded
               <span className="font-medium text-foreground"> Bikeford</span>, a grassroots initiative
-              that has repaired and donated over 80 bicycles to blue-collar workers in the UAE to
+              that has repaired and donated over 80 bicycles to blue-collar service providers in the UAE to
               ease their daily commute.
             </p>
             <p>

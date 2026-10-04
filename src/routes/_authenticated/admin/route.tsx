@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const NAV = [
   { to: "/admin", label: "Verifications", icon: ShieldCheck, exact: true },
-  { to: "/admin/workers", label: "Workers", icon: HardHat, exact: false },
+  { to: "/admin/workers", label: "Service providers", icon: HardHat, exact: false },
   { to: "/admin/customers", label: "Customers", icon: UserRound, exact: false },
   { to: "/admin/jobs", label: "Jobs", icon: Briefcase, exact: false },
   { to: "/admin/referrals", label: "Referrals", icon: Gift, exact: false },

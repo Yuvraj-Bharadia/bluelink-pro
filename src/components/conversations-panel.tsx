@@ -58,7 +58,7 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
     <div className="space-y-4">
       <h1 className="font-display text-3xl font-bold">Messages</h1>
       {!conversations || conversations.length === 0 ? (
-        <EmptyState icon={MessageSquare} title="No conversations" description="Message a worker from their profile to start a conversation." />
+        <EmptyState icon={MessageSquare} title="No conversations" description="Message a service provider from their profile to start a conversation." />
       ) : (
         <div className="grid gap-4 md:grid-cols-[280px_1fr]">
           <Card className="shadow-soft"><CardContent className="p-2">
