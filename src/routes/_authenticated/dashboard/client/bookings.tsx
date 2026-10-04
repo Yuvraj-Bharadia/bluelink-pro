@@ -63,7 +63,7 @@ function ClientBookings() {
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (
-        <EmptyState icon={Calendar} title="No bookings yet" description="Find a worker and book your first job." actionLabel="Browse workers" actionHref="/search" />
+        <EmptyState icon={Calendar} title="No bookings yet" description="Find a service and book your first job." actionLabel="Find a service" actionHref="/search" />
       ) : (
         <div className="space-y-3">
           {data.map((b) => (
@@ -71,7 +71,7 @@ function ClientBookings() {
               <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <div className="font-display font-semibold">{b.worker?.full_name ?? "Worker"}</div>
+                    <div className="font-display font-semibold">{b.worker?.full_name ?? "Service provider"}</div>
                     <Badge className={STATUS_COLOR[b.status] ?? ""}>{b.status.replaceAll("_", " ")}</Badge>
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">{new Date(b.scheduled_start).toLocaleString()} · {b.notes?.slice(0, 80) ?? ""}</div>

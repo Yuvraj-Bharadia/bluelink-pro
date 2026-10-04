@@ -60,13 +60,13 @@ function AdminVerifications() {
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (
-        <EmptyState icon={ShieldCheck} title="Nothing to review" description="Worker documents appear here as soon as they are submitted." />
+        <EmptyState icon={ShieldCheck} title="Nothing to review" description="Service provider documents appear here as soon as they are submitted." />
       ) : (
         <div className="space-y-3">
           {data.map((d) => (
             <Card key={d.id} className="shadow-soft"><CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
               <div>
-                <div className="font-display font-semibold">{d.worker?.full_name ?? d.worker?.email ?? "Worker"}</div>
+                <div className="font-display font-semibold">{d.worker?.full_name ?? d.worker?.email ?? "Service provider"}</div>
                 <div className="text-sm text-muted-foreground">{d.type.replaceAll("_", " ")} · {new Date(d.created_at).toLocaleDateString()}</div>
               </div>
               <div className="flex flex-wrap items-center gap-2">

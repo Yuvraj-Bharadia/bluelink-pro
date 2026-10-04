@@ -76,7 +76,7 @@ function WorkerReferralsPage() {
         <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Gift className="size-5" /></div>
         <div>
           <h1 className="font-display text-2xl font-bold">Refer & win</h1>
-          <p className="text-sm text-muted-foreground">Share your link — every worker who joins gets you a ticket in the AED 500 draw.</p>
+          <p className="text-sm text-muted-foreground">Share your link — every service provider who joins gets you a ticket in the AED 500 draw.</p>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ function WorkerReferralsPage() {
         <Card className="shadow-soft"><CardContent className="p-6">
           <Users className="size-5 text-primary" />
           <div className="mt-3 font-display text-3xl font-bold">{referrals?.length ?? 0}</div>
-          <div className="text-sm text-muted-foreground">Workers referred</div>
+          <div className="text-sm text-muted-foreground">Service providers referred</div>
         </CardContent></Card>
         <Card className="shadow-soft"><CardContent className="p-6">
           <Ticket className="size-5 text-primary" />
@@ -113,7 +113,7 @@ function WorkerReferralsPage() {
                 </div>
               </div>
               <p className="mt-3 text-sm text-muted-foreground">
-                Your code: <span className="font-mono font-semibold text-foreground">{code}</span> — new workers can also type it during sign-up.
+                Your code: <span className="font-mono font-semibold text-foreground">{code}</span> — new service providers can also type it during sign-up.
               </p>
             </>
           )}

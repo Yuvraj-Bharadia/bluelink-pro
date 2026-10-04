@@ -14,6 +14,16 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "BlueLink — Find a service" },
+      { name: "description", content: "Find verified service providers near you, book a service and manage your jobs with BlueLink." },
+      { property: "og:title", content: "BlueLink — Find a service" },
+      { property: "og:description", content: "Find verified service providers near you, book a service and manage your jobs with BlueLink." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Landing,
 });
 
@@ -81,7 +91,7 @@ function Landing() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-soft">
               <span className="inline-block size-1.5 rounded-full bg-success" />
-              Verified workers, secure payments
+              Verified service providers, secure payments
             </div>
             <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">
               Skilled help,{" "}
@@ -110,7 +120,7 @@ function Landing() {
                 />
               </div>
               <Button type="submit" size="lg" className="rounded-xl">
-                Find workers
+                Find a service
               </Button>
             </form>
 
@@ -160,7 +170,7 @@ function Landing() {
           <h2 className="text-center font-display text-2xl font-bold sm:text-3xl">How BlueLink works</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
-              { t: "Search", d: "Browse verified workers near you by trade, rating, and price." },
+              { t: "Search", d: "Browse verified service providers near you by trade, rating, and price." },
               { t: "Book", d: "Pick a time slot or request instant help. Pay securely — held in escrow." },
               { t: "Relax", d: "Track live status, chat, and release payment after you're happy." },
             ].map((s, i) => (
@@ -180,7 +190,7 @@ function Landing() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-4 rounded-3xl border bg-card p-8 shadow-lifted sm:grid-cols-3">
           {[
-            { k: "10,000+", v: "Verified workers" },
+            { k: "10,000+", v: "Verified service providers" },
             { k: "150,000+", v: "Jobs completed" },
             { k: "4.9 / 5", v: "Average rating" },
           ].map((s) => (
@@ -192,13 +202,13 @@ function Landing() {
         </div>
       </section>
 
-      {/* Become a worker */}
+      {/* Become a service provider */}
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)] p-10 text-primary-foreground shadow-lifted">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold">Earn on your schedule</h2>
             <p className="mt-3 text-primary-foreground/85">
-              Join thousands of skilled workers on BlueLink. Set your own rates, choose your hours, get paid securely.
+              Join thousands of skilled service providers on BlueLink. Set your own rates, choose your hours, get paid securely.
             </p>
             <ul className="mt-6 space-y-2 text-primary-foreground/90">
               {["Verified badge builds trust", "Weekly payouts", "Free to join"].map((f) => (
@@ -208,7 +218,7 @@ function Landing() {
             <div className="mt-8">
               <Button asChild size="lg" variant="secondary" className="rounded-xl">
                 <Link to="/auth" search={{ mode: "signup", role: "worker" }}>
-                  Become a worker <ArrowRight className="ms-1 size-4" />
+                  Become a service provider <ArrowRight className="ms-1 size-4" />
                 </Link>
               </Button>
             </div>

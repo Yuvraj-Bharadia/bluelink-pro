@@ -15,10 +15,12 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/book/$workerId")({
   head: () => ({
     meta: [
-      { title: "Book worker — BlueLink" },
-      { name: "description", content: "Book a verified worker on BlueLink." },
-      { property: "og:title", content: "Book worker — BlueLink" },
+      { title: "Book a service provider — BlueLink" },
+      { name: "description", content: "Book a verified service provider on BlueLink." },
+      { property: "og:title", content: "Book a service provider — BlueLink" },
       { property: "og:description", content: "Schedule and confirm your booking." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: BookPage,
@@ -111,7 +113,7 @@ function BookPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <h1 className="font-display text-3xl font-bold">Book {worker?.p?.full_name ?? "worker"}</h1>
+        <h1 className="font-display text-3xl font-bold">Book {worker?.p?.full_name ?? "service provider"}</h1>
         <p className="mt-1 text-muted-foreground">Set a time and describe the job.</p>
 
         <Card className="mt-6 shadow-soft">

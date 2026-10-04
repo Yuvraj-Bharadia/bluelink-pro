@@ -88,7 +88,7 @@ function AdminReferralsPage() {
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs uppercase text-muted-foreground">
-                    <tr><th className="py-2">Referrer</th><th>New worker</th><th>Code</th><th>Status</th><th>Date</th></tr>
+                    <tr><th className="py-2">Referrer</th><th>New service provider</th><th>Code</th><th>Status</th><th>Date</th></tr>
                   </thead>
                   <tbody className="divide-y">
                     {data!.refs.map((r) => (

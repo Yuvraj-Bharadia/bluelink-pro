@@ -74,7 +74,7 @@ function AdminJobsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase text-muted-foreground">
-                <tr><th className="py-2">Date</th><th>Service</th><th>Customer</th><th>Worker</th><th>Status</th><th>Price</th></tr>
+                <tr><th className="py-2">Date</th><th>Service</th><th>Customer</th><th>Service provider</th><th>Status</th><th>Price</th></tr>
               </thead>
               <tbody className="divide-y">
                 {rows.map((b) => (

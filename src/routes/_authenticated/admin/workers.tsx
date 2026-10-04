@@ -40,8 +40,8 @@ function AdminWorkersPage() {
       <div className="flex items-center gap-3">
         <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><HardHat className="size-5" /></div>
         <div>
-          <h1 className="font-display text-2xl font-bold">Workers</h1>
-          <p className="text-sm text-muted-foreground">{data?.length ?? 0} worker accounts on BlueLink.</p>
+          <h1 className="font-display text-2xl font-bold">Service providers</h1>
+          <p className="text-sm text-muted-foreground">{data?.length ?? 0} service provider accounts on BlueLink.</p>
         </div>
       </div>
 
@@ -51,7 +51,7 @@ function AdminWorkersPage() {
         {isLoading ? (
           <div className="space-y-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
         ) : rows.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No workers found.</p>
+          <p className="text-sm text-muted-foreground">No service providers found.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

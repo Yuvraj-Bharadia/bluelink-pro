@@ -20,7 +20,7 @@ function ClientOverview() {
           <h1 className="font-display text-3xl font-bold tracking-tight">Welcome back, {name}</h1>
           <p className="mt-1 text-muted-foreground">Here's what's happening with your bookings.</p>
         </div>
-        <Button asChild size="lg"><Link to="/search">Find a worker</Link></Button>
+        <Button asChild size="lg"><Link to="/search">Find a service</Link></Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -41,8 +41,8 @@ function ClientOverview() {
         <EmptyState
           icon={Calendar}
           title="No bookings yet"
-          description="Book a verified worker to get started. Payments are held in escrow until you're happy."
-          actionLabel="Browse workers"
+          description="Book a verified service provider to get started. Payments are held in escrow until you're happy."
+          actionLabel="Find a service"
           actionHref="/search"
         />
       </div>
