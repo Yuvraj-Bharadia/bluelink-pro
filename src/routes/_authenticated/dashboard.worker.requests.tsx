@@ -60,7 +60,7 @@ function Requests() {
     });
     toast.success(status === "accepted" ? "Confirmed and added to your calendar" : "Declined");
     qc.invalidateQueries({ queryKey: ["worker-slot-requests"] });
-    qc.invalidateQueries({ queryKey: ["worker-calendar"] });
+    qc.invalidateQueries();
   };
 
   const transition = async (id: string, status: "accepted" | "rejected", clientId: string) => {
@@ -72,7 +72,7 @@ function Requests() {
       related_entity_type: "booking", related_entity_id: id,
     });
     toast.success(status);
-    qc.invalidateQueries({ queryKey: ["worker-requests"] });
+    qc.invalidateQueries();
   };
 
   const empty = (!slotRequests || slotRequests.length === 0) && (!data || data.length === 0);

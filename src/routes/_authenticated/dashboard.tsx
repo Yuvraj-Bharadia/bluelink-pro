@@ -1,8 +1,10 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
+import { fetchUserRole, useAuth, selectAccountType } from "@/lib/auth";
+import { dashboardForRole } from '@/lib/account-role';
+import { toast } from 'sonner';
 import { Button } from "@/components/ui/button";
 import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
@@ -45,14 +47,20 @@ const WORKER_NAV = [
 function DashboardLayout() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  const { data: role, isLoading: roleLoading } = useQuery({
+  const { data: role, isLoading: roleLoading, error: roleError, refetch } = useQuery({
     queryKey: ["user-role", user?.id],
     enabled: !!user,
     staleTime: 5 * 60_000,
     retry: 1,
-    queryFn: async () => (await fetchUserRole(user!.id)) ?? ("client" as AppRole),
+    queryFn: async () => {
+      if (!user) throw new Error('Sign in required');
+      const result = await fetchUserRole(user.id);
+      if (!result) throw new Error('Your account type is missing. Please register an account type.');
+      return result;
+    },
   });
 
   const { data: isAdmin } = useQuery({
@@ -60,19 +68,23 @@ function DashboardLayout() {
     enabled: !!user,
     staleTime: 5 * 60_000,
     queryFn: async () => {
-      const { data } = await supabase.rpc("has_role", { _user_id: user!.id, _role: "admin" });
+      if (!user) return false;
+      const { data } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
       return !!data;
     },
   });
 
   useEffect(() => {
     if (!role) return;
-    if (pathname === "/dashboard" || pathname === "/dashboard/") {
-      navigate({ to: role === "worker" ? "/dashboard/worker/overview" : "/dashboard/client/overview", replace: true });
+    if (pathname === "/dashboard" || pathname === "/dashboard/" ||
+        (role === 'worker' && pathname.startsWith('/dashboard/client/')) ||
+        (role === 'client' && pathname.startsWith('/dashboard/worker/'))) {
+      navigate({ to: dashboardForRole(role), replace: true });
     }
   }, [role, pathname, navigate]);
 
-  if ((authLoading || roleLoading) && !role) {
+  if (roleError) return <div className="mx-auto max-w-md space-y-4 p-8"><h1 className="text-xl font-semibold">We couldn’t open your account</h1><p className="text-muted-foreground">{roleError.message}</p><Button onClick={() => refetch()}>Try again</Button><Button asChild variant="outline"><Link to="/auth" search={{ mode: 'signup' }}>Choose account type</Link></Button></div>;
+  if (!role || authLoading || roleLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <Loader2 className="size-6 animate-spin text-muted-foreground" />
@@ -81,6 +93,19 @@ function DashboardLayout() {
   }
 
   const nav = role === "worker" ? WORKER_NAV : CLIENT_NAV;
+  const wrongDashboard = role === 'worker' ? pathname.startsWith('/dashboard/client/') : pathname.startsWith('/dashboard/worker/');
+  const signOut = async () => {
+    await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut();
+    await navigate({ to: '/auth', replace: true });
+  };
+  const switchAccount = async () => {
+    try {
+      const next = role === 'worker' ? 'client' : 'worker';
+      await selectAccountType(next);
+      await qc.cancelQueries(); qc.clear();
+      await navigate({ to: dashboardForRole(next), replace: true });
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'Could not switch account'); }
+  };
 
   return (
     <div className="flex min-h-screen bg-secondary/30">
@@ -122,10 +147,7 @@ function DashboardLayout() {
           <Button
             variant="ghost"
             className="w-full justify-start"
-            onClick={async () => {
-              await supabase.auth.signOut();
-              window.location.href = "/";
-            }}
+            onClick={signOut}
           >
             <LogOut className="me-2 size-4" /> Sign out
           </Button>
@@ -138,10 +160,11 @@ function DashboardLayout() {
               {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-3.5" />}
               {role === "worker" ? "Service provider account" : "Client account"}
             </span>
-            <div className="flex items-center gap-1"><ThemeToggle /><NotificationsBell /></div>
+            <div className="flex flex-wrap items-center justify-end gap-1"><Button size="sm" variant="outline" onClick={switchAccount}>{role === 'worker' ? 'Book as a client' : 'Offer services'}</Button><ThemeToggle /><NotificationsBell /></div>
           </div>
 
-          <Outlet />
+          <nav aria-label="Account navigation" className="mb-6 flex gap-2 overflow-x-auto border-b pb-3 md:hidden">{nav.map((item) => <Button key={item.to} asChild variant={pathname.startsWith(item.to) ? 'default' : 'outline'} size="sm"><Link to={item.to}><item.icon className="size-4" />{item.label}</Link></Button>)}{isAdmin && <Button asChild size="sm" variant="outline"><Link to="/admin">Admin console</Link></Button>}<Button size="sm" variant="ghost" onClick={signOut}><LogOut className="size-4" />Sign out</Button></nav>
+          {!wrongDashboard && <Outlet />}
         </div>
       </main>
     </div>

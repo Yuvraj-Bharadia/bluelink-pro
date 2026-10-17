@@ -1,0 +1,2 @@
+GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO anon, authenticated;
+COMMENT ON FUNCTION public.is_admin(uuid) IS 'Boolean-only role helper called by public and authenticated RLS policies; execute grants are required for policy evaluation.';

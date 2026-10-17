@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/lib/auth";
+import { useAuth, fetchUserRole } from "@/lib/auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,6 +32,7 @@ export function BookingRequestDialog({
   const [message, setMessage] = useState("");
   const [location, setLocation] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const { data: accountRole } = useQuery({ queryKey: ['user-role', user?.id], enabled: !!user, queryFn: () => user ? fetchUserRole(user.id) : null });
 
   const { data: slots, isLoading } = useQuery({
     queryKey: ["worker-slots", workerId, open],
@@ -55,6 +56,8 @@ export function BookingRequestDialog({
 
   const submit = async () => {
     if (!user) { navigate({ to: "/auth" }); return; }
+    if (accountRole !== 'client') { toast.error('Switch to your client account to book a service.'); return; }
+    if (user.id === workerId) { toast.error('You cannot book your own service.'); return; }
     if (!slot) { toast.error("Pick a time slot"); return; }
     if (message.trim().length < 5) { toast.error("Add a short message"); return; }
     setSubmitting(true);
@@ -79,20 +82,14 @@ export function BookingRequestDialog({
       related_entity_type: "booking_request",
       related_entity_id: created.id,
     });
-    try {
-      await fetch("/api/public/notify-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ requestId: created.id }),
-      });
-    } catch { /* email is best-effort */ }
 
     setSubmitting(false);
     setOpen(false);
     setSlot(null);
     setMessage("");
     toast.success("Request sent — the service provider will confirm shortly");
-    qc.invalidateQueries({ queryKey: ["worker-slots"] });
+    qc.invalidateQueries();
+    navigate({ to: '/dashboard/client/bookings' });
   };
 
   const grouped = groupByDay(slots ?? []).slice(0, 10);
@@ -109,6 +106,8 @@ export function BookingRequestDialog({
         </DialogHeader>
 
         <div className="space-y-4">
+          {!user && <Button asChild variant="outline"><a href="/auth?mode=signup&role=client">Sign in or create a client account</a></Button>}
+          {user && accountRole !== 'client' && <Button asChild variant="outline"><a href="/dashboard">Open dashboard to book as a client</a></Button>}
           <div>
             <Label>Available times</Label>
             {isLoading ? (

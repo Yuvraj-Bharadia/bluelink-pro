@@ -57,21 +57,8 @@ function Jobs() {
       user_id: clientId, type: `booking_${next}`, title: `Update: ${next.replaceAll("_", " ")}`,
       related_entity_type: "booking", related_entity_id: id,
     });
-    if (next === "completed") {
-      // Simulated payment record (managed escrow)
-      const { data: booking } = await supabase.from("bookings").select("price_estimate, price_final, client_id, worker_id").eq("id", id).single();
-      if (booking) {
-        const amount = Number(booking.price_final ?? booking.price_estimate ?? 0);
-        const fee = +(amount * 0.1).toFixed(2);
-        await supabase.from("payments").insert({
-          booking_id: id, client_id: booking.client_id, worker_id: booking.worker_id,
-          amount, platform_fee: fee, worker_payout: amount - fee,
-          method: "card", status: "held_escrow",
-        });
-      }
-    }
     toast.success(next.replaceAll("_", " "));
-    qc.invalidateQueries({ queryKey: ["worker-jobs"] });
+    qc.invalidateQueries();
   };
 
   return (
