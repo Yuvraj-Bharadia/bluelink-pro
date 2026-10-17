@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- App emails use the managed email template registry and server-only sender, with sends attached to specific feature events; this preserves managed delivery without local queues or generic send endpoints.
+- Keep `/lovable/*` request routes outside application redirects and guard them in their own handlers so managed email previews remain accessible only to authorised callers.
+- Vite loads server environment values only into `process.env` and aliases entities to the hoisted compatible package so email rendering works without exposing credentials to browser code.
