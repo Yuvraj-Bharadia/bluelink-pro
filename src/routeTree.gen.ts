@@ -37,6 +37,7 @@ import { Route as AuthenticatedDashboardClientFavoritesRouteImport } from './rou
 import { Route as AuthenticatedDashboardClientMessagesRouteImport } from './routes/_authenticated/dashboard/client/messages'
 import { Route as AuthenticatedDashboardClientOverviewRouteImport } from './routes/_authenticated/dashboard/client/overview'
 import { Route as AuthenticatedDashboardClientPaymentsRouteImport } from './routes/_authenticated/dashboard/client/payments'
+import { Route as AuthenticatedDashboardClientReferralsRouteImport } from './routes/_authenticated/dashboard/client/referrals'
 import { Route as AuthenticatedDashboardClientSettingsRouteImport } from './routes/_authenticated/dashboard/client/settings'
 import { Route as AuthenticatedDashboardWorkerAnalyticsRouteImport } from './routes/_authenticated/dashboard.worker.analytics'
 import { Route as AuthenticatedDashboardWorkerAvailabilityRouteImport } from './routes/_authenticated/dashboard.worker.availability'
@@ -203,6 +204,12 @@ const AuthenticatedDashboardClientPaymentsRoute =
     path: '/client/payments',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardClientReferralsRoute =
+  AuthenticatedDashboardClientReferralsRouteImport.update({
+    id: '/client/referrals',
+    path: '/client/referrals',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardClientSettingsRoute =
   AuthenticatedDashboardClientSettingsRouteImport.update({
     id: '/client/settings',
@@ -316,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/client/messages': typeof AuthenticatedDashboardClientMessagesRoute
   '/dashboard/client/overview': typeof AuthenticatedDashboardClientOverviewRoute
   '/dashboard/client/payments': typeof AuthenticatedDashboardClientPaymentsRoute
+  '/dashboard/client/referrals': typeof AuthenticatedDashboardClientReferralsRoute
   '/dashboard/client/settings': typeof AuthenticatedDashboardClientSettingsRoute
   '/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
@@ -357,6 +365,7 @@ export interface FileRoutesByTo {
   '/dashboard/client/messages': typeof AuthenticatedDashboardClientMessagesRoute
   '/dashboard/client/overview': typeof AuthenticatedDashboardClientOverviewRoute
   '/dashboard/client/payments': typeof AuthenticatedDashboardClientPaymentsRoute
+  '/dashboard/client/referrals': typeof AuthenticatedDashboardClientReferralsRoute
   '/dashboard/client/settings': typeof AuthenticatedDashboardClientSettingsRoute
   '/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
@@ -402,6 +411,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/client/messages': typeof AuthenticatedDashboardClientMessagesRoute
   '/_authenticated/dashboard/client/overview': typeof AuthenticatedDashboardClientOverviewRoute
   '/_authenticated/dashboard/client/payments': typeof AuthenticatedDashboardClientPaymentsRoute
+  '/_authenticated/dashboard/client/referrals': typeof AuthenticatedDashboardClientReferralsRoute
   '/_authenticated/dashboard/client/settings': typeof AuthenticatedDashboardClientSettingsRoute
   '/_authenticated/dashboard/worker/analytics': typeof AuthenticatedDashboardWorkerAnalyticsRoute
   '/_authenticated/dashboard/worker/availability': typeof AuthenticatedDashboardWorkerAvailabilityRoute
@@ -447,6 +457,7 @@ export interface FileRouteTypes {
     | '/dashboard/client/messages'
     | '/dashboard/client/overview'
     | '/dashboard/client/payments'
+    | '/dashboard/client/referrals'
     | '/dashboard/client/settings'
     | '/dashboard/worker/analytics'
     | '/dashboard/worker/availability'
@@ -488,6 +499,7 @@ export interface FileRouteTypes {
     | '/dashboard/client/messages'
     | '/dashboard/client/overview'
     | '/dashboard/client/payments'
+    | '/dashboard/client/referrals'
     | '/dashboard/client/settings'
     | '/dashboard/worker/analytics'
     | '/dashboard/worker/availability'
@@ -532,6 +544,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/client/messages'
     | '/_authenticated/dashboard/client/overview'
     | '/_authenticated/dashboard/client/payments'
+    | '/_authenticated/dashboard/client/referrals'
     | '/_authenticated/dashboard/client/settings'
     | '/_authenticated/dashboard/worker/analytics'
     | '/_authenticated/dashboard/worker/availability'
@@ -762,6 +775,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardClientPaymentsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/client/referrals': {
+      id: '/_authenticated/dashboard/client/referrals'
+      path: '/client/referrals'
+      fullPath: '/dashboard/client/referrals'
+      preLoaderRoute: typeof AuthenticatedDashboardClientReferralsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/client/settings': {
       id: '/_authenticated/dashboard/client/settings'
       path: '/client/settings'
@@ -898,6 +918,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardClientMessagesRoute: typeof AuthenticatedDashboardClientMessagesRoute
   AuthenticatedDashboardClientOverviewRoute: typeof AuthenticatedDashboardClientOverviewRoute
   AuthenticatedDashboardClientPaymentsRoute: typeof AuthenticatedDashboardClientPaymentsRoute
+  AuthenticatedDashboardClientReferralsRoute: typeof AuthenticatedDashboardClientReferralsRoute
   AuthenticatedDashboardClientSettingsRoute: typeof AuthenticatedDashboardClientSettingsRoute
   AuthenticatedDashboardWorkerAnalyticsRoute: typeof AuthenticatedDashboardWorkerAnalyticsRoute
   AuthenticatedDashboardWorkerAvailabilityRoute: typeof AuthenticatedDashboardWorkerAvailabilityRoute
@@ -926,6 +947,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardClientOverviewRoute,
     AuthenticatedDashboardClientPaymentsRoute:
       AuthenticatedDashboardClientPaymentsRoute,
+    AuthenticatedDashboardClientReferralsRoute:
+      AuthenticatedDashboardClientReferralsRoute,
     AuthenticatedDashboardClientSettingsRoute:
       AuthenticatedDashboardClientSettingsRoute,
     AuthenticatedDashboardWorkerAnalyticsRoute:
