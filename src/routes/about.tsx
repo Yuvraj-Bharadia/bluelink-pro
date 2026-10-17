@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About BlueLink — Fair, direct work for UAE service providers" },
-      { name: "description", content: "BlueLink connects blue-collar and migrant service providers in the UAE directly to fair, verified employment. Meet founder Yuvraj Bharadia and our mission." },
+      { name: "description", content: "BlueLink connects blue-collar and migrant service providers in the UAE directly to fair, verified employment. Meet the founders, Yuvraj Bharadia and Aditya Rathi, and our mission." },
       { property: "og:title", content: "About BlueLink — Fair, direct work for UAE service providers" },
       { property: "og:description", content: "Our mission, our goals, and the founder behind BlueLink." },
       { property: "og:type", content: "website" },
@@ -84,53 +84,73 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Founder */}
+      {/* Founders */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl font-bold">Meet the founder</h2>
-        <div className="mt-6 grid gap-8 rounded-3xl border bg-card p-8 shadow-lifted md:grid-cols-[minmax(0,280px)_1fr]">
-          <div>
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)]">
-              <div className="flex size-full items-center justify-center font-display text-6xl font-bold text-primary-foreground">
-                YB
+        <h2 className="font-display text-3xl font-bold">Meet the founders</h2>
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+          <Card className="shadow-lifted">
+            <CardContent className="p-8">
+              <div className="flex items-center gap-4">
+                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)] font-display text-2xl font-bold text-primary-foreground">
+                  YB
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-bold">Yuvraj Bharadia</div>
+                  <div className="text-sm text-primary">Founder</div>
+                </div>
               </div>
-            </div>
-            <div className="mt-4">
-              <div className="font-display text-xl font-bold">Yuvraj Bharadia</div>
-              <div className="text-sm text-primary">Founder</div>
-            </div>
-          </div>
-          <div className="space-y-4 text-muted-foreground">
-            <p>
-              Yuvraj Bharadia is the founder of BlueLink, a platform built to connect blue-collar and
-              migrant service providers in the UAE directly to fair, verified employment — reducing their
-              dependence on the opaque, fee-charging intermediaries who dominate how this workforce
-              finds jobs.
-            </p>
-            <p>
-              His commitment to these service providers runs across everything he builds: he also founded
-              <span className="font-medium text-foreground"> Bikeford</span>, a grassroots initiative
-              that has repaired and donated over 80 bicycles to blue-collar service providers in the UAE to
-              ease their daily commute.
-            </p>
-            <p>
-              A Dubai-based student whose background spans economics and finance research — from
-              quantitative modelling to causal inference — Yuvraj is also the co-founder of the
-              <span className="font-medium text-foreground"> Youth Economy Lab</span>, a nonprofit
-              that has grown to over 7,500 members across 100+ countries.
-            </p>
-            <p className="text-foreground">
-              He builds BlueLink on a single conviction: that dignity in work begins with fair access
-              to it.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
-                <Bike className="size-4 text-primary" /> 80+ bicycles donated via Bikeford
+              <div className="mt-6 space-y-4 text-muted-foreground">
+                <p>
+                  Yuvraj Bharadia is the founder of BlueLink, a platform built to connect blue-collar and
+                  migrant service providers in the UAE directly to fair, verified employment — reducing their
+                  dependence on the opaque, fee-charging intermediaries who dominate how this workforce
+                  finds jobs.
+                </p>
+                <p>
+                  His commitment to these service providers runs across everything he builds: he also founded
+                  <span className="font-medium text-foreground"> Bikeford</span>, a grassroots initiative
+                  that has repaired and donated over 80 bicycles to blue-collar service providers in the UAE to
+                  ease their daily commute.
+                </p>
+                <p>
+                  A Dubai-based student whose background spans economics and finance research — from
+                  quantitative modelling to causal inference — Yuvraj is also the co-founder of the
+                  <span className="font-medium text-foreground"> Youth Economy Lab</span>, a nonprofit
+                  that has grown to over 7,500 members across 100+ countries.
+                </p>
+                <p className="text-foreground">
+                  He builds BlueLink on a single conviction: that dignity in work begins with fair access
+                  to it.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
+                    <Bike className="size-4 text-primary" /> 80+ bicycles donated via Bikeford
+                  </div>
+                  <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
+                    <Globe2 className="size-4 text-primary" /> 7,500+ members, 100+ countries
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
-                <Globe2 className="size-4 text-primary" /> 7,500+ members, 100+ countries
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-lifted">
+            <CardContent className="p-8">
+              <div className="flex items-center gap-4">
+                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-dashed bg-muted/50 font-display text-2xl font-bold text-muted-foreground">
+                  AR
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-bold">Aditya Rathi</div>
+                  <div className="text-sm text-primary">Founder</div>
+                </div>
               </div>
-            </div>
-          </div>
+              <p className="mt-6 rounded-2xl border border-dashed bg-muted/40 p-5 text-sm text-muted-foreground">
+                Aditya's full profile is on its way — his story, role and photo will appear here as
+                soon as they're ready.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
