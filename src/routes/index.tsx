@@ -16,7 +16,7 @@ import {
   Home, MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell,
   ClipboardList, ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset,
   Calculator, BookOpen, FlaskConical, Atom, Leaf, Palette, Video, Wallet, Tag,
-  MapPin, BadgeCheck, CalendarCheck, MessageSquare, Gift, Lock, Ticket,
+  ChefHat, UtensilsCrossed, MapPin, BadgeCheck, CalendarCheck, MessageSquare, Gift, Lock, Ticket,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "BlueLink — Book trusted service professionals in the UAE" },
-      { name: "description", content: "Discover, compare and book verified plumbers, electricians, cleaners, tutors and more near you with BlueLink." },
+      { name: "description", content: "Discover, compare and book verified plumbers, electricians, cleaners, cooks, tutors and more near you with BlueLink." },
       { property: "og:title", content: "BlueLink — Book trusted service professionals" },
       { property: "og:description", content: "Verified providers, protected payments and honest reviews from real bookings." },
       { property: "og:type", content: "website" },
@@ -39,7 +39,7 @@ const ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   GraduationCap, Baby, Dog, HeartHandshake, PartyPopper, Camera, Laptop, Bike, Home,
   MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell, ClipboardList,
   ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset, Calculator, BookOpen,
-  FlaskConical, Atom, Leaf, Palette, Video, Wallet,
+  FlaskConical, Atom, Leaf, Palette, Video, Wallet, UtensilsCrossed, ChefHat,
 };
 
 const SLUG_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
