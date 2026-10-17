@@ -28,7 +28,7 @@ function Requests() {
         .eq("worker_id", user!.id).eq("status", "pending")
         .order("starts_at");
       const ids = Array.from(new Set((reqs ?? []).map((r) => r.client_id)));
-      const { data: profs } = ids.length ? await supabase.from("profiles").select("id, full_name").in("id", ids) : { data: [] };
+      const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
       return (reqs ?? []).map((r) => ({ ...r, client: map.get(r.client_id) }));
     },
@@ -43,7 +43,7 @@ function Requests() {
         .eq("worker_id", user!.id).eq("status", "pending")
         .order("created_at", { ascending: false });
       const ids = Array.from(new Set((bookings ?? []).map((b) => b.client_id)));
-      const { data: profs } = ids.length ? await supabase.from("profiles").select("id, full_name").in("id", ids) : { data: [] };
+      const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
       return (bookings ?? []).map((b) => ({ ...b, client: map.get(b.client_id) }));
     },
@@ -52,12 +52,6 @@ function Requests() {
   const respond = async (id: string, status: "accepted" | "declined", clientId: string) => {
     const { error } = await supabase.from("booking_requests").update({ status }).eq("id", id);
     if (error) { toast.error(error.message); return; }
-    await supabase.from("notifications").insert({
-      user_id: clientId,
-      type: `request_${status}`,
-      title: status === "accepted" ? "Booking confirmed" : "Request declined",
-      related_entity_type: "booking_request", related_entity_id: id,
-    });
     toast.success(status === "accepted" ? "Confirmed and added to your calendar" : "Declined");
     qc.invalidateQueries({ queryKey: ["worker-slot-requests"] });
     qc.invalidateQueries();
@@ -66,11 +60,6 @@ function Requests() {
   const transition = async (id: string, status: "accepted" | "rejected", clientId: string) => {
     const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
     if (error) { toast.error(error.message); return; }
-    await supabase.from("notifications").insert({
-      user_id: clientId, type: `booking_${status}`,
-      title: status === "accepted" ? "Booking accepted" : "Booking rejected",
-      related_entity_type: "booking", related_entity_id: id,
-    });
     toast.success(status);
     qc.invalidateQueries();
   };

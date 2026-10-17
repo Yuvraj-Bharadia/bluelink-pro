@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, fetchUserRole } from "@/lib/auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
@@ -74,15 +74,6 @@ export function BookingRequestDialog({
     }).select("id").single();
     if (error) { setSubmitting(false); toast.error(error.message); return; }
 
-    await supabase.from("notifications").insert({
-      user_id: workerId,
-      type: "booking_request",
-      title: "New booking request",
-      body: `${serviceLabel ?? "A job"} on ${fmtDay(slot.start)} at ${fmtTime(slot.start)}`,
-      related_entity_type: "booking_request",
-      related_entity_id: created.id,
-    });
-
     setSubmitting(false);
     setOpen(false);
     setSlot(null);
@@ -106,8 +97,8 @@ export function BookingRequestDialog({
         </DialogHeader>
 
         <div className="space-y-4">
-          {!user && <Button asChild variant="outline"><a href="/auth?mode=signup&role=client">Sign in or create a client account</a></Button>}
-          {user && accountRole !== 'client' && <Button asChild variant="outline"><a href="/dashboard">Open dashboard to book as a client</a></Button>}
+          {!user && <Button asChild variant="outline"><Link to="/auth" search={{ mode: 'signup', role: 'client' }}>Sign in or create a client account</Link></Button>}
+          {user && accountRole !== 'client' && <Button asChild variant="outline"><Link to="/dashboard">Open dashboard to book as a client</Link></Button>}
           <div>
             <Label>Available times</Label>
             {isLoading ? (
