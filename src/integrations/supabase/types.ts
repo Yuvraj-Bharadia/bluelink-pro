@@ -1082,18 +1082,21 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          is_primary: boolean
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Insert: {
           created_at?: string
           id?: string
+          is_primary?: boolean
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
+          is_primary?: boolean
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
         }
@@ -1398,7 +1401,17 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      account_directory: {
+        Row: {
+          account_type: string | null
+          created_at: string | null
+          email: string | null
+          full_name: string | null
+          internal_role: Database["public"]["Enums"]["app_role"] | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       ensure_referral_code: { Args: { _uid: string }; Returns: string }
@@ -1419,6 +1432,10 @@ export type Database = {
           referee_name: string
           reward_status: string
         }[]
+      }
+      select_account_type: {
+        Args: { _referral_code?: string; _role: string }
+        Returns: string
       }
       workers_within_radius: {
         Args: { _km: number; _lat: number; _lng: number }
