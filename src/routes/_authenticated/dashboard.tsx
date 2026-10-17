@@ -154,9 +154,9 @@ function DashboardLayout() {
           </Button>
         </div>
       </aside>
-      <main className="flex-1">
+      <main className="min-w-0 flex-1">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
               {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-3.5" />}
               {role === "worker" ? "Service provider account" : "Client account"}

@@ -22,6 +22,7 @@ function Requests() {
 
   const { data: slotRequests, isLoading: loadingSlots } = useQuery({
     queryKey: ["worker-slot-requests", user?.id],
+    refetchInterval: 10000,
     enabled: !!user,
     queryFn: async () => {
       const { data: reqs } = await supabase
