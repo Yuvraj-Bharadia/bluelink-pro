@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Copy, Gift, Share2, Ticket, Trophy, Users } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/referrals")({
+  staticData: { sitemap: false },
   component: WorkerReferralsPage,
 });
 

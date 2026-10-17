@@ -11,6 +11,7 @@ import { Loader2, User } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/client/settings")({
+  staticData: { sitemap: false },
   component: Settings,
 });
 

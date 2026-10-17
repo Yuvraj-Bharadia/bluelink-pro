@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/overview")({
+  staticData: { sitemap: false },
   component: WorkerOverview,
 });
 

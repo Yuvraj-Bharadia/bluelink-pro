@@ -11,6 +11,7 @@ import { Loader2, Trash2, Plus, Clock } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/availability")({
+  staticData: { sitemap: false },
   component: Availability,
 });
 

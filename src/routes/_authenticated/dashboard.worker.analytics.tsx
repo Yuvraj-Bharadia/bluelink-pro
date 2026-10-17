@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, BarChart3 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/analytics")({
+  staticData: { sitemap: false },
   component: Analytics,
 });
 

@@ -15,6 +15,7 @@ import { Loader2, Plus, Trash2, MapPin, Crosshair, X, User } from "lucide-react"
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/profile")({
+  staticData: { sitemap: false },
   component: WorkerProfileEdit,
 });
 

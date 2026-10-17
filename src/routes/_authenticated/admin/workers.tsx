@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { HardHat, Star } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/workers")({
+  staticData: { sitemap: false },
   component: AdminWorkersPage,
 });
 

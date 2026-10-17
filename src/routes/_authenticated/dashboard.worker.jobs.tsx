@@ -12,6 +12,7 @@ import { Calendar, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/jobs")({
+  staticData: { sitemap: false },
   component: Jobs,
 });
 

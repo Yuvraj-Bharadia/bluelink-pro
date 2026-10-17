@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Briefcase } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/jobs")({
+  staticData: { sitemap: false },
   component: AdminJobsPage,
 });
 

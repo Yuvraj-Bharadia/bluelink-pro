@@ -11,6 +11,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/disputes")({
+  staticData: { sitemap: false },
   component: AdminDisputes,
 });
 

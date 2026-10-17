@@ -13,6 +13,7 @@ import { Loader2, Ticket } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/coupons")({
+  staticData: { sitemap: false },
   component: AdminCoupons,
 });
 
