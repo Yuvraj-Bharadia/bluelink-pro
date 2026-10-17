@@ -13,7 +13,7 @@ export const Route = createFileRoute('/book/$workerId')({
 function BookPage() {
  const { workerId } = Route.useParams();
  const { data, isLoading, error } = useQuery({ queryKey: ['worker-book', workerId], queryFn: async () => {
-  const profile = await supabase.from('profiles').select('full_name').eq('id',workerId).single();
+  const profile = await supabase.from('display_profiles').select('full_name').eq('id',workerId).single();
   const cats = await supabase.from('worker_categories').select('category_id').eq('worker_id',workerId);
   if (profile.error) throw profile.error; if (cats.error) throw cats.error;
   const ids = (cats.data ?? []).map(c => c.category_id);

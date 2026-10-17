@@ -18,6 +18,7 @@ type DocType = Database["public"]["Enums"]["document_type"];
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/documents")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Verification \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider verification." }, { property: "og:title", content: "Service provider Verification \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider verification." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: WorkerDocuments,
 });
 

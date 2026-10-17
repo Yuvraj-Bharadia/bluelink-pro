@@ -4,7 +4,10 @@
 - [x] Verify ownership, add the property, and submit the live sitemap.
 
 # Onboarding and distinct dashboards
-- [ ] Fix provider registration and Google account-role selection.
-- [ ] Show client/provider account types safely in the database.
-- [ ] Replace provider overview placeholders and verify linked requests, calendar and bookings.
-- [ ] Test both account journeys and report launch blockers.
+- [x] Fix provider registration and preserve account-role intent for email/Google signup.
+- [x] Show client/provider account types safely in the database.
+- [x] Replace overview placeholders and verify requests, calendar, completion and reviews with demo accounts.
+- [x] Test account routing, switching, sign-out and mobile navigation.
+- [ ] Activate online payments and payouts — requires payment-provider setup; no simulated transactions remain.
+- [ ] Verify new-user confirmation delivery and a real Google signup — requires hosted auth settings access and an interactive Google account.
+- [ ] Publish these changes to the live domain — requires explicit publishing approval.

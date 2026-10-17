@@ -10,6 +10,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Admin Verification queue \u2014 BlueLink" }, { name: "description", content: "BlueLink admin verification queue." }, { property: "og:title", content: "Admin Verification queue \u2014 BlueLink" }, { property: "og:description", content: "BlueLink admin verification queue." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminVerifications,
 });
 

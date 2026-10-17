@@ -36,6 +36,20 @@
       "when": 1792231346982,
       "tag": "0004_restore_rls_role_check_execution",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792231777174,
+      "tag": "0005_safe_participant_names_and_event_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792231921345,
+      "tag": "0006_fix_initial_booking_history_order",
+      "breakpoints": true
     }
   ]
 }

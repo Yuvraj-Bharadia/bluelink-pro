@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Choose a new password \u2014 BlueLink" }, { name: "description", content: "BlueLink choose a new password." }, { property: "og:title", content: "Choose a new password \u2014 BlueLink" }, { property: "og:description", content: "BlueLink choose a new password." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: ResetPassword,
 });
 

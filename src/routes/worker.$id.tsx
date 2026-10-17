@@ -99,7 +99,7 @@ function WorkerProfile() {
       if (error) throw error;
       if (!worker) throw notFound();
       const [{ data: profile }, { data: reviews }, { data: portfolio }, { data: wcats }, { data: wskills }, { data: custom }, { data: areas }, { data: whatsapp }] = await Promise.all([
-        supabase.from("profiles").select("full_name, avatar_url").eq("id", id).maybeSingle(),
+        supabase.from("display_profiles").select("full_name, avatar_url").eq("id", id).maybeSingle(),
         supabase.from("reviews").select("*").eq("worker_id", id).order("created_at", { ascending: false }).limit(20),
         supabase.from("portfolio_items").select("*").eq("worker_id", id).order("sort_order").limit(12),
         supabase.from("worker_categories").select("category_id").eq("worker_id", id),

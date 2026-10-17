@@ -14,6 +14,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/client/bookings")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Client Bookings \u2014 BlueLink" }, { name: "description", content: "BlueLink client bookings." }, { property: "og:title", content: "Client Bookings \u2014 BlueLink" }, { property: "og:description", content: "BlueLink client bookings." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: ClientBookings,
 });
 
@@ -57,7 +58,7 @@ function ClientBookings() {
       const workerIds = Array.from(new Set((bookings ?? []).map((b) => b.worker_id)));
       const [{ data: profs }, { data: reviews }] = await Promise.all([
         workerIds.length
-          ? supabase.from("profiles").select("id, full_name, avatar_url").in("id", workerIds)
+          ? supabase.from("display_profiles").select("id, full_name, avatar_url").in("id", workerIds)
           : Promise.resolve({ data: [] as { id: string; full_name: string | null; avatar_url: string | null }[] }),
         supabase.from("reviews").select("booking_id").eq("client_id", user!.id),
       ]);

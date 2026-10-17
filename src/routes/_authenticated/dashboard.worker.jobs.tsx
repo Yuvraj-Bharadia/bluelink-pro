@@ -13,6 +13,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/jobs")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Jobs \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider jobs." }, { property: "og:title", content: "Service provider Jobs \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider jobs." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Jobs,
 });
 
@@ -42,7 +43,7 @@ function Jobs() {
         .in("status", ["accepted", "worker_on_the_way", "arrived", "in_progress", "completed"])
         .order("scheduled_start", { ascending: false });
       const ids = Array.from(new Set((bookings ?? []).map((b) => b.client_id)));
-      const { data: profs } = ids.length ? await supabase.from("profiles").select("id, full_name").in("id", ids) : { data: [] };
+      const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
       return (bookings ?? []).map((b) => ({ ...b, client: map.get(b.client_id) }));
     },
@@ -53,10 +54,6 @@ function Jobs() {
     if (!next) return;
     const { error } = await supabase.from("bookings").update({ status: next }).eq("id", id);
     if (error) { toast.error(error.message); return; }
-    await supabase.from("notifications").insert({
-      user_id: clientId, type: `booking_${next}`, title: `Update: ${next.replaceAll("_", " ")}`,
-      related_entity_type: "booking", related_entity_id: id,
-    });
     toast.success(next.replaceAll("_", " "));
     qc.invalidateQueries();
   };

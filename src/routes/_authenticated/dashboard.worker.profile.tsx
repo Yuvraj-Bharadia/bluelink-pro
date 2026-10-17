@@ -16,6 +16,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/profile")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Profile settings \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider profile settings." }, { property: "og:title", content: "Service provider Profile settings \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider profile settings." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: WorkerProfileEdit,
 });
 
@@ -117,7 +118,7 @@ function WorkerProfileEdit() {
     setSaving(false);
     const err = results.find((r) => r && "error" in r && r.error)?.error;
     if (err) toast.error(err.message);
-    else { toast.success("Profile saved"); qc.invalidateQueries({ queryKey: ["worker-me"] }); }
+    else { toast.success("Profile saved"); qc.invalidateQueries(); }
   };
 
   const addSkill = async () => {

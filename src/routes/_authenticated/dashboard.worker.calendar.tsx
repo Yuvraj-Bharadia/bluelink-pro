@@ -15,6 +15,7 @@ import { computeSlots, toIntervals, fmtTime, type Interval } from "@/lib/availab
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/calendar")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Calendar \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider calendar." }, { property: "og:title", content: "Service provider Calendar \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider calendar." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: WorkerCalendar,
 });
 

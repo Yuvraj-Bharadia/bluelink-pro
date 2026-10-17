@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       { title: "BlueLink — Book trusted service professionals in the UAE" },
       { name: "description", content: "Discover, compare and book verified plumbers, electricians, cleaners, cooks, tutors and more near you with BlueLink." },
       { property: "og:title", content: "BlueLink — Book trusted service professionals" },
-      { property: "og:description", content: "Verified providers, protected payments and honest reviews from real bookings." },
+      { property: "og:description", content: "Service providers, scheduled requests and honest reviews from completed bookings." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -106,7 +106,7 @@ function Landing() {
       if (!ws?.length) return [];
       const ids = ws.map((w) => w.user_id);
       const [{ data: ps }, { data: areas }] = await Promise.all([
-        supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids),
+        supabase.from("display_profiles").select("id, full_name, avatar_url").in("id", ids),
         supabase.from("service_areas").select("worker_id, name").in("worker_id", ids),
       ]);
       return ws.map((w) => ({ ...w, p: ps?.find((p) => p.id === w.user_id), area: areas?.find((a) => a.worker_id === w.user_id)?.name }));
@@ -290,7 +290,7 @@ function Landing() {
             <ul className="mt-8 space-y-5">
               {[
                 { i: Shield, t: "Identity & document checks", d: "Providers upload ID and certificates, reviewed by our team before earning a verified badge." },
-                { i: Lock, t: "Payment protection", d: "Your payment is held and only released to the provider once you mark the job complete." },
+                { i: CalendarCheck, t: "Confirmed booking times", d: "Choose an available time and receive confirmation from your service provider. Agree payment directly; online payments are not available yet." },
                 { i: Star, t: "Reviews you can rely on", d: "Only customers with a completed booking can leave a review." },
                 { i: Headset, t: "Disputes handled by people", d: "Report a problem from any booking and our team will step in." },
               ].map(({ i: I, t, d }) => (

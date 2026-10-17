@@ -8,6 +8,7 @@ import { Briefcase } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/jobs")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Admin Jobs \u2014 BlueLink" }, { name: "description", content: "BlueLink admin jobs." }, { property: "og:title", content: "Admin Jobs \u2014 BlueLink" }, { property: "og:description", content: "BlueLink admin jobs." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminJobsPage,
 });
 

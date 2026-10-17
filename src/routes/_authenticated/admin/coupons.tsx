@@ -14,6 +14,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/coupons")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Admin Coupons \u2014 BlueLink" }, { name: "description", content: "BlueLink admin coupons." }, { property: "og:title", content: "Admin Coupons \u2014 BlueLink" }, { property: "og:description", content: "BlueLink admin coupons." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminCoupons,
 });
 

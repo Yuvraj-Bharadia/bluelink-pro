@@ -10,6 +10,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/client/favorites")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Client Favorites \u2014 BlueLink" }, { name: "description", content: "BlueLink client favorites." }, { property: "og:title", content: "Client Favorites \u2014 BlueLink" }, { property: "og:description", content: "BlueLink client favorites." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Favorites,
 });
 
@@ -24,7 +25,7 @@ function Favorites() {
       const ids = (favs ?? []).map((f) => f.worker_id);
       if (!ids.length) return [];
       const [{ data: profs }, { data: workers }] = await Promise.all([
-        supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids),
+        supabase.from("display_profiles").select("id, full_name, avatar_url").in("id", ids),
         supabase.from("workers").select("user_id, hourly_rate, rating_avg, rating_count").in("user_id", ids),
       ]);
       const pmap = new Map((profs ?? []).map((p) => [p.id, p]));
