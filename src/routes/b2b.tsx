@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Building2, Handshake, HeartHandshake, Mail, TrendingUp, Users, Sparkles } from "lucide-react";
@@ -120,6 +121,7 @@ function B2BPage() {
           We'll move to a BlueLink domain address soon — this inbox is monitored in the meantime.
         </p>
       </section>
+      <SiteFooter />
     </div>
   );
 }

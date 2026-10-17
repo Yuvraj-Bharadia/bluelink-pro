@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Bike, Globe2, HeartHandshake, ShieldCheck, Target, Users } from "lucide-react";
@@ -143,6 +144,7 @@ function AboutPage() {
           </Button>
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }
