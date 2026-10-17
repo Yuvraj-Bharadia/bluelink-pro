@@ -30,11 +30,13 @@ export async function fetchUserRole(userId: string): Promise<AppRole | null> {
   const { data } = await supabase
     .from("user_roles")
     .select("role")
-    .eq("user_id", userId)
-    .order("role", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  return (data?.role as AppRole) ?? null;
+    .eq("user_id", userId);
+  const roles = (data ?? []).map((r) => r.role as AppRole);
+  // Prefer the account's service role over admin: admins may also hold a
+  // client/worker role, and alphabetical ordering would misroute them.
+  if (roles.includes("worker")) return "worker";
+  if (roles.includes("client")) return "client";
+  return roles[0] ?? null;
 }
 
 export function useUserRole(userId: string | undefined) {
