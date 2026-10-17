@@ -49,6 +49,7 @@ import { Route as AuthenticatedDashboardWorkerProfileRouteImport } from './route
 import { Route as AuthenticatedDashboardWorkerReferralsRouteImport } from './routes/_authenticated/dashboard.worker.referrals'
 import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
 import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -274,6 +275,12 @@ const AuthenticatedDashboardWorkerReviewsRoute =
     path: '/worker/reviews',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -315,6 +322,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -354,6 +362,7 @@ export interface FileRoutesByTo {
   '/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -397,6 +406,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/_authenticated/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/_authenticated/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -440,6 +450,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/referrals'
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -479,6 +490,7 @@ export interface FileRouteTypes {
     | '/dashboard/worker/referrals'
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -521,6 +533,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/worker/referrals'
     | '/_authenticated/dashboard/worker/requests'
     | '/_authenticated/dashboard/worker/reviews'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -535,6 +548,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   BookWorkerIdRoute: typeof BookWorkerIdRoute
   WorkerIdRoute: typeof WorkerIdRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -819,6 +833,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardWorkerReviewsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -943,6 +964,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   BookWorkerIdRoute: BookWorkerIdRoute,
   WorkerIdRoute: WorkerIdRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
