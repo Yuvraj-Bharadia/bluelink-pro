@@ -19,3 +19,4 @@
 
 - Public and participant display-name queries use display_profiles, which exposes only names and avatars; private self/admin queries continue using profiles.
 - Booking and request notifications are database-triggered so ordinary users never need arbitrary notification-write access.
+- Client WhatsApp contacts are request-scoped snapshots protected by participant RLS, and click-to-chat URLs use the shared international-number validator; this avoids public contact exposure and guessed destinations.

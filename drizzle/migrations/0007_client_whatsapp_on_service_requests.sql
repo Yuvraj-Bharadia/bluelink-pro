@@ -1,0 +1,3 @@
+ALTER TABLE public.booking_requests ADD COLUMN client_whatsapp_number text;
+ALTER TABLE public.booking_requests ADD CONSTRAINT booking_requests_whatsapp_format CHECK (client_whatsapp_number IS NULL OR client_whatsapp_number ~ '^\+[1-9][0-9]{7,14}$');
+COMMENT ON COLUMN public.booking_requests.client_whatsapp_number IS 'Client-provided international WhatsApp contact shared with request participants, not public listings.';

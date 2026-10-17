@@ -6,9 +6,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/empty-state";
-import { Briefcase, Loader2, CalendarClock } from "lucide-react";
+import { Briefcase, Loader2, CalendarClock, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { fmtDay, fmtTime } from "@/lib/availability";
+import { whatsAppContactHref } from "@/lib/whatsapp-contact";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/requests")({
   staticData: { sitemap: false },
@@ -89,11 +90,17 @@ function Requests() {
                   </div>
                   {r.location_text && <div className="text-sm text-muted-foreground">{r.location_text}</div>}
                   {r.message && <p className="mt-2 text-sm">{r.message}</p>}
+                  {r.client_whatsapp_number && <p className="mt-2 break-words text-sm text-muted-foreground">WhatsApp: {r.client_whatsapp_number}</p>}
                 </div>
               </div>
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 <Button size="sm" onClick={() => respond(r.id, "accepted", r.client_id)}>Accept</Button>
                 <Button size="sm" variant="outline" onClick={() => respond(r.id, "declined", r.client_id)}>Decline</Button>
+                {whatsAppContactHref(r.client_whatsapp_number) && (
+                  <Button size="sm" variant="outline" asChild>
+                    <a href={whatsAppContactHref(r.client_whatsapp_number) ?? undefined} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" />Chat on WhatsApp</a>
+                  </Button>
+                )}
               </div>
             </CardContent></Card>
           ))}

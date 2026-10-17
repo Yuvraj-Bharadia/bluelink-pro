@@ -4,6 +4,7 @@
 - [x] Verify ownership, add the property, and submit the live sitemap.
 
 # Onboarding and distinct dashboards
+- [x] Collect client WhatsApp numbers on service requests and verify provider click-to-chat.
 - [x] Fix provider registration and preserve account-role intent for email/Google signup.
 - [x] Show client/provider account types safely in the database.
 - [x] Replace overview placeholders and verify requests, calendar, completion and reviews with demo accounts.

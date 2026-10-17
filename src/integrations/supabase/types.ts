@@ -152,6 +152,7 @@ export type Database = {
           booking_id: string | null
           category_id: string | null
           client_id: string
+          client_whatsapp_number: string | null
           created_at: string
           ends_at: string
           id: string
@@ -167,6 +168,7 @@ export type Database = {
           booking_id?: string | null
           category_id?: string | null
           client_id: string
+          client_whatsapp_number?: string | null
           created_at?: string
           ends_at: string
           id?: string
@@ -182,6 +184,7 @@ export type Database = {
           booking_id?: string | null
           category_id?: string | null
           client_id?: string
+          client_whatsapp_number?: string | null
           created_at?: string
           ends_at?: string
           id?: string

@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Loader2, CalendarClock } from "lucide-react";
 import { toast } from "sonner";
 import { computeSlots, groupByDay, toIntervals, fmtTime, fmtDay, type Interval } from "@/lib/availability";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp-contact";
 
 export function BookingRequestDialog({
   workerId,
@@ -31,6 +32,7 @@ export function BookingRequestDialog({
   const [categoryId, setCategoryId] = useState<string>(services[0]?.id ?? "");
   const [message, setMessage] = useState("");
   const [location, setLocation] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const { data: accountRole } = useQuery({ queryKey: ['user-role', user?.id], enabled: !!user, queryFn: () => user ? fetchUserRole(user.id) : null });
 
@@ -60,6 +62,8 @@ export function BookingRequestDialog({
     if (user.id === workerId) { toast.error('You cannot book your own service.'); return; }
     if (!slot) { toast.error("Pick a time slot"); return; }
     if (message.trim().length < 5) { toast.error("Add a short message"); return; }
+    const clientWhatsappNumber = normalizeWhatsAppNumber(whatsappNumber);
+    if (!clientWhatsappNumber) { toast.error("Enter your WhatsApp number with country code, for example +971 50 123 4567"); return; }
     setSubmitting(true);
     const serviceLabel = services.find((s) => s.id === categoryId)?.name ?? null;
     const { data: created, error } = await supabase.from("booking_requests").insert({
@@ -71,6 +75,7 @@ export function BookingRequestDialog({
       ends_at: slot.end.toISOString(),
       message: message.trim().slice(0, 1000),
       location_text: location.trim().slice(0, 200) || null,
+      client_whatsapp_number: clientWhatsappNumber,
     }).select("id").single();
     if (error) { setSubmitting(false); toast.error(error.message); return; }
 
@@ -78,6 +83,7 @@ export function BookingRequestDialog({
     setOpen(false);
     setSlot(null);
     setMessage("");
+    setWhatsappNumber("");
     toast.success("Request sent — the service provider will confirm shortly");
     qc.invalidateQueries();
     navigate({ to: '/dashboard/client/bookings' });
@@ -150,6 +156,12 @@ export function BookingRequestDialog({
           <div>
             <Label>Where</Label>
             <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Area or address" />
+          </div>
+
+          <div>
+            <Label htmlFor="client-whatsapp">Your WhatsApp number <span className="text-muted-foreground">(required)</span></Label>
+            <Input id="client-whatsapp" type="tel" autoComplete="tel" value={whatsappNumber} onChange={(e) => setWhatsappNumber(e.target.value)} placeholder="+971 50 123 4567" maxLength={30} required aria-describedby="client-whatsapp-privacy" />
+            <p id="client-whatsapp-privacy" className="mt-1 text-xs text-muted-foreground">Shared with this service provider so they can contact you about your request.</p>
           </div>
 
           <div>
