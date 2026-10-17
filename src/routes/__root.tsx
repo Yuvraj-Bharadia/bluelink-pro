@@ -71,6 +71,7 @@ function ErrorComponent({ error, reset }: import("@tanstack/react-router").Error
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -78,6 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "BlueLink — Book skilled service providers on demand" },
       { name: "description", content: "BlueLink connects you with verified plumbers, electricians, cleaners, movers, and other skilled service providers near you. Book instantly, pay securely, review after." },
       { name: "author", content: "BlueLink" },
+      { name: "google-site-verification", content: "RB2MjwB0mUSBPvDlfmVR0OkoIqXMfikTHAEB45shnD4" },
       { property: "og:title", content: "BlueLink — Book skilled service providers on demand" },
       { property: "og:description", content: "Verified skilled service providers, transparent pricing, secure payments." },
       { property: "og:type", content: "website" },
