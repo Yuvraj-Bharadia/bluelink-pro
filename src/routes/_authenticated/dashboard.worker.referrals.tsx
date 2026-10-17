@@ -11,6 +11,13 @@ import { Copy, Gift, Share2, Ticket, Trophy, Users } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/referrals")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [
+    { title: 'Service provider referrals — BlueLink' },
+    { name: 'description', content: 'Your BlueLink service provider referral link and entries.' },
+    { property: 'og:title', content: 'Service provider referrals — BlueLink' },
+    { property: 'og:description', content: 'Your BlueLink service provider referral link and entries.' },
+    { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
+  ] }),
   component: WorkerReferralsPage,
 });
 

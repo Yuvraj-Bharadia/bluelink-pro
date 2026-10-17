@@ -101,8 +101,6 @@ function Landing() {
         .from("workers")
         .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status")
         .eq("is_listed", true)
-        .not('bio', 'is', null)
-        .gt('hourly_rate', 0)
         .order("rating_avg", { ascending: false })
         .limit(4);
       if (!ws?.length) return [];

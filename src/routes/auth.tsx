@@ -86,6 +86,8 @@ function AuthPage() {
     setLoading(true);
     try {
       if (tab === "signup") {
+        sessionStorage.setItem('bluelink-signup-role', role);
+        sessionStorage.setItem('bluelink-signup-ref', referralCode.trim());
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -152,7 +154,7 @@ function AuthPage() {
         <div className="max-w-md">
           <h2 className="font-display text-3xl font-bold leading-tight">Skilled help, one tap away.</h2>
           <p className="mt-4 text-primary-foreground/85">
-            Join thousands booking verified service providers — or start earning on your own schedule.
+            Book service providers — or offer your services on your own schedule.
           </p>
         </div>
         <div className="text-sm text-primary-foreground/70">© {new Date().getFullYear()} BlueLink</div>
