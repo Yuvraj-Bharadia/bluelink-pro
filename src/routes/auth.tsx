@@ -7,7 +7,7 @@ import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
 import { UserRound, HardHat, Loader2 } from "lucide-react";
 import logoMark from "@/assets/bluelink-logo.png";
@@ -125,9 +125,9 @@ function AuthPage() {
       <div className="flex items-center justify-center bg-background px-4 py-12">
         <Card className="w-full max-w-md shadow-lifted">
           <CardHeader>
-            <CardTitle className="font-display text-2xl">
-              {tab === "signup" ? "Create your account" : "Welcome back"}
-            </CardTitle>
+            <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">
+              {tab === "signup" ? "Create your BlueLink account" : "Sign in to BlueLink"}
+            </h1>
             <CardDescription>
               {tab === "signup" ? "Choose your role, then sign up." : "Sign in to continue to BlueLink."}
             </CardDescription>

@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/forgot-password")({
@@ -38,7 +38,7 @@ function ForgotPassword() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md shadow-lifted">
         <CardHeader>
-          <CardTitle className="font-display text-2xl">Reset password</CardTitle>
+          <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">Reset your BlueLink password</h1>
           <CardDescription>Enter your email and we'll send a reset link.</CardDescription>
         </CardHeader>
         <CardContent>
