@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Gift, Link2, Share2, Ticket, Trophy, UserPlus } from "lucide-react";
@@ -83,6 +84,7 @@ function ReferralsPage() {
           </ul>
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }
