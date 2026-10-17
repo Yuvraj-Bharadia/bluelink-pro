@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Gift, Ticket, Trophy, Users } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/referrals")({
+  staticData: { sitemap: false },
   component: AdminReferralsPage,
 });
 

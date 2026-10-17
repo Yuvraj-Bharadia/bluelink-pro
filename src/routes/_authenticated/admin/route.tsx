@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Briefcase, Gift, HardHat, Loader2, ShieldAlert, ShieldCheck, Tags, Ticket, UserRound } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   component: AdminLayout,
 });
 

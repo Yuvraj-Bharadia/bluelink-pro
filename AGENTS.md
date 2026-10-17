@@ -12,3 +12,4 @@
 - App emails use the managed email template registry and server-only sender, with sends attached to specific feature events; this preserves managed delivery without local queues or generic send endpoints.
 - Keep `/lovable/*` request routes outside application redirects and guard them in their own handlers so managed email previews remain accessible only to authorised callers.
 - Vite loads server environment values only into `process.env` and aliases entities to the hoisted compatible package so email rendering works without exposing credentials to browser code.
+- Sitemap URLs derive from required route-level `staticData.sitemap` decisions via `src/lib/sitemap.ts`; exclude authenticated subtrees and account/booking/preview flows so private destinations never enter public discovery. Dynamic provider listings remain excluded until their public listing quality is ready.

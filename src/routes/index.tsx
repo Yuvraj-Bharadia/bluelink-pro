@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "BlueLink — Book trusted service professionals in the UAE" },

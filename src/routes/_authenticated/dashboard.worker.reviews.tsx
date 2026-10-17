@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Star, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/reviews")({
+  staticData: { sitemap: false },
   component: Reviews,
 });
 

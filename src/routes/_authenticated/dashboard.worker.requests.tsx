@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { fmtDay, fmtTime } from "@/lib/availability";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/requests")({
+  staticData: { sitemap: false },
   component: Requests,
 });
 

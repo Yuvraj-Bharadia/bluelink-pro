@@ -7,6 +7,7 @@ import { Link } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/_authenticated/dashboard/client/overview")({
+  staticData: { sitemap: false },
   component: ClientOverview,
 });
 

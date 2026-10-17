@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Wallet, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/earnings")({
+  staticData: { sitemap: false },
   component: Earnings,
 });
 

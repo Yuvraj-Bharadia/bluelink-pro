@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { UserRound } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/customers")({
+  staticData: { sitemap: false },
   component: AdminCustomersPage,
 });
 

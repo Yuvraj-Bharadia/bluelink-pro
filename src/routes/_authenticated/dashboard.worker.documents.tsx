@@ -17,6 +17,7 @@ import type { Database } from "@/integrations/supabase/types";
 type DocType = Database["public"]["Enums"]["document_type"];
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/documents")({
+  staticData: { sitemap: false },
   component: WorkerDocuments,
 });
 

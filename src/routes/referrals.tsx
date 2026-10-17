@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Gift, Link2, Share2, Ticket, Trophy, UserPlus } from "lucide-react";
 
 export const Route = createFileRoute("/referrals")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Refer a service provider, win AED 500 — BlueLink" },

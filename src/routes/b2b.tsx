@@ -8,6 +8,7 @@ import { Building2, Handshake, HeartHandshake, Mail, TrendingUp, Users, Sparkles
 const CONTACT_EMAIL = "yuvrajbharadia0@gmail.com";
 
 export const Route = createFileRoute("/b2b")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "B2B & Partnerships — Join BlueLink" },

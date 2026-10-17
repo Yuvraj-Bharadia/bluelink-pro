@@ -9,6 +9,7 @@ import { Heart, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/client/favorites")({
+  staticData: { sitemap: false },
   component: Favorites,
 });
 

@@ -13,6 +13,7 @@ import { Loader2, Zap } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/book/$workerId")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Book a service provider — BlueLink" },

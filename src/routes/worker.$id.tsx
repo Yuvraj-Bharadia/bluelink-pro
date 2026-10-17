@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { BookingRequestDialog } from "@/components/booking-request-dialog";
 
 export const Route = createFileRoute("/worker/$id")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Service provider profile — BlueLink" },

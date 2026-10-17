@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import logoMark from "@/assets/bluelink-logo.png";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false },
   component: DashboardLayout,
 });
 

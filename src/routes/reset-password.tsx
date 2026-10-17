@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   component: ResetPassword,
 });
 

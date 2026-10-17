@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { computeSlots, toIntervals, fmtTime, type Interval } from "@/lib/availability";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/calendar")({
+  staticData: { sitemap: false },
   component: WorkerCalendar,
 });
 

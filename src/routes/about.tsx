@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Bike, Globe2, HeartHandshake, ShieldCheck, Target, Users } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "About BlueLink — Fair, direct work for UAE service providers" },

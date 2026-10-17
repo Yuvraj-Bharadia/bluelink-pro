@@ -10,6 +10,7 @@ import { Loader2, Trash2, Tags } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/categories")({
+  staticData: { sitemap: false },
   component: AdminCategories,
 });
 
