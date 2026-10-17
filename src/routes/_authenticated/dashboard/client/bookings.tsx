@@ -32,9 +32,23 @@ const STATUS_COLOR: Record<string, string> = {
 function ClientBookings() {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const { data: requests, isLoading: requestsLoading } = useQuery({
+    queryKey: ['client-requests', user?.id], enabled: !!user, refetchInterval: 10000,
+    queryFn: async () => {
+      if (!user) return [];
+      const { data, error } = await supabase.from('booking_requests').select('*').eq('client_id', user.id).order('starts_at', { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  const cancelRequest = async (id: string) => {
+    const { error } = await supabase.from('booking_requests').update({ status: 'cancelled' }).eq('id', id);
+    if (error) toast.error(error.message); else { toast.success('Request cancelled'); qc.invalidateQueries(); }
+  };
   const { data, isLoading } = useQuery({
     queryKey: ["client-bookings", user?.id],
     enabled: !!user,
+    refetchInterval: 10000,
     queryFn: async () => {
       const { data: bookings } = await supabase
         .from("bookings").select("*")
@@ -61,6 +75,7 @@ function ClientBookings() {
   return (
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Calendar className="size-5" /></span>My bookings</h1>
+      <section className="space-y-3"><h2 className="text-xl font-semibold">Service requests</h2>{requestsLoading ? <Loader2 className="size-5 animate-spin" /> : requests?.filter(r => !r.booking_id).length ? requests.filter(r => !r.booking_id).map(r => <Card key={r.id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-5"><div><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{r.service_label ?? 'Service request'}</p><Badge variant="outline">{r.status === 'pending' ? 'Awaiting approval' : r.status}</Badge></div><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()} – {new Date(r.ends_at).toLocaleTimeString()}</p><p className="text-sm">{r.location_text}</p></div><div className="flex gap-2"><Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: r.worker_id }}>View provider</Link></Button>{r.status === 'pending' && <Button size="sm" variant="ghost" onClick={() => cancelRequest(r.id)}>Cancel request</Button>}</div></CardContent></Card>) : <p className="text-muted-foreground">No unconfirmed requests.</p>}</section>
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (

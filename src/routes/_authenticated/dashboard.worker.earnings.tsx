@@ -32,7 +32,7 @@ function Earnings() {
         <CardContent><div className="font-display text-4xl font-bold">${data?.total.toFixed(2) ?? "0.00"}</div></CardContent>
       </Card>
       {!data || data.payments.length === 0 ? (
-        <EmptyState icon={Wallet} title="No earnings yet" description="Complete a job to receive your first payout." />
+        <EmptyState icon={Wallet} title="No recorded payouts" description="Online payments and automatic payouts are not available yet." />
       ) : (
         <div className="space-y-2">
           {data.payments.map((p) => (

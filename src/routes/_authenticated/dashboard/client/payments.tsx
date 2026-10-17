@@ -28,7 +28,7 @@ function Payments() {
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Wallet className="size-5" /></span>Payments</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> :
         !data || data.length === 0 ? (
-          <EmptyState icon={Wallet} title="No payments yet" description="Payments will appear here after you complete a booking." />
+          <EmptyState icon={Wallet} title="No recorded payments" description="Online payment is not available yet. Agree payment directly with your service provider." />
         ) : (
           <div className="space-y-3">
             {data.map((p) => (
