@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'bun:test';
-import { resolveAccountRole, dashboardForRole } from './account-role';
+import { resolveAccountRole, dashboardForRole } from './account-role.ts';
 describe('separate account dashboards', () => {
   test('provider registration goes to the provider dashboard', () => {
     expect(dashboardForRole('worker')).toBe('/dashboard/worker/overview');
