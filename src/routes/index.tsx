@@ -16,7 +16,7 @@ import {
   Home, MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell,
   ClipboardList, ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset,
   Calculator, BookOpen, FlaskConical, Atom, Leaf, Palette, Video, Wallet, Tag,
-  MapPin, BadgeCheck, CalendarCheck, MessageSquare, Gift, Lock, Ticket,
+  ChefHat, UtensilsCrossed, MapPin, BadgeCheck, CalendarCheck, MessageSquare, Gift, Lock, Ticket,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "BlueLink — Book trusted service professionals in the UAE" },
-      { name: "description", content: "Discover, compare and book verified plumbers, electricians, cleaners, tutors and more near you with BlueLink." },
+      { name: "description", content: "Discover, compare and book verified plumbers, electricians, cleaners, cooks, tutors and more near you with BlueLink." },
       { property: "og:title", content: "BlueLink — Book trusted service professionals" },
       { property: "og:description", content: "Verified providers, protected payments and honest reviews from real bookings." },
       { property: "og:type", content: "website" },
@@ -39,7 +39,7 @@ const ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   GraduationCap, Baby, Dog, HeartHandshake, PartyPopper, Camera, Laptop, Bike, Home,
   MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell, ClipboardList,
   ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset, Calculator, BookOpen,
-  FlaskConical, Atom, Leaf, Palette, Video, Wallet,
+  FlaskConical, Atom, Leaf, Palette, Video, Wallet, UtensilsCrossed, ChefHat,
 };
 
 const SLUG_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -59,13 +59,14 @@ const SLUG_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   "arabic-tutoring": Languages, "languages-tutoring": Languages, "cs-tutoring": Laptop,
   "business-tutoring": Briefcase, "accounting-tutoring": Calculator, "economics-tutoring": Wallet,
   "exam-prep": BookOpen, "homework-help": BookOpen, "research-assistance": Search,
+  cooking: ChefHat,
 };
 
 export function categoryIcon(icon?: string | null, slug?: string | null) {
   return (icon ? ICON[icon] : undefined) ?? (slug ? SLUG_ICON[slug] : undefined) ?? Tag;
 }
 
-const SUGGESTIONS = ["Plumbing", "Electrical", "Cleaning", "Moving", "Tutoring"];
+const SUGGESTIONS = ["Plumbing", "Electrical", "Cleaning", "Cooking", "Tutoring"];
 
 function SectionHead({ title, sub, label }: { title: string; sub: string; label: string }) {
   return (
@@ -88,7 +89,7 @@ function Landing() {
   const { data: categories } = useQuery({
     queryKey: ["categories-home"],
     queryFn: async () => {
-      const { data } = await supabase.from("categories").select("id, name, slug, icon").is("parent_category_id", null).order("sort_order").limit(11);
+      const { data } = await supabase.from("categories").select("id, name, slug, icon").is("parent_category_id", null).order("sort_order").limit(30);
       return data ?? [];
     },
   });
@@ -129,7 +130,7 @@ function Landing() {
               Your next trusted professional is <span className="text-primary">just a tap away.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Discover, compare and book verified service professionals near you — from plumbers and electricians to cleaners and tutors.
+              Discover, compare and book verified service professionals near you — from plumbers and electricians to cleaners, cooks and tutors.
             </p>
             <form className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border bg-card p-2 shadow-lifted sm:flex-row" onSubmit={(e) => { e.preventDefault(); go(q); }}>
               <label className="flex flex-1 items-center gap-2 px-3">
