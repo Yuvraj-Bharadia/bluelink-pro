@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { resolveAccountRole, type AccountRole } from './account-role';
 
 export type AppRole = "client" | "worker" | "admin";
 
@@ -26,15 +27,18 @@ export function useAuth(): AuthState {
   return state;
 }
 
-export async function fetchUserRole(userId: string): Promise<AppRole | null> {
-  const { data } = await supabase
+export async function fetchUserRole(userId: string): Promise<AccountRole | null> {
+  const { data, error } = await supabase
     .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .order("role", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  return (data?.role as AppRole) ?? null;
+    .select("role, is_primary")
+    .eq("user_id", userId);
+  if (error) throw error;
+  return resolveAccountRole(data ?? []);
+}
+
+export async function selectAccountType(role: AccountRole, referralCode = '') {
+  const { error } = await supabase.rpc('select_account_type', { _role: role, _referral_code: referralCode || undefined });
+  if (error) throw error;
 }
 
 export function useUserRole(userId: string | undefined) {

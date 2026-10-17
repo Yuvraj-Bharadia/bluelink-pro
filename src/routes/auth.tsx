@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,8 @@ import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/
 import { toast } from "sonner";
 import { UserRound, HardHat, Loader2 } from "lucide-react";
 import logoMark from "@/assets/bluelink-logo.png";
-import { fetchUserRole } from "@/lib/auth";
+import { fetchUserRole, selectAccountType } from "@/lib/auth";
+import { dashboardForRole, type AccountRole } from '@/lib/account-role';
 
 const searchSchema = z.object({
   mode: fallback(z.string(), "login").default("login"),
@@ -21,6 +23,13 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [
+    { title: 'Sign in or register — BlueLink' },
+    { name: 'description', content: 'Create a client or service provider account on BlueLink.' },
+    { property: 'og:title', content: 'Sign in or register — BlueLink' },
+    { property: 'og:description', content: 'Join BlueLink as a client or service provider.' },
+    { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
+  ] }),
   validateSearch: zodValidator(searchSchema),
   component: AuthPage,
 });
@@ -28,6 +37,8 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { mode, role: initialRole, ref: initialRef } = Route.useSearch();
   const navigate = useNavigate();
+  const qc = useQueryClient();
+  const routing = useRef(false);
   const [tab, setTab] = useState<"login" | "signup">(mode === "signup" ? "signup" : "login");
   const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" ? "worker" : "client");
   const [email, setEmail] = useState("");
@@ -38,16 +49,36 @@ function AuthPage() {
 
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) routeAfterAuth(data.session.user.id);
+    setTab(mode === 'signup' ? 'signup' : 'login');
+    setRole(initialRole === 'worker' ? 'worker' : 'client');
+    setReferralCode(initialRef);
+    routing.current = false;
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (!data.session || routing.current) return;
+      try {
+        const intent = mode === 'signup' && (initialRole === 'worker' || initialRole === 'client') ? initialRole : undefined;
+        await routeAfterAuth(data.session.user.id, intent);
+      } catch (error) { toast.error(error instanceof Error ? error.message : 'Could not open your account'); }
     });
+    // Route search changes also apply when clicking Become a Provider while already on this page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [mode, initialRole, initialRef]);
 
-  async function routeAfterAuth(userId: string) {
-    const r = await fetchUserRole(userId);
-    if (r === "worker") navigate({ to: "/dashboard" });
-    else navigate({ to: "/dashboard" });
+  async function routeAfterAuth(userId: string, requestedRole?: AccountRole) {
+    if (routing.current) return;
+    routing.current = true;
+    try {
+      const pending = sessionStorage.getItem('bluelink-signup-role');
+      const selected = requestedRole ?? (pending === 'worker' || pending === 'client' ? pending : undefined);
+      if (selected) await selectAccountType(selected, sessionStorage.getItem('bluelink-signup-ref') ?? initialRef);
+      const r = await fetchUserRole(userId);
+      if (!r) throw new Error('Choose a client or service provider account to continue.');
+      sessionStorage.removeItem('bluelink-signup-role');
+      sessionStorage.removeItem('bluelink-signup-ref');
+      await qc.cancelQueries();
+      qc.clear();
+      await navigate({ to: dashboardForRole(r), replace: true });
+    } catch (error) { routing.current = false; throw error; }
   }
 
   async function handleEmailSubmit(e: React.FormEvent) {
@@ -75,13 +106,14 @@ function AuthPage() {
           toast.success("Check your email to confirm your account.");
         } else {
           toast.success("Welcome to BlueLink!");
-          routeAfterAuth(data.user!.id);
+          if (!data.user) throw new Error('Account creation did not complete');
+          await routeAfterAuth(data.user.id, role);
         }
       } else {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Signed in");
-        routeAfterAuth(data.user.id);
+        await routeAfterAuth(data.user.id);
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong";
@@ -94,11 +126,15 @@ function AuthPage() {
   async function handleGoogle() {
     setLoading(true);
     try {
-      const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+      if (tab === 'signup') {
+        sessionStorage.setItem('bluelink-signup-role', role);
+        sessionStorage.setItem('bluelink-signup-ref', referralCode.trim());
+      }
+      const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth?mode=${tab}&role=${tab === 'signup' ? role : ''}&ref=${encodeURIComponent(referralCode.trim())}` });
       if (result.error) throw result.error;
       if (result.redirected) return;
       const { data } = await supabase.auth.getUser();
-      if (data.user) routeAfterAuth(data.user.id);
+      if (data.user) await routeAfterAuth(data.user.id, tab === 'signup' ? role : undefined);
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Google sign-in failed");
     } finally {

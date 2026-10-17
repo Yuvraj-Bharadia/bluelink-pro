@@ -13,3 +13,6 @@
 - Keep `/lovable/*` request routes outside application redirects and guard them in their own handlers so managed email previews remain accessible only to authorised callers.
 - Vite loads server environment values only into `process.env` and aliases entities to the hoisted compatible package so email rendering works without exposing credentials to browser code.
 - Sitemap URLs derive from required route-level `staticData.sitemap` decisions via `src/lib/sitemap.ts`; exclude authenticated subtrees and account/booking/preview flows so private destinations never enter public discovery. Dynamic provider listings remain excluded until their public listing quality is ready.
+- Account routing derives from protected user_roles.is_primary, never profile metadata; self-service selection accepts only client/worker and preserves separately assigned admin privileges.
+- account_directory is a security-invoker view of protected roles for readable account-type inspection without duplicating authorization on profiles.
+- Provider and client requests use booking_requests as the canonical booking intake; acceptance creates linked bookings and calendar entries atomically.
