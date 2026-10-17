@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchUserRole, useAuth, type AppRole } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift } from "lucide-react";
+import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import logoMark from "@/assets/bluelink-logo.png";
@@ -16,10 +16,12 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 const CLIENT_NAV = [
   { to: "/dashboard/client/overview", label: "Overview", icon: Home },
+  { to: "/search", label: "Find professionals", icon: Search },
   { to: "/dashboard/client/bookings", label: "Bookings", icon: Calendar },
   { to: "/dashboard/client/messages", label: "Messages", icon: MessageSquare },
   { to: "/dashboard/client/favorites", label: "Favorites", icon: Heart },
   { to: "/dashboard/client/payments", label: "Payments", icon: Wallet },
+  { to: "/dashboard/client/referrals", label: "Refer & win", icon: Gift },
   { to: "/dashboard/client/settings", label: "Settings", icon: User },
 ] as const;
 
@@ -131,7 +133,13 @@ function DashboardLayout() {
       </aside>
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-4 flex items-center justify-end gap-1"><ThemeToggle /><NotificationsBell /></div>
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
+              {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-3.5" />}
+              {role === "worker" ? "Service provider account" : "Client account"}
+            </span>
+            <div className="flex items-center gap-1"><ThemeToggle /><NotificationsBell /></div>
+          </div>
 
           <Outlet />
         </div>

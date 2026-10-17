@@ -29,7 +29,7 @@ function AuthPage() {
   const { mode, role: initialRole, ref: initialRef } = Route.useSearch();
   const navigate = useNavigate();
   const [tab, setTab] = useState<"login" | "signup">(mode === "signup" ? "signup" : "login");
-  const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" || initialRef ? "worker" : "client");
+  const [role, setRole] = useState<"client" | "worker">(initialRole === "worker" ? "worker" : "client");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -63,7 +63,7 @@ function AuthPage() {
             data: {
               full_name: fullName,
               role,
-              ...(role === "worker" && referralCode.trim()
+              ...(referralCode.trim()
                 ? { referral_code: referralCode.trim().toUpperCase() }
                 : {}),
             },
@@ -192,7 +192,7 @@ function AuthPage() {
                   <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={2} maxLength={100} />
                 </div>
               )}
-              {tab === "signup" && role === "worker" && (
+              {tab === "signup" && (
                 <div>
                   <Label htmlFor="referralCode">Referral code <span className="text-muted-foreground">(optional)</span></Label>
                   <Input

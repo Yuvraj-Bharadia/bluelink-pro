@@ -8,6 +8,13 @@
       "when": 1792228558099,
       "tag": "0000_hide_demo_listings",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792229863446,
+      "tag": "0001_client_referral_codes",
+      "breakpoints": true
     }
   ]
 }
