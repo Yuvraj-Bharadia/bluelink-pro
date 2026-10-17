@@ -89,7 +89,7 @@ function Landing() {
   const { data: categories } = useQuery({
     queryKey: ["categories-home"],
     queryFn: async () => {
-      const { data } = await supabase.from("categories").select("id, name, slug, icon").is("parent_category_id", null).order("sort_order").limit(12);
+      const { data } = await supabase.from("categories").select("id, name, slug, icon").is("parent_category_id", null).order("sort_order").limit(30);
       return data ?? [];
     },
   });
