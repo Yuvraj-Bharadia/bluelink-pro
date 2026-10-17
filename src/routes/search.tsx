@@ -117,6 +117,7 @@ function SearchPage() {
       let query = supabase
         .from("workers")
         .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status")
+        .eq("is_listed", true)
         .limit(48);
       if (verified) query = query.eq("verification_status", "verified");
       if (limitIds) query = query.in("user_id", limitIds);

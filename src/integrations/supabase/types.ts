@@ -1329,6 +1329,7 @@ export type Database = {
           gender: string | null
           hourly_rate: number | null
           is_available_now: boolean
+          is_listed: boolean
           languages: string[]
           nationality: string | null
           profile_completion_pct: number
@@ -1353,6 +1354,7 @@ export type Database = {
           gender?: string | null
           hourly_rate?: number | null
           is_available_now?: boolean
+          is_listed?: boolean
           languages?: string[]
           nationality?: string | null
           profile_completion_pct?: number
@@ -1377,6 +1379,7 @@ export type Database = {
           gender?: string | null
           hourly_rate?: number | null
           is_available_now?: boolean
+          is_listed?: boolean
           languages?: string[]
           nationality?: string | null
           profile_completion_pct?: number
@@ -1429,6 +1432,7 @@ export type Database = {
           gender: string | null
           hourly_rate: number | null
           is_available_now: boolean
+          is_listed: boolean
           languages: string[]
           nationality: string | null
           profile_completion_pct: number

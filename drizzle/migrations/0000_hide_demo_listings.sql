@@ -1,0 +1,2 @@
+ALTER TABLE public.workers ADD COLUMN is_listed boolean NOT NULL DEFAULT true;
+UPDATE public.workers SET is_listed = false WHERE user_id IN ('4535e8dd-fc5e-49a8-bd43-15f00dbb97d9','9d66b811-eb72-49ef-b691-4d81f4d3769a');
