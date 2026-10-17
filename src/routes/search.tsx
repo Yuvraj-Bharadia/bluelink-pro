@@ -101,7 +101,8 @@ function SearchPage() {
   }, [categories, activeCat]);
 
   const { data: workers, isLoading } = useQuery({
-    queryKey: ["workers-search", q, category, verified, sort, loc?.lat, loc?.lng],
+    queryKey: ["workers-search", q, category, verified, sort, loc?.lat, loc?.lng, categories?.length],
+    enabled: !category || !!categories,
     queryFn: async (): Promise<WorkerRow[]> => {
       let limitIds: string[] | null = null;
       if (category) {
@@ -128,7 +129,7 @@ function SearchPage() {
       if (!ws || ws.length === 0) return [];
       const ids = ws.map((w) => w.user_id);
       const [{ data: profs }, { data: areas }] = await Promise.all([
-        supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids),
+        supabase.from("display_profiles").select("id, full_name, avatar_url").in("id", ids),
         supabase.from("service_areas").select("worker_id, name, lat, lng, radius_km").in("worker_id", ids),
       ]);
       const map = new Map((profs ?? []).map((p) => [p.id, p]));

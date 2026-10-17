@@ -12,6 +12,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/disputes")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Admin Disputes \u2014 BlueLink" }, { name: "description", content: "BlueLink admin disputes." }, { property: "og:title", content: "Admin Disputes \u2014 BlueLink" }, { property: "og:description", content: "BlueLink admin disputes." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminDisputes,
 });
 

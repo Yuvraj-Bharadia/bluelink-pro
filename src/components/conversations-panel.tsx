@@ -24,7 +24,7 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
     queryFn: async () => {
       const { data: convs } = await supabase.from("conversations").select("*").eq(filter, user!.id).order("created_at", { ascending: false });
       const otherIds = Array.from(new Set((convs ?? []).map((c) => (c as Record<string, string>)[otherFilter])));
-      const { data: profs } = otherIds.length ? await supabase.from("profiles").select("id, full_name").in("id", otherIds) : { data: [] };
+      const { data: profs } = otherIds.length ? await supabase.from("display_profiles").select("id, full_name").in("id", otherIds) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
       return (convs ?? []).map((c) => ({ ...c, other: map.get((c as Record<string, string>)[otherFilter]) }));
     },

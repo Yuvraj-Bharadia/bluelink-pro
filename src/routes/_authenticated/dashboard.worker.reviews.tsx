@@ -8,6 +8,7 @@ import { Star, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/reviews")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Reviews \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider reviews." }, { property: "og:title", content: "Service provider Reviews \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider reviews." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Reviews,
 });
 

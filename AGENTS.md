@@ -16,3 +16,6 @@
 - Account routing derives from protected user_roles.is_primary, never profile metadata; self-service selection accepts only client/worker and preserves separately assigned admin privileges.
 - account_directory is a security-invoker view of protected roles for readable account-type inspection without duplicating authorization on profiles.
 - Provider and client requests use booking_requests as the canonical booking intake; acceptance creates linked bookings and calendar entries atomically.
+
+- Public and participant display-name queries use display_profiles, which exposes only names and avatars; private self/admin queries continue using profiles.
+- Booking and request notifications are database-triggered so ordinary users never need arbitrary notification-write access.

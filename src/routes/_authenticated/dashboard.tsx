@@ -13,6 +13,7 @@ import logoMark from "@/assets/bluelink-logo.png";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Account dashboard \u2014 BlueLink" }, { name: "description", content: "BlueLink account dashboard." }, { property: "og:title", content: "Account dashboard \u2014 BlueLink" }, { property: "og:description", content: "BlueLink account dashboard." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: DashboardLayout,
 });
 

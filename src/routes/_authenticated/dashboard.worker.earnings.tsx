@@ -8,6 +8,7 @@ import { Wallet, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/earnings")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Earnings \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider earnings." }, { property: "og:title", content: "Service provider Earnings \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider earnings." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Earnings,
 });
 

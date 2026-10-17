@@ -47,11 +47,6 @@ export function ReviewDialog({
     });
     setSaving(false);
     if (error) { toast.error(error.message); return; }
-    await supabase.from("notifications").insert({
-      user_id: workerId, type: "review_received",
-      title: "You received a new review",
-      related_entity_type: "booking", related_entity_id: bookingId,
-    });
     toast.success("Review submitted");
     setOpen(false);
     onSubmitted?.();

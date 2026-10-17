@@ -7,6 +7,7 @@ import { Gift, Ticket, Trophy, Users } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/referrals")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Admin Referrals \u2014 BlueLink" }, { name: "description", content: "BlueLink admin referrals." }, { property: "og:title", content: "Admin Referrals \u2014 BlueLink" }, { property: "og:description", content: "BlueLink admin referrals." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminReferralsPage,
 });
 

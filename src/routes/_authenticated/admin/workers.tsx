@@ -9,6 +9,7 @@ import { HardHat, Star } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/workers")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Admin Service providers \u2014 BlueLink" }, { name: "description", content: "BlueLink admin service providers." }, { property: "og:title", content: "Admin Service providers \u2014 BlueLink" }, { property: "og:description", content: "BlueLink admin service providers." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminWorkersPage,
 });
 

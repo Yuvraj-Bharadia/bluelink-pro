@@ -12,6 +12,7 @@ import { fmtDay, fmtTime } from "@/lib/availability";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/requests")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Requests \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider requests." }, { property: "og:title", content: "Service provider Requests \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider requests." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Requests,
 });
 

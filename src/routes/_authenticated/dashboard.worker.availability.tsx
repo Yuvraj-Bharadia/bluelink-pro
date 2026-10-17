@@ -12,6 +12,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/availability")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Availability \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider availability." }, { property: "og:title", content: "Service provider Availability \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider availability." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Availability,
 });
 

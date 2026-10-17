@@ -7,6 +7,7 @@ import { Loader2, BarChart3 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/analytics")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [{ title: "Service provider Analytics \u2014 BlueLink" }, { name: "description", content: "BlueLink service provider analytics." }, { property: "og:title", content: "Service provider Analytics \u2014 BlueLink" }, { property: "og:description", content: "BlueLink service provider analytics." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Analytics,
 });
 
