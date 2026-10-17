@@ -50,6 +50,13 @@
       "when": 1792231921345,
       "tag": "0006_fix_initial_booking_history_order",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792233779806,
+      "tag": "0007_client_whatsapp_on_service_requests",
+      "breakpoints": true
     }
   ]
 }
