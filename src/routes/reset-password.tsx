@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
@@ -39,7 +39,7 @@ function ResetPassword() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md shadow-lifted">
         <CardHeader>
-          <CardTitle className="font-display text-2xl">Set a new password</CardTitle>
+          <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">Choose a new password</h1>
           <CardDescription>Choose a strong password (at least 8 characters).</CardDescription>
         </CardHeader>
         <CardContent>

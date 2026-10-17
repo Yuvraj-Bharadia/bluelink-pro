@@ -153,7 +153,7 @@ function WorkerProfile() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h1 className="font-display text-3xl font-bold">{profile?.full_name ?? "Service provider"}</h1>
+                  <h1 className="font-display text-3xl font-bold">{profile?.full_name ?? "Service provider"}<span className="sr-only"> — Service provider profile</span></h1>
                   {worker.verification_status === "verified" && (
                     <Badge className="gap-1"><Shield className="size-3" /> Verified</Badge>
                   )}
