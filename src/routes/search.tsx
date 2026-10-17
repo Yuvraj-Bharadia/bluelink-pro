@@ -177,7 +177,6 @@ function SearchPage() {
       }
       return rows;
     },
-    enabled: !category || !!categories,
   });
 
   const mapWorkers: MapWorker[] = useMemo(

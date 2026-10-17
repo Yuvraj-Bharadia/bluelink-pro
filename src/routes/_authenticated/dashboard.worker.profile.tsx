@@ -118,7 +118,7 @@ function WorkerProfileEdit() {
     setSaving(false);
     const err = results.find((r) => r && "error" in r && r.error)?.error;
     if (err) toast.error(err.message);
-    else { toast.success("Profile saved"); qc.invalidateQueries({ queryKey: ["worker-me"] }); }
+    else { toast.success("Profile saved"); qc.invalidateQueries(); }
   };
 
   const addSkill = async () => {
