@@ -311,7 +311,7 @@ function SearchPage() {
                         <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1"><Star className="size-3 fill-warning text-warning" />{selected.rating_avg?.toFixed?.(1) ?? "New"}</span>
                           <span className="flex items-center gap-1"><MapPin className="size-3" />{selected.area_name}{selected.distance_km !== null ? ` · ${formatKm(selected.distance_km)}` : ""}</span>
-                          {selected.hourly_rate && <span>${selected.hourly_rate}/hr</span>}
+                          {selected.hourly_rate && <span>AED {selected.hourly_rate}/hr</span>}
                         </div>
                       </div>
                       <Button asChild size="sm">
@@ -384,7 +384,7 @@ function SearchPage() {
                         <MapPin className="size-3" />
                         {w.distance_km !== null ? `${w.area_name} · ${formatKm(w.distance_km)}` : "Nearby"}
                       </div>
-                      {w.hourly_rate && <div className="font-display text-sm font-semibold">${w.hourly_rate}/hr</div>}
+                      {w.hourly_rate && <div className="font-display text-sm font-semibold">AED {w.hourly_rate}/hr</div>}
                     </div>
                   </CardContent>
                 </Card>

@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/
 import { toast } from "sonner";
 import { UserRound, HardHat, Loader2 } from "lucide-react";
 import logoMark from "@/assets/bluelink-logo.png";
+import { BackHomeBar } from "@/components/back-home-bar";
 import { fetchUserRole, selectAccountType } from "@/lib/auth";
 import { dashboardForRole, type AccountRole } from '@/lib/account-role';
 
@@ -160,7 +161,9 @@ function AuthPage() {
         <div className="text-sm text-primary-foreground/70">© {new Date().getFullYear()} BlueLink</div>
       </div>
 
-      <div className="flex items-center justify-center bg-background px-4 py-12">
+      <div className="flex flex-col bg-background px-4 py-4 sm:px-8">
+        <BackHomeBar />
+        <div className="flex flex-1 items-center justify-center py-8">
         <Card className="w-full max-w-md shadow-lifted">
           <CardHeader>
             <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">
@@ -267,6 +270,7 @@ function AuthPage() {
             </form>
           </CardContent>
         </Card>
+        </div>
       </div>
     </div>
   );

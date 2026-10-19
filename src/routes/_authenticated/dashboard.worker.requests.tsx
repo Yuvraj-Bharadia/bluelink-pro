@@ -6,10 +6,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/empty-state";
-import { Briefcase, Loader2, CalendarClock, MessageCircle } from "lucide-react";
+import { Briefcase, Loader2, CalendarClock, MessageCircle, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { fmtDay, fmtTime } from "@/lib/availability";
-import { whatsAppContactHref } from "@/lib/whatsapp-contact";
+import { whatsAppContactHref, providerGreeting } from "@/lib/whatsapp-contact";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/requests")({
   staticData: { sitemap: false },
@@ -29,6 +29,7 @@ function Requests() {
       const { data: reqs } = await supabase
         .from("booking_requests").select("*")
         .eq("worker_id", user!.id).eq("status", "pending")
+        .gt("starts_at", new Date().toISOString()) // past requests can no longer be served
         .order("starts_at");
       const ids = Array.from(new Set((reqs ?? []).map((r) => r.client_id)));
       const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
@@ -52,10 +53,22 @@ function Requests() {
     },
   });
 
-  const respond = async (id: string, status: "accepted" | "declined", clientId: string) => {
+  const chatHref = (r: { client_whatsapp_number: string | null; service_label: string | null; starts_at: string; client?: { full_name: string | null } }) =>
+    whatsAppContactHref(r.client_whatsapp_number, providerGreeting({
+      clientName: r.client?.full_name, service: r.service_label,
+      when: `${fmtDay(new Date(r.starts_at))} at ${fmtTime(new Date(r.starts_at))}`,
+    }));
+
+  const respond = async (id: string, status: "accepted" | "declined", href: string | null) => {
     const { error } = await supabase.from("booking_requests").update({ status }).eq("id", id);
-    if (error) { toast.error(error.message); return; }
-    toast.success(status === "accepted" ? "Confirmed and added to your calendar" : "Declined");
+    if (error) { toast.error(error.message.includes("no longer available") ? "You already have a job at this time." : error.message); return; }
+    if (status === "accepted") {
+      toast.success("Accepted — it's now in your Jobs and calendar", href ? {
+        description: "Message the client on WhatsApp to confirm details.",
+        action: { label: "Open WhatsApp", onClick: () => window.open(href, "_blank", "noopener,noreferrer") },
+        duration: 12000,
+      } : undefined);
+    } else toast.success("Request declined");
     qc.invalidateQueries({ queryKey: ["worker-slot-requests"] });
     qc.invalidateQueries();
   };
@@ -73,7 +86,7 @@ function Requests() {
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Briefcase className="size-5" /></span>Requests</h1>
       {loadingSlots || isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> : empty ? (
-        <EmptyState icon={Briefcase} title="No pending requests" description="You'll be notified when a customer requests one of your available times." />
+        <EmptyState icon={Briefcase} title="No pending requests" description="New client requests appear here — accept with one tap, then chat on WhatsApp." />
       ) : (
         <div className="space-y-3">
           {(slotRequests ?? []).map((r) => (
@@ -90,17 +103,17 @@ function Requests() {
                   </div>
                   {r.location_text && <div className="text-sm text-muted-foreground">{r.location_text}</div>}
                   {r.message && <p className="mt-2 text-sm">{r.message}</p>}
-                  {r.client_whatsapp_number && <p className="mt-2 break-words text-sm text-muted-foreground">WhatsApp: {r.client_whatsapp_number}</p>}
+                  {r.client_whatsapp_number && <p className="mt-2 break-words text-sm text-muted-foreground">WhatsApp: <span className="font-medium text-foreground">{r.client_whatsapp_number}</span></p>}
                 </div>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Button size="sm" onClick={() => respond(r.id, "accepted", r.client_id)}>Accept</Button>
-                <Button size="sm" variant="outline" onClick={() => respond(r.id, "declined", r.client_id)}>Decline</Button>
-                {whatsAppContactHref(r.client_whatsapp_number) && (
-                  <Button size="sm" variant="outline" asChild>
-                    <a href={whatsAppContactHref(r.client_whatsapp_number) ?? undefined} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" />Chat on WhatsApp</a>
+              <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+                <Button onClick={() => respond(r.id, "accepted", chatHref(r))}><Check className="size-4" />Accept</Button>
+                {chatHref(r) && (
+                  <Button variant="outline" asChild>
+                    <a href={chatHref(r) ?? undefined} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" />Chat on WhatsApp</a>
                   </Button>
                 )}
+                <Button variant="ghost" onClick={() => respond(r.id, "declined", null)}><X className="size-4" />Decline</Button>
               </div>
             </CardContent></Card>
           ))}
@@ -115,7 +128,7 @@ function Requests() {
                 </div>
                 <div className="text-right">
                   <div className="text-xs uppercase text-muted-foreground">Estimate</div>
-                  <div className="font-semibold">${Number(b.price_estimate ?? 0).toFixed(2)}</div>
+                  <div className="font-semibold">AED {Number(b.price_estimate ?? 0).toFixed(2)}</div>
                 </div>
               </div>
               <div className="mt-4 flex gap-2">

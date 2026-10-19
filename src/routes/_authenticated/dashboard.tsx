@@ -6,7 +6,7 @@ import { fetchUserRole, useAuth, selectAccountType } from "@/lib/auth";
 import { dashboardForRole } from '@/lib/account-role';
 import { toast } from 'sonner';
 import { Button } from "@/components/ui/button";
-import { Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
+import { ArrowLeft, Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import logoMark from "@/assets/bluelink-logo.png";
@@ -118,6 +118,10 @@ function DashboardLayout() {
           </Link>
         </div>
         <nav className="flex-1 space-y-1 p-3">
+          <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+            <ArrowLeft className="size-4" /> Back to website
+          </Link>
+          <div className="my-2 border-t" />
           {nav.map((item) => {
             const active = pathname.startsWith(item.to);
             const Icon = item.icon;
@@ -156,6 +160,13 @@ function DashboardLayout() {
       </aside>
       <main className="min-w-0 flex-1">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
+            <Link to="/" className="flex items-center gap-2" aria-label="BlueLink home">
+              <img src={logoMark} alt="" width={28} height={28} className="size-7 object-contain" />
+              <span className="font-display font-bold">BlueLink</span>
+            </Link>
+            <Button asChild size="sm" variant="ghost"><Link to="/"><ArrowLeft className="size-4" /> Home</Link></Button>
+          </div>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
               {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-3.5" />}

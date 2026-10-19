@@ -96,7 +96,7 @@ function ClientBookings() {
                 <div className="flex items-center gap-2">
                   <div className="text-right">
                     <div className="text-xs uppercase text-muted-foreground">Est.</div>
-                    <div className="font-semibold">${Number(b.price_estimate ?? 0).toFixed(2)}</div>
+                    <div className="font-semibold">AED {Number(b.price_estimate ?? 0).toFixed(2)}</div>
                   </div>
                   <Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: b.worker_id }}>View</Link></Button>
                   {(b.status === "pending" || b.status === "accepted") && (
