@@ -71,6 +71,7 @@ function ForgotPassword() {
           )}
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

@@ -261,7 +261,7 @@ function WorkerProfile() {
               <CardContent className="space-y-3 p-6">
                 <div>
                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
-                  <div className="font-display text-2xl font-bold">${worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
+                  <div className="font-display text-2xl font-bold">AED {worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
                 </div>
                 <BookingRequestDialog workerId={id} workerName={profile?.full_name ?? "this service provider"} services={cats} />
                 {waHref && (

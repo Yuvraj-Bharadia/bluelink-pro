@@ -35,7 +35,7 @@ function Payments() {
             {data.map((p) => (
               <Card key={p.id} className="shadow-soft"><CardContent className="flex items-center justify-between p-5">
                 <div>
-                  <div className="font-semibold">${Number(p.amount).toFixed(2)}</div>
+                  <div className="font-semibold">AED {Number(p.amount).toFixed(2)}</div>
                   <div className="text-xs text-muted-foreground">{new Date(p.created_at).toLocaleString()} · {p.method}</div>
                 </div>
                 <Badge variant="outline">{p.status}</Badge>

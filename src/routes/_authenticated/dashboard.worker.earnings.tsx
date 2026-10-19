@@ -30,7 +30,7 @@ function Earnings() {
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Wallet className="size-5" /></span>Earnings</h1>
       <Card className="shadow-lifted"><CardHeader><CardTitle className="text-sm text-muted-foreground">Total earned</CardTitle></CardHeader>
-        <CardContent><div className="font-display text-4xl font-bold">${data?.total.toFixed(2) ?? "0.00"}</div></CardContent>
+        <CardContent><div className="font-display text-4xl font-bold">AED {data?.total.toFixed(2) ?? "0.00"}</div></CardContent>
       </Card>
       {!data || data.payments.length === 0 ? (
         <EmptyState icon={Wallet} title="No recorded payouts" description="Online payments and automatic payouts are not available yet." />
@@ -39,7 +39,7 @@ function Earnings() {
           {data.payments.map((p) => (
             <Card key={p.id} className="shadow-soft"><CardContent className="flex items-center justify-between p-4">
               <div className="text-sm text-muted-foreground">{new Date(p.created_at).toLocaleString()}</div>
-              <div className="font-semibold">+${Number(p.worker_payout).toFixed(2)}</div>
+              <div className="font-semibold">+AED {Number(p.worker_payout).toFixed(2)}</div>
             </CardContent></Card>
           ))}
         </div>

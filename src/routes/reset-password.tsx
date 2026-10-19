@@ -38,7 +38,9 @@ function ResetPassword() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen flex-col bg-background px-4 py-4 sm:px-8">
+      <BackHomeBar />
+      <div className="flex flex-1 items-center justify-center py-8">
       <Card className="w-full max-w-md shadow-lifted">
         <CardHeader>
           <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">Choose a new password</h1>
@@ -60,6 +62,7 @@ function ResetPassword() {
           </form>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

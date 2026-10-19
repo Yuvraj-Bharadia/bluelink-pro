@@ -115,7 +115,7 @@ function Requests() {
                 </div>
                 <div className="text-right">
                   <div className="text-xs uppercase text-muted-foreground">Estimate</div>
-                  <div className="font-semibold">${Number(b.price_estimate ?? 0).toFixed(2)}</div>
+                  <div className="font-semibold">AED {Number(b.price_estimate ?? 0).toFixed(2)}</div>
                 </div>
               </div>
               <div className="mt-4 flex gap-2">

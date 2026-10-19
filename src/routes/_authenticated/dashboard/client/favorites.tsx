@@ -50,7 +50,7 @@ function Favorites() {
               <Card key={w.user_id} className="shadow-soft">
                 <CardContent className="p-5">
                   <div className="font-display font-semibold">{w.profile?.full_name ?? "Service provider"}</div>
-                  <div className="mt-1 text-sm text-muted-foreground">${w.hourly_rate ?? "—"}/hr · ★ {w.rating_avg?.toFixed?.(1) ?? "New"}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">AED {w.hourly_rate ?? "—"}/hr · ★ {w.rating_avg?.toFixed?.(1) ?? "New"}</div>
                   <div className="mt-4 flex gap-2">
                     <Button asChild size="sm" className="flex-1"><Link to="/worker/$id" params={{ id: w.user_id }}>View</Link></Button>
                     <Button size="sm" variant="outline" onClick={() => remove(w.user_id)}>Remove</Button>
