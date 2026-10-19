@@ -29,6 +29,7 @@ function Requests() {
       const { data: reqs } = await supabase
         .from("booking_requests").select("*")
         .eq("worker_id", user!.id).eq("status", "pending")
+        .gt("starts_at", new Date().toISOString()) // past requests can no longer be served
         .order("starts_at");
       const ids = Array.from(new Set((reqs ?? []).map((r) => r.client_id)));
       const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
