@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
+import { BackHomeBar } from "@/components/back-home-bar";
 
 export const Route = createFileRoute("/forgot-password")({
   staticData: { sitemap: false },
@@ -36,7 +37,9 @@ function ForgotPassword() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen flex-col bg-background px-4 py-4 sm:px-8">
+      <BackHomeBar />
+      <div className="flex flex-1 items-center justify-center py-8">
       <Card className="w-full max-w-md shadow-lifted">
         <CardHeader>
           <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">Reset your BlueLink password</h1>

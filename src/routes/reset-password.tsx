@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
+import { BackHomeBar } from "@/components/back-home-bar";
 
 export const Route = createFileRoute("/reset-password")({
   staticData: { sitemap: false },
