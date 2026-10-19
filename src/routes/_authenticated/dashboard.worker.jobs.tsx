@@ -8,7 +8,8 @@ import type { Database } from "@/integrations/supabase/types";
 type BookingStatus = Database["public"]["Enums"]["booking_status"];
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/empty-state";
-import { Calendar, Loader2 } from "lucide-react";
+import { Calendar, Loader2, MessageCircle } from "lucide-react";
+import { whatsAppContactHref, providerGreeting } from "@/lib/whatsapp-contact";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/jobs")({
@@ -45,7 +46,12 @@ function Jobs() {
       const ids = Array.from(new Set((bookings ?? []).map((b) => b.client_id)));
       const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
-      return (bookings ?? []).map((b) => ({ ...b, client: map.get(b.client_id) }));
+      const bookingIds = (bookings ?? []).map((b) => b.id);
+      const { data: reqs } = bookingIds.length
+        ? await supabase.from("booking_requests").select("booking_id, client_whatsapp_number, location_text, service_label").in("booking_id", bookingIds)
+        : { data: [] };
+      const reqMap = new Map((reqs ?? []).map((r) => [r.booking_id, r]));
+      return (bookings ?? []).map((b) => ({ ...b, client: map.get(b.client_id), request: reqMap.get(b.id) }));
     },
   });
 
@@ -71,11 +77,20 @@ function Jobs() {
                     <div className="font-display font-semibold">{b.client?.full_name ?? "Client"}</div>
                     <Badge variant="outline">{b.status.replaceAll("_", " ")}</Badge>
                   </div>
-                  <div className="text-sm text-muted-foreground">{new Date(b.scheduled_start).toLocaleString()}</div>
+                  <div className="text-sm text-muted-foreground">{b.request?.service_label ? `${b.request.service_label} · ` : ""}{new Date(b.scheduled_start).toLocaleString()}</div>
+                  {b.request?.location_text && <div className="text-sm text-muted-foreground">{b.request.location_text}</div>}
+                  {b.request?.client_whatsapp_number && <div className="text-sm text-muted-foreground">WhatsApp: <span className="font-medium text-foreground">{b.request.client_whatsapp_number}</span></div>}
                 </div>
-                {NEXT[b.status] && (
-                  <Button size="sm" onClick={() => advance(b.id, b.status, b.client_id)}>{NEXT_LABEL[b.status]}</Button>
-                )}
+                <div className="flex flex-wrap gap-2">
+                  {b.status !== "completed" && whatsAppContactHref(b.request?.client_whatsapp_number ?? null) && (
+                    <Button size="sm" variant="outline" asChild>
+                      <a href={whatsAppContactHref(b.request?.client_whatsapp_number ?? null, providerGreeting({ clientName: b.client?.full_name, service: b.request?.service_label })) ?? undefined} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" />WhatsApp</a>
+                    </Button>
+                  )}
+                  {NEXT[b.status] && (
+                    <Button size="sm" onClick={() => advance(b.id, b.status, b.client_id)}>{NEXT_LABEL[b.status]}</Button>
+                  )}
+                </div>
               </CardContent></Card>
             ))}
           </div>
