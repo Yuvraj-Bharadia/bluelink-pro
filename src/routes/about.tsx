@@ -73,6 +73,7 @@ function AboutPage() {
           </Card>
         </div>
 
+        <h2 className="sr-only">Our values</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {VALUES.map((v) => (
             <div key={v.t} className="rounded-2xl border bg-card p-6 shadow-soft">
@@ -95,7 +96,7 @@ function AboutPage() {
                   YB
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-bold">Yuvraj Bharadia</div>
+                  <h3 className="font-display text-2xl font-bold">Yuvraj Bharadia</h3>
                   <div className="text-sm text-primary">Founder</div>
                 </div>
               </div>
@@ -141,7 +142,7 @@ function AboutPage() {
                   AR
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-bold">Aditya Rathi</div>
+                  <h3 className="font-display text-2xl font-bold">Aditya Rathi</h3>
                   <div className="text-sm text-primary">Founder</div>
                 </div>
               </div>
