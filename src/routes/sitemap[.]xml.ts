@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
-const BASE_URL = "https://bluelink.life";
+const BASE_URL = "https://www.bluelink.life";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
