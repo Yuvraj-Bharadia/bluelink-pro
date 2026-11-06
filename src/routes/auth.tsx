@@ -14,6 +14,8 @@ import { UserRound, HardHat, Loader2 } from "lucide-react";
 import logoMark from "@/assets/bluelink-logo.png";
 import { BackHomeBar } from "@/components/back-home-bar";
 import { fetchUserRole, selectAccountType } from "@/lib/auth";
+import { VerifyCodeStep } from "@/components/verify-code-step";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp-contact";
 import { dashboardForRole, type AccountRole } from '@/lib/account-role';
 
 const searchSchema = z.object({
@@ -47,6 +49,10 @@ function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [referralCode, setReferralCode] = useState(initialRef ?? "");
   const [loading, setLoading] = useState(false);
+  const [method, setMethod] = useState<"email" | "phone">("email");
+  const [phone, setPhone] = useState("");
+  const [extraPhone, setExtraPhone] = useState("");
+  const [step, setStep] = useState<null | { channel: "email" | "phone"; destination: string; kind: "signup" | "sms" | "phone_change"; then?: string }>(null);
 
 
   useEffect(() => {
@@ -82,6 +88,12 @@ function AuthPage() {
     } catch (error) { routing.current = false; throw error; }
   }
 
+  function readPhone(value: string) {
+    const n = normalizeWhatsAppNumber(value);
+    if (!n) throw new Error("Enter your phone number with country code, e.g. +971 50 123 4567");
+    return n;
+  }
+
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -89,32 +101,48 @@ function AuthPage() {
       if (tab === "signup") {
         sessionStorage.setItem('bluelink-signup-role', role);
         sessionStorage.setItem('bluelink-signup-ref', referralCode.trim());
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: window.location.origin,
-            data: {
-              full_name: fullName,
-              role,
-              ...(referralCode.trim()
-                ? { referral_code: referralCode.trim().toUpperCase() }
-                : {}),
-            },
-          },
-        });
-
-        if (error) throw error;
-        if (!data.session) {
-          toast.success("Check your email to confirm your account.");
+        const meta = {
+          full_name: fullName,
+          role,
+          ...(referralCode.trim() ? { referral_code: referralCode.trim().toUpperCase() } : {}),
+        };
+        if (method === "phone") {
+          const p = readPhone(phone);
+          const { error } = await supabase.auth.signUp({ phone: p, password, options: { data: meta } });
+          if (error) throw error;
+          setStep({ channel: "phone", destination: p, kind: "sms" });
+          toast.success("We texted you a 6-digit code.");
         } else {
-          toast.success("Welcome to BlueLink!");
-          if (!data.user) throw new Error('Account creation did not complete');
-          await routeAfterAuth(data.user.id, role);
+          const p2 = extraPhone.trim() ? readPhone(extraPhone) : undefined;
+          const { data, error } = await supabase.auth.signUp({
+            email, password,
+            options: { emailRedirectTo: window.location.origin, data: meta },
+          });
+          if (error) throw error;
+          if (data.session && data.user) {
+            await routeAfterAuth(data.user.id, role);
+          } else {
+            setStep({ channel: "email", destination: email, kind: "signup", then: p2 });
+            toast.success("We emailed you a 6-digit code.");
+          }
         }
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
+        const creds = method === "phone" ? { phone: readPhone(phone), password } : { email, password };
+        const { data, error } = await supabase.auth.signInWithPassword(creds);
+        if (error) {
+          if (/not confirmed/i.test(error.message)) {
+            if (method === "phone") {
+              await supabase.auth.resend({ type: "sms", phone: creds.phone! });
+              setStep({ channel: "phone", destination: creds.phone!, kind: "sms" });
+            } else {
+              await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin } });
+              setStep({ channel: "email", destination: email, kind: "signup" });
+            }
+            toast.info("Please verify your account with the code we just sent.");
+            return;
+          }
+          throw error;
+        }
         toast.success("Signed in");
         await routeAfterAuth(data.user.id);
       }
@@ -123,6 +151,45 @@ function AuthPage() {
       toast.error(msg);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function verifyCode(code: string) {
+    if (!step) return;
+    try {
+      const res = step.channel === "email"
+        ? await supabase.auth.verifyOtp({ email: step.destination, token: code, type: "signup" })
+        : await supabase.auth.verifyOtp({ phone: step.destination, token: code, type: step.kind === "phone_change" ? "phone_change" : "sms" });
+      if (res.error) throw res.error;
+      if (step.channel === "email" && step.then) {
+        const { error } = await supabase.auth.updateUser({ phone: step.then });
+        if (error) {
+          toast.error(`Email verified. We couldn't text your phone: ${error.message}`);
+        } else {
+          setStep({ channel: "phone", destination: step.then, kind: "phone_change" });
+          toast.success("Email verified! Now enter the code we texted you.");
+          return;
+        }
+      }
+      toast.success(step.channel === "email" ? "Email verified — welcome to BlueLink!" : "Phone verified — welcome to BlueLink!");
+      const uid = res.data.user?.id ?? (await supabase.auth.getUser()).data.user?.id;
+      if (!uid) throw new Error("Please sign in to continue.");
+      await routeAfterAuth(uid, (sessionStorage.getItem('bluelink-signup-role') as AccountRole | null) ?? undefined);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "That code didn't work");
+    }
+  }
+
+  async function resendCode() {
+    if (!step) return;
+    try {
+      const { error } = step.kind === "signup"
+        ? await supabase.auth.resend({ type: "signup", email: step.destination, options: { emailRedirectTo: window.location.origin } })
+        : await supabase.auth.resend({ type: step.kind, phone: step.destination });
+      if (error) throw error;
+      toast.success("New code sent.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not resend the code");
     }
   }
 
@@ -174,6 +241,16 @@ function AuthPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            {step ? (
+              <VerifyCodeStep
+                key={step.channel + step.destination}
+                channel={step.channel}
+                destination={step.destination}
+                onVerify={verifyCode}
+                onResend={resendCode}
+                onBack={() => setStep(null)}
+              />
+            ) : (<>
             <div className="flex overflow-hidden rounded-lg border">
               <button
                 type="button"
@@ -250,10 +327,35 @@ function AuthPage() {
                 </div>
               )}
 
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+              <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 text-sm" role="tablist" aria-label="Use email or phone">
+                {(["email", "phone"] as const).map((m) => (
+                  <button key={m} type="button" role="tab" aria-selected={method === m} onClick={() => setMethod(m)}
+                    className={"rounded-md py-1.5 font-medium " + (method === m ? "bg-background shadow-sm" : "text-muted-foreground")}>
+                    {m === "email" ? "Email" : "Phone number"}
+                  </button>
+                ))}
               </div>
+              {method === "email" ? (
+                <>
+                  <div>
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+                  </div>
+                  {tab === "signup" && (
+                    <div>
+                      <Label htmlFor="extraPhone">Phone number <span className="text-muted-foreground">(optional)</span></Label>
+                      <Input id="extraPhone" type="tel" value={extraPhone} onChange={(e) => setExtraPhone(e.target.value)} placeholder="+971 50 123 4567" autoComplete="tel" maxLength={30} />
+                      <p className="mt-1 text-xs text-muted-foreground">Add it to verify your phone too — we'll text you a code.</p>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div>
+                  <Label htmlFor="phone">Phone number</Label>
+                  <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+971 50 123 4567" autoComplete="tel" maxLength={30} />
+                  <p className="mt-1 text-xs text-muted-foreground">Include your country code. {tab === "signup" ? "We'll text you a 6-digit code." : ""}</p>
+                </div>
+              )}
               <div>
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
@@ -268,6 +370,7 @@ function AuthPage() {
                 {tab === "signup" ? "Create account" : "Sign in"}
               </Button>
             </form>
+            </>)}
           </CardContent>
         </Card>
         </div>
