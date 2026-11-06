@@ -17,6 +17,7 @@ interface SignupEmailProps {
   siteUrl: string
   recipient: string
   confirmationUrl: string
+  token?: string
 }
 
 export const SignupEmail = ({
@@ -24,12 +25,13 @@ export const SignupEmail = ({
   siteUrl,
   recipient,
   confirmationUrl,
+  token,
 }: SignupEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head>
       <style>{darkModeCss}</style>
     </Head>
-    <Preview>Confirm your email for {siteName}</Preview>
+    <Preview>Your {siteName} verification code</Preview>
     <Body style={main}>
       <Container style={container}>
         <Heading style={h1}>Confirm your email</Heading>
@@ -40,13 +42,15 @@ export const SignupEmail = ({
           </Link>
           !
         </Text>
-        <Text style={text}>
-          Please confirm your email address (
-          <Link href={`mailto:${recipient}`} style={link}>
-            {recipient}
-          </Link>
-          ) by clicking the button below:
-        </Text>
+        {token ? (
+          <>
+            <Text style={text}>Enter this 6-digit code on BlueLink to confirm {recipient}:</Text>
+            <Text style={code}>{token}</Text>
+            <Text style={text}>Or confirm with the button below.</Text>
+          </>
+        ) : (
+          <Text style={text}>Please confirm your email address ({recipient}) using the button below:</Text>
+        )}
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           Verify Email
         </Button>
@@ -65,7 +69,7 @@ const container = { padding: '20px 25px' }
 const h1 = {
   fontSize: '22px',
   fontWeight: 'bold' as const,
-  color: '#000000',
+  color: '#1F2937',
   margin: '0 0 20px',
 }
 const text = {
@@ -76,14 +80,15 @@ const text = {
 }
 const link = { color: 'inherit', textDecoration: 'underline' }
 const button = {
-  backgroundColor: '#000000',
+  backgroundColor: '#2563EB',
   color: '#ffffff',
   fontSize: '14px',
-  border: '1px solid #000000',
+  border: '1px solid #2563EB',
   borderRadius: '8px',
   padding: '12px 20px',
   textDecoration: 'none',
 }
+const code = { fontSize: '32px', fontWeight: 'bold' as const, letterSpacing: '8px', color: '#2563EB', margin: '0 0 25px' }
 const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }
 // Rendered as a text child, which React may HTML-escape: keep this CSS free of >, &, and quotes.
 const darkModeCss = `

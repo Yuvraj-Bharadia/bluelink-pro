@@ -9,7 +9,7 @@ import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 
 // Configuration
-const SITE_NAME = "BlueLink Pro"
+const SITE_NAME = "BlueLink"
 const SENDER_DOMAIN = "notify.bluelink.life"
 const ROOT_DOMAIN = "bluelink.life"
 const FROM_DOMAIN = "notify.bluelink.life"
@@ -29,13 +29,14 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
           sendUrl: process.env['LOVABLE_SEND_URL'],
           emails: {
             signup: {
-              subject: 'Confirm your email',
+              subject: "Your BlueLink verification code",
               render: (data) =>
                 React.createElement(SignupEmail, {
                   siteName: SITE_NAME,
                   siteUrl: SITE_URL,
                   recipient: data.email,
                   confirmationUrl: data.url,
+                  token: data.token ?? "",
                 }),
             },
             invite: {
@@ -45,6 +46,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   siteName: SITE_NAME,
                   siteUrl: SITE_URL,
                   confirmationUrl: data.url,
+                  token: data.token ?? "",
                 }),
             },
             magiclink: {
@@ -53,6 +55,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                 React.createElement(MagicLinkEmail, {
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
+                  token: data.token ?? "",
                 }),
             },
             recovery: {
@@ -61,6 +64,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                 React.createElement(RecoveryEmail, {
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
+                  token: data.token ?? "",
                 }),
             },
             email_change: {
@@ -72,6 +76,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   email: data.email,
                   newEmail: data.new_email ?? '',
                   confirmationUrl: data.url,
+                  token: data.token ?? "",
                 }),
             },
             reauthentication: {
