@@ -22,7 +22,8 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
     queryKey: ["convos", user?.id, role],
     enabled: !!user,
     queryFn: async () => {
-      const { data: convs } = await supabase.from("conversations").select("*").eq(filter, user!.id).order("created_at", { ascending: false });
+      if (!user) return [];
+      const { data: convs } = await supabase.from("conversations").select("*").eq(filter, user.id).order("created_at", { ascending: false });
       const otherIds = Array.from(new Set((convs ?? []).map((c) => (c as Record<string, string>)[otherFilter])));
       const { data: profs } = otherIds.length ? await supabase.from("display_profiles").select("id, full_name").in("id", otherIds) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
@@ -33,7 +34,10 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
   const { data: messages } = useQuery({
     queryKey: ["messages", activeId],
     enabled: !!activeId,
-    queryFn: async () => (await supabase.from("messages").select("*").eq("conversation_id", activeId!).order("created_at")).data ?? [],
+    queryFn: async () => {
+      if (!activeId) return [];
+      return (await supabase.from("messages").select("*").eq("conversation_id", activeId).order("created_at")).data ?? [];
+    },
   });
 
   useEffect(() => {
@@ -45,10 +49,10 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
   useEffect(() => { feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight }); }, [messages]);
 
   const send = async () => {
-    if (!text.trim() || !activeId) return;
+    if (!text.trim() || !activeId || !user) return;
     const body = text.trim();
     setText("");
-    const { error } = await supabase.from("messages").insert({ conversation_id: activeId, sender_id: user!.id, type: "text", content: body });
+    const { error } = await supabase.from("messages").insert({ conversation_id: activeId, sender_id: user.id, type: "text", content: body });
     if (error) console.error(error);
   };
 
@@ -63,11 +67,11 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
         <div className="grid gap-4 md:grid-cols-[280px_1fr]">
           <Card className="shadow-soft"><CardContent className="p-2">
             {conversations.map((c) => (
-              <button key={c.id} onClick={() => setActiveId(c.id)}
-                className={"w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-secondary " + (activeId === c.id ? "bg-secondary" : "")}>
+              <Button variant="ghost" key={c.id} onClick={() => setActiveId(c.id)}
+                className={"h-auto w-full flex-col items-start whitespace-normal rounded-lg px-3 py-2 text-left text-sm hover:bg-secondary " + (activeId === c.id ? "bg-secondary" : "")}>
                 <div className="font-medium">{c.other?.full_name ?? "Conversation"}</div>
                 <div className="text-xs text-muted-foreground">{new Date(c.created_at).toLocaleDateString()}</div>
-              </button>
+              </Button>
             ))}
           </CardContent></Card>
           <Card className="flex h-[70vh] flex-col shadow-soft">
@@ -77,8 +81,13 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
               <>
                 <div ref={feedRef} className="flex-1 space-y-2 overflow-y-auto p-4">
                   {(messages ?? []).map((m) => (
-                    <div key={m.id} className={"flex " + (m.sender_id === user!.id ? "justify-end" : "justify-start")}>
-                      <div className={"max-w-[70%] rounded-2xl px-4 py-2 text-sm " + (m.sender_id === user!.id ? "bg-primary text-primary-foreground" : "bg-secondary")}>{m.content}</div>
+                    <div key={m.id} className={"flex " + (m.sender_id === user?.id ? "justify-end" : "justify-start")}>
+                      <div className={"min-w-0 max-w-[85%] rounded-2xl px-4 py-2 text-sm sm:max-w-[70%] " + (m.sender_id === user?.id ? "bg-primary text-primary-foreground" : "bg-secondary")}>
+                        <div className="whitespace-pre-wrap break-words">{m.content}</div>
+                        <time dateTime={m.created_at} title={new Date(m.created_at).toLocaleString(undefined, { timeZoneName: "short" })} className="mt-1 block text-xs opacity-80">
+                          {new Date(m.created_at).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })}
+                        </time>
+                      </div>
                     </div>
                   ))}
                 </div>
