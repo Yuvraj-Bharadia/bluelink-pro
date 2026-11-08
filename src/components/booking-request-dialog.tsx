@@ -48,7 +48,7 @@ export function BookingRequestDialog({
       const [{ data: rules }, { data: exceptions }, { data: busy }, { data: pending }] = await Promise.all([
         supabase.from("availability_rules").select("day_of_week, start_time, end_time").eq("worker_id", workerId),
         supabase.from("availability_exceptions").select("date, is_blocked").eq("worker_id", workerId),
-        supabase.from("calendar_entries").select("starts_at, ends_at").eq("worker_id", workerId).lt("starts_at", horizon),
+        supabase.from("provider_busy_times").select("starts_at, ends_at").eq("worker_id", workerId).lt("starts_at", horizon),
         supabase.from("booking_requests").select("starts_at, ends_at").eq("worker_id", workerId).eq("status", "pending"),
       ]);
       return computeSlots({
