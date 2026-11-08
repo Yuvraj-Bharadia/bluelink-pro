@@ -1433,6 +1433,32 @@ export type Database = {
         }
         Relationships: []
       }
+      provider_busy_times: {
+        Row: {
+          ends_at: string | null
+          starts_at: string | null
+          worker_id: string | null
+        }
+        Insert: {
+          ends_at?: string | null
+          starts_at?: string | null
+          worker_id?: string | null
+        }
+        Update: {
+          ends_at?: string | null
+          starts_at?: string | null
+          worker_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "calendar_entries_worker_id_fkey"
+            columns: ["worker_id"]
+            isOneToOne: false
+            referencedRelation: "workers"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
     }
     Functions: {
       ensure_referral_code: { Args: { _uid: string }; Returns: string }
