@@ -54,7 +54,7 @@ export function BookingRequestDialog({
       return computeSlots({
         rules: rules ?? [],
         exceptions: exceptions ?? [],
-        busy: [...toIntervals(busy ?? []), ...toIntervals(pending ?? [])],
+        busy: [...toIntervals((busy ?? []).filter((b): b is { starts_at: string; ends_at: string } => !!b.starts_at && !!b.ends_at)), ...toIntervals(pending ?? [])],
         days: 21,
       });
     },

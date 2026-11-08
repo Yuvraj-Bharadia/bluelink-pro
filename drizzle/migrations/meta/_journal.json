@@ -64,6 +64,13 @@
       "when": 1794132292025,
       "tag": "0008_tighten_profiles_calendar_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794132347509,
+      "tag": "0009_scope_worker_reads",
+      "breakpoints": true
     }
   ]
 }
