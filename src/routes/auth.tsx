@@ -124,6 +124,7 @@ function AuthPage() {
           });
           if (error) throw error;
           if (data.session && data.user) {
+            if (p2) await supabase.auth.updateUser({ data: { contact_phone: p2 } });
             await routeAfterAuth(data.user.id, role);
           } else {
             setStep({ channel: "email", destination: email, kind: "signup", then: p2 });
