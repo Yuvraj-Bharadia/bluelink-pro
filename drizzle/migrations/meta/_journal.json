@@ -85,6 +85,13 @@
       "when": 1794132529602,
       "tag": "0011_catalog_active_flag",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794134247738,
+      "tag": "0012_scope_storage_reads",
+      "breakpoints": true
     }
   ]
 }
