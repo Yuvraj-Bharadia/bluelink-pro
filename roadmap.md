@@ -15,3 +15,5 @@
 - [ ] Verify new-user confirmation delivery and a real Google signup — requires hosted auth settings access and an interactive Google account.
 - [ ] Publish these changes to the live domain — requires explicit publishing approval.
 - [ ] Phone sign-up texts: connect Twilio to sign-in phone settings (waiting on user Twilio account)
+
+- [ ] Test new email sign-up and existing unverified account reach dashboard without a code
