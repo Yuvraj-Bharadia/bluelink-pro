@@ -108,10 +108,14 @@ function AuthPage() {
         };
         if (method === "phone") {
           const p = readPhone(phone);
-          const { error } = await supabase.auth.signUp({ phone: p, password, options: { data: meta } });
+          const { data, error } = await supabase.auth.signUp({ phone: p, password, options: { data: meta } });
           if (error) throw error;
-          setStep({ channel: "phone", destination: p, kind: "sms" });
-          toast.success("We texted you a 6-digit code.");
+          if (data.session && data.user) {
+            await routeAfterAuth(data.user.id, role);
+          } else {
+            setStep({ channel: "phone", destination: p, kind: "sms" });
+            toast.success("We texted you a 6-digit code.");
+          }
         } else {
           const p2 = extraPhone.trim() ? readPhone(extraPhone) : undefined;
           const { data, error } = await supabase.auth.signUp({
