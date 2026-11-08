@@ -51,7 +51,7 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [method, setMethod] = useState<"email" | "phone">("email");
   const [phone, setPhone] = useState("");
-  const [extraPhone, setExtraPhone] = useState("");
+  const [loginId, setLoginId] = useState("");
   const [step, setStep] = useState<null | { channel: "email" | "phone"; destination: string; kind: "signup" | "sms" | "phone_change"; then?: string }>(null);
 
 
@@ -88,6 +88,10 @@ function AuthPage() {
     } catch (error) { routing.current = false; throw error; }
   }
 
+  function phoneLoginEmail(n: string) {
+    return `${n.replace(/\D/g, "")}@phone.bluelink.life`;
+  }
+
   function readPhone(value: string) {
     const n = normalizeWhatsAppNumber(value);
     if (!n) throw new Error("Enter your phone number with country code, e.g. +971 50 123 4567");
@@ -101,51 +105,28 @@ function AuthPage() {
       if (tab === "signup") {
         sessionStorage.setItem('bluelink-signup-role', role);
         sessionStorage.setItem('bluelink-signup-ref', referralCode.trim());
+        const p = readPhone(phone);
+        const realEmail = email.trim();
         const meta = {
           full_name: fullName,
           role,
+          phone: p,
           ...(referralCode.trim() ? { referral_code: referralCode.trim().toUpperCase() } : {}),
         };
-        if (method === "phone") {
-          const p = readPhone(phone);
-          const { data, error } = await supabase.auth.signUp({ phone: p, password, options: { data: meta } });
-          if (error) throw error;
-          if (data.session && data.user) {
-            await routeAfterAuth(data.user.id, role);
-          } else {
-            setStep({ channel: "phone", destination: p, kind: "sms" });
-            toast.success("We texted you a 6-digit code.");
-          }
-        } else {
-          const p2 = extraPhone.trim() ? readPhone(extraPhone) : undefined;
-          const { data, error } = await supabase.auth.signUp({
-            email, password,
-            options: { emailRedirectTo: window.location.origin, data: meta },
-          });
-          if (error) throw error;
-          if (data.session && data.user) {
-            if (p2) await supabase.auth.updateUser({ data: { contact_phone: p2 } });
-            await routeAfterAuth(data.user.id, role);
-          } else {
-            setStep({ channel: "email", destination: email, kind: "signup", then: p2 });
-            toast.success("We emailed you a 6-digit code.");
-          }
-        }
+        const { data, error } = await supabase.auth.signUp({
+          email: realEmail || phoneLoginEmail(p), password,
+          options: { emailRedirectTo: window.location.origin, data: meta },
+        });
+        if (error) throw error;
+        if (!data.session || !data.user) throw new Error("Could not create your account. Please try again.");
+        await supabase.from("profiles").update({ phone: p, ...(realEmail ? {} : { email: null }) }).eq("id", data.user.id);
+        await routeAfterAuth(data.user.id, role);
       } else {
-        const creds = method === "phone" ? { phone: readPhone(phone), password } : { email, password };
-        const { data, error } = await supabase.auth.signInWithPassword(creds);
+        const id = loginId.trim();
+        const loginEmail = id.includes("@") ? id : phoneLoginEmail(readPhone(id));
+        const { data, error } = await supabase.auth.signInWithPassword({ email: loginEmail, password });
         if (error) {
-          if (/not confirmed/i.test(error.message)) {
-            if (method === "phone") {
-              await supabase.auth.resend({ type: "sms", phone: creds.phone! });
-              setStep({ channel: "phone", destination: creds.phone!, kind: "sms" });
-            } else {
-              await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin } });
-              setStep({ channel: "email", destination: email, kind: "signup" });
-            }
-            toast.info("Please verify your account with the code we just sent.");
-            return;
-          }
+          if (/invalid login/i.test(error.message) && !id.includes("@")) throw new Error("Phone number or password is wrong. If you signed up with an email, sign in with your email.");
           throw error;
         }
         toast.success("Signed in");
@@ -332,33 +313,23 @@ function AuthPage() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 text-sm" role="tablist" aria-label="Use email or phone">
-                {(["email", "phone"] as const).map((m) => (
-                  <button key={m} type="button" role="tab" aria-selected={method === m} onClick={() => setMethod(m)}
-                    className={"rounded-md py-1.5 font-medium " + (method === m ? "bg-background shadow-sm" : "text-muted-foreground")}>
-                    {m === "email" ? "Email" : "Phone number"}
-                  </button>
-                ))}
-              </div>
-              {method === "email" ? (
+              {tab === "signup" ? (
                 <>
                   <div>
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+                    <Label htmlFor="phone">Phone number</Label>
+                    <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+971 50 123 4567" autoComplete="tel" maxLength={30} />
+                    <p className="mt-1 text-xs text-muted-foreground">Include your country code. You'll sign in with this number.</p>
                   </div>
-                  {tab === "signup" && (
-                    <div>
-                      <Label htmlFor="extraPhone">Phone number <span className="text-muted-foreground">(optional)</span></Label>
-                      <Input id="extraPhone" type="tel" value={extraPhone} onChange={(e) => setExtraPhone(e.target.value)} placeholder="+971 50 123 4567" autoComplete="tel" maxLength={30} />
-                      <p className="mt-1 text-xs text-muted-foreground">Add it to verify your phone too — we'll text you a code.</p>
-                    </div>
-                  )}
+                  <div>
+                    <Label htmlFor="email">Email <span className="text-muted-foreground">(optional)</span></Label>
+                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+                    <p className="mt-1 text-xs text-muted-foreground">Add one to reset your password by email. You'll then sign in with your email.</p>
+                  </div>
                 </>
               ) : (
                 <div>
-                  <Label htmlFor="phone">Phone number</Label>
-                  <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+971 50 123 4567" autoComplete="tel" maxLength={30} />
-                  <p className="mt-1 text-xs text-muted-foreground">Include your country code. {tab === "signup" ? "We'll text you a 6-digit code." : ""}</p>
+                  <Label htmlFor="loginId">Phone number or email</Label>
+                  <Input id="loginId" value={loginId} onChange={(e) => setLoginId(e.target.value)} required placeholder="+971 50 123 4567" autoComplete="username" maxLength={254} />
                 </div>
               )}
               <div>
