@@ -1461,6 +1461,7 @@ export type Database = {
       }
     }
     Functions: {
+      can_view_worker: { Args: { _wid: string }; Returns: boolean }
       ensure_referral_code: { Args: { _uid: string }; Returns: string }
       get_public_whatsapp: { Args: { _worker: string }; Returns: string }
       has_role: {
