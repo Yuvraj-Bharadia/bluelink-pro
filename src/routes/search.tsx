@@ -89,7 +89,7 @@ function SearchPage() {
   const { data: categories } = useQuery({
     queryKey: ["categories"],
     queryFn: async () =>
-      (await supabase.from("categories").select("id, name, slug, parent_category_id, sort_order").order("sort_order")).data ?? [],
+      (await supabase.from("categories").select("id, name, slug, parent_category_id, sort_order").eq("is_active", true).order("sort_order")).data ?? [],
   });
 
   const parents = useMemo(() => (categories ?? []).filter((c) => !c.parent_category_id), [categories]);

@@ -78,6 +78,13 @@
       "when": 1794132466863,
       "tag": "0010_scope_public_listing_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794132529602,
+      "tag": "0011_catalog_active_flag",
+      "breakpoints": true
     }
   ]
 }
