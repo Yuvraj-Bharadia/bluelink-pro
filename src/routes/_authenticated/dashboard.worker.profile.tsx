@@ -43,7 +43,7 @@ function WorkerProfileEdit() {
           supabase.from("workers").select("*").eq("user_id", user!.id).maybeSingle(),
           supabase.from("profiles").select("*").eq("id", user!.id).maybeSingle(),
           supabase.from("worker_contacts").select("whatsapp_number").eq("worker_id", user!.id).maybeSingle(),
-          supabase.from("categories").select("id, name, parent_category_id, sort_order").order("sort_order"),
+          supabase.from("categories").select("id, name, parent_category_id, sort_order").eq("is_active", true).order("sort_order"),
           supabase.from("worker_categories").select("category_id").eq("worker_id", user!.id),
           supabase.from("worker_custom_skills").select("id, name").eq("worker_id", user!.id).order("created_at"),
           supabase.from("service_areas").select("*").eq("worker_id", user!.id).order("created_at"),
