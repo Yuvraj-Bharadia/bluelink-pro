@@ -16,4 +16,4 @@
 - [ ] Publish these changes to the live domain — requires explicit publishing approval.
 - [ ] Phone sign-up texts: connect Twilio to sign-in phone settings (waiting on user Twilio account)
 
-- [ ] Test new email sign-up and existing unverified account reach dashboard without a code
+- [x] Test new email sign-up and existing unverified account reach dashboard without a code
