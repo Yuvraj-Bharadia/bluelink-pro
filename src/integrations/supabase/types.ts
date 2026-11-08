@@ -451,6 +451,7 @@ export type Database = {
         Row: {
           icon: string | null
           id: string
+          is_active: boolean
           name: string
           parent_category_id: string | null
           slug: string
@@ -459,6 +460,7 @@ export type Database = {
         Insert: {
           icon?: string | null
           id?: string
+          is_active?: boolean
           name: string
           parent_category_id?: string | null
           slug: string
@@ -467,6 +469,7 @@ export type Database = {
         Update: {
           icon?: string | null
           id?: string
+          is_active?: boolean
           name?: string
           parent_category_id?: string | null
           slug?: string
@@ -1069,14 +1072,17 @@ export type Database = {
       skills: {
         Row: {
           id: string
+          is_active: boolean
           name: string
         }
         Insert: {
           id?: string
+          is_active?: boolean
           name: string
         }
         Update: {
           id?: string
+          is_active?: boolean
           name?: string
         }
         Relationships: []
