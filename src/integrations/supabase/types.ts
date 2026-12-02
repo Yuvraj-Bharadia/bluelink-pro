@@ -27,6 +27,7 @@ export type Database = {
           lng: number | null
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -62,6 +63,7 @@ export type Database = {
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -88,6 +90,7 @@ export type Database = {
           reason: string | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           date: string
           id?: string
@@ -121,6 +124,7 @@ export type Database = {
           start_time: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           day_of_week: number
           end_time: string
@@ -164,6 +168,7 @@ export type Database = {
           updated_at: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           category_id?: string | null
@@ -229,6 +234,7 @@ export type Database = {
           note: string | null
           status: Database["public"]["Enums"]["booking_status"]
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           changed_at?: string
@@ -275,6 +281,7 @@ export type Database = {
           updated_at: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           address_id?: string | null
           category_id?: string | null
@@ -347,6 +354,7 @@ export type Database = {
           updated_at: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -408,6 +416,7 @@ export type Database = {
           started_at: string | null
           status: Database["public"]["Enums"]["call_status"]
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           channel_token?: string | null
@@ -457,6 +466,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           icon?: string | null
           id?: string
@@ -491,6 +501,7 @@ export type Database = {
           default_address_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_address_id?: string | null
@@ -519,6 +530,7 @@ export type Database = {
           id: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           client_id: string
@@ -555,6 +567,7 @@ export type Database = {
           usage_limit: number | null
           used_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -586,6 +599,7 @@ export type Database = {
           id: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -616,6 +630,7 @@ export type Database = {
           payment_id: string | null
           pdf_url: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           id?: string
@@ -658,6 +673,7 @@ export type Database = {
           sender_id: string
           type: Database["public"]["Enums"]["message_type"]
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           conversation_id: string
@@ -700,6 +716,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -739,6 +756,7 @@ export type Database = {
           worker_id: string
           worker_payout: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           booking_id: string
@@ -786,6 +804,7 @@ export type Database = {
           sort_order: number
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -825,6 +844,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -860,6 +880,7 @@ export type Database = {
           referral_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           draw_name?: string
@@ -892,6 +913,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -913,6 +935,7 @@ export type Database = {
           referrer_id: string
           reward_status: string
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -943,6 +966,7 @@ export type Database = {
           status: Database["public"]["Enums"]["dispute_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -990,6 +1014,7 @@ export type Database = {
           worker_id: string
           worker_reply: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           client_id: string
@@ -1039,6 +1064,7 @@ export type Database = {
           radius_km: number
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1075,6 +1101,7 @@ export type Database = {
           is_active: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_active?: boolean
@@ -1095,6 +1122,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1120,6 +1148,7 @@ export type Database = {
           type: Database["public"]["Enums"]["wallet_tx_type"]
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -1159,6 +1188,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           updated_at?: string
@@ -1176,6 +1206,7 @@ export type Database = {
           category_id: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           worker_id: string
@@ -1207,6 +1238,7 @@ export type Database = {
           whatsapp_number: string | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           updated_at?: string
           whatsapp_number?: string | null
@@ -1234,6 +1266,7 @@ export type Database = {
           name: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1268,6 +1301,7 @@ export type Database = {
           type: Database["public"]["Enums"]["document_type"]
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_url: string
@@ -1305,6 +1339,7 @@ export type Database = {
           skill_id: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           skill_id: string
           worker_id: string
@@ -1356,6 +1391,7 @@ export type Database = {
           whatsapp_public: boolean
           years_experience: number
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           bio?: string | null
@@ -1419,6 +1455,7 @@ export type Database = {
           internal_role: Database["public"]["Enums"]["app_role"] | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       display_profiles: {
@@ -1427,6 +1464,7 @@ export type Database = {
           full_name: string | null
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           full_name?: string | null
@@ -1445,6 +1483,7 @@ export type Database = {
           starts_at: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ends_at?: string | null
           starts_at?: string | null
@@ -1478,9 +1517,9 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: { _uid: string }; Returns: boolean }
-      my_referral_code: { Args: never; Returns: string }
+      my_referral_code: { Args: Record<PropertyKey, never>; Returns: string }
       my_referrals: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           joined_at: string
           referee_name: string
