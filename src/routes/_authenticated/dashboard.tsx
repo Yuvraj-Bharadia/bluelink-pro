@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { TutorialButton } from "@/components/tutorial";
 import logoMark from "@/assets/bluelink-logo.png";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -129,6 +130,7 @@ function DashboardLayout() {
               <Link
                 key={item.to}
                 to={item.to}
+                data-tour={"nav-" + item.to.split("/").pop()}
                 className={
                   "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors " +
                   (active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground")
@@ -172,10 +174,10 @@ function DashboardLayout() {
               {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-3.5" />}
               {role === "worker" ? "Service provider account" : "Client account"}
             </span>
-            <div className="flex flex-wrap items-center justify-end gap-1"><Button size="sm" variant="outline" onClick={switchAccount}>{role === 'worker' ? 'Book as a client' : 'Offer services'}</Button><ThemeToggle /><NotificationsBell /></div>
+            <div className="flex flex-wrap items-center justify-end gap-1"><TutorialButton /><Button size="sm" variant="outline" data-tour="dash-switch" onClick={switchAccount}>{role === 'worker' ? 'Book as a client' : 'Offer services'}</Button><ThemeToggle /><NotificationsBell /></div>
           </div>
 
-          <nav aria-label="Account navigation" className="mb-6 flex gap-2 overflow-x-auto border-b pb-3 md:hidden">{nav.map((item) => <Button key={item.to} asChild variant={pathname.startsWith(item.to) ? 'default' : 'outline'} size="sm"><Link to={item.to}><item.icon className="size-4" />{item.label}</Link></Button>)}{isAdmin && <Button asChild size="sm" variant="outline"><Link to="/admin">Admin console</Link></Button>}<Button size="sm" variant="ghost" onClick={signOut}><LogOut className="size-4" />Sign out</Button></nav>
+          <nav aria-label="Account navigation" className="mb-6 flex gap-2 overflow-x-auto border-b pb-3 md:hidden">{nav.map((item) => <Button key={item.to} asChild variant={pathname.startsWith(item.to) ? 'default' : 'outline'} size="sm"><Link to={item.to} data-tour={"nav-" + item.to.split("/").pop()}><item.icon className="size-4" />{item.label}</Link></Button>)}{isAdmin && <Button asChild size="sm" variant="outline"><Link to="/admin">Admin console</Link></Button>}<Button size="sm" variant="ghost" onClick={signOut}><LogOut className="size-4" />Sign out</Button></nav>
           {!wrongDashboard && <Outlet />}
         </div>
       </main>

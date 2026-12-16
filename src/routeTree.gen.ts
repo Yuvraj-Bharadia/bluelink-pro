@@ -21,6 +21,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as ApiTutorialAudioRouteImport } from './routes/api/tutorial-audio'
 import { Route as BookWorkerIdRouteImport } from './routes/book.$workerId'
 import { Route as WorkerIdRouteImport } from './routes/worker.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
@@ -113,6 +114,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiTutorialAudioRoute = ApiTutorialAudioRouteImport.update({
+  id: '/api/tutorial-audio',
+  path: '/api/tutorial-audio',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BookWorkerIdRoute = BookWorkerIdRouteImport.update({
   id: '/book/$workerId',
@@ -319,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/api/tutorial-audio': typeof ApiTutorialAudioRoute
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/tutorial-audio': typeof ApiTutorialAudioRoute
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -411,6 +419,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/api/tutorial-audio': typeof ApiTutorialAudioRoute
   '/book/$workerId': typeof BookWorkerIdRoute
   '/worker/$id': typeof WorkerIdRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -459,6 +468,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/dashboard'
+    | '/api/tutorial-audio'
     | '/book/$workerId'
     | '/worker/$id'
     | '/admin/categories'
@@ -503,6 +513,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/sitemap.xml'
+    | '/api/tutorial-audio'
     | '/book/$workerId'
     | '/worker/$id'
     | '/admin/categories'
@@ -550,6 +561,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/api/tutorial-audio'
     | '/book/$workerId'
     | '/worker/$id'
     | '/_authenticated/admin/categories'
@@ -596,6 +608,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiTutorialAudioRoute: typeof ApiTutorialAudioRoute
   BookWorkerIdRoute: typeof BookWorkerIdRoute
   WorkerIdRoute: typeof WorkerIdRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -688,6 +701,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/tutorial-audio': {
+      id: '/api/tutorial-audio'
+      path: '/api/tutorial-audio'
+      fullPath: '/api/tutorial-audio'
+      preLoaderRoute: typeof ApiTutorialAudioRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/book/$workerId': {
       id: '/book/$workerId'
@@ -1046,6 +1066,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiTutorialAudioRoute: ApiTutorialAudioRoute,
   BookWorkerIdRoute: BookWorkerIdRoute,
   WorkerIdRoute: WorkerIdRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

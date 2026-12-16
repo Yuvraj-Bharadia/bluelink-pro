@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/lib/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { TutorialButton } from "@/components/tutorial";
 import logoMark from "@/assets/bluelink-logo.png";
 
 const NAV = [
-  { to: "/search", label: "Find a Service" },
-  { to: "/auth", label: "Become a Provider", search: { mode: "signup", role: "worker", ref: "" } },
-  { to: "/referrals", label: "Refer & Win" },
+  { to: "/search", label: "Find a Service", tour: "nav-find" },
+  { to: "/auth", label: "Become a Provider", tour: "nav-provider", search: { mode: "signup", role: "worker", ref: "" } },
+  { to: "/referrals", label: "Refer & Win", tour: "nav-refer" },
   { to: "/about", label: "About" },
   { to: "/b2b", label: "B2B" },
 ] as const;
@@ -56,6 +57,7 @@ export function SiteHeader() {
               to={n.to}
               search={"search" in n ? n.search : undefined}
               className={linkCls}
+              data-tour={"tour" in n ? n.tour : undefined}
               activeProps={{ className: n.to === "/auth" ? "" : activeCls }}
             >
               {n.label}
@@ -64,8 +66,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5">
+          <TutorialButton />
           <ThemeToggle />
-          <div className="hidden items-center gap-1.5 sm:flex">
+          <div className="hidden items-center gap-1.5 sm:flex" data-tour="header-account">
             {user ? (
               <>
                 <Button asChild variant="ghost" size="sm">

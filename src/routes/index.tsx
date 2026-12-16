@@ -132,7 +132,7 @@ function Landing() {
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
               Discover, compare and book verified service professionals near you — from plumbers and electricians to cleaners, cooks and tutors.
             </p>
-            <form className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border bg-card p-2 shadow-lifted sm:flex-row" onSubmit={(e) => { e.preventDefault(); go(q); }}>
+            <form data-tour="home-search" className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border bg-card p-2 shadow-lifted sm:flex-row" onSubmit={(e) => { e.preventDefault(); go(q); }}>
               <label className="flex flex-1 items-center gap-2 px-3">
                 <Search className="size-5 shrink-0 text-muted-foreground" />
                 <span className="sr-only">Service or task</span>
@@ -197,7 +197,7 @@ function Landing() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHead title="What do you need help with?" sub="Find the right professional for every task." label="Explore all services" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <div data-tour="home-categories" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {(categories ?? Array.from({ length: 8 }).map((_, i) => ({ id: String(i), name: "", slug: "", icon: null as string | null }))).map((c, idx) => {
             const Icon = c.name ? categoryIcon(c.icon, c.slug) : null;
             const big = idx === 0;
@@ -227,7 +227,7 @@ function Landing() {
           {featured && featured.length === 0 ? (
             <p className="rounded-2xl border bg-card p-8 text-center text-muted-foreground">Providers are joining now — check back soon.</p>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-tour="home-providers" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {featured
                 ? featured.map((w) => (
                     <Link key={w.user_id} to="/worker/$id" params={{ id: w.user_id }} className="rounded-2xl border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lifted">
@@ -263,7 +263,7 @@ function Landing() {
             <p className="mt-3 text-muted-foreground">From request to review in three simple steps — with your payment protected the whole way.</p>
             <Button asChild className="press mt-6"><Link to="/search">Start a search <ArrowRight className="size-4" /></Link></Button>
           </div>
-          <ol className="grid gap-4 sm:grid-cols-3">
+          <ol data-tour="home-how" className="grid gap-4 sm:grid-cols-3">
             {[
               { i: Search, t: "Find your service", d: "Describe what you need and discover relevant professionals nearby." },
               { i: CalendarCheck, t: "Choose and book", d: "Compare profiles, pick an open time slot and send your request." },
@@ -306,7 +306,7 @@ function Landing() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-4 px-4 pb-24 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
-        <div className="bg-brand-gradient rounded-3xl p-8 text-primary-foreground shadow-lifted sm:p-12">
+        <div data-tour="home-provider-cta" className="bg-brand-gradient rounded-3xl p-8 text-primary-foreground shadow-lifted sm:p-12">
           <div className="max-w-lg">
             <div className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/75">For service providers</div>
             <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">Grow your business with BlueLink.</h2>

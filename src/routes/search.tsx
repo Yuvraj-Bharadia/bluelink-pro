@@ -208,6 +208,7 @@ function SearchPage() {
             </p>
           </div>
           <form
+            data-tour="search-box"
             className="flex w-full max-w-md items-center gap-2 rounded-xl border bg-card p-1.5 shadow-soft sm:w-auto"
             onSubmit={(e) => {
               e.preventDefault();
@@ -221,7 +222,7 @@ function SearchPage() {
           </form>
         </div>
 
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div data-tour="search-filters" className="mb-3 flex flex-wrap items-center gap-2">
           <Chip active={!category} onClick={() => setParam({ category: undefined })}>All services</Chip>
           {parents.map((c) => (
             <Chip
@@ -358,7 +359,7 @@ function SearchPage() {
             }
           />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div data-tour="search-results" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {workers.map((w) => (
               <Link key={w.user_id} to="/worker/$id" params={{ id: w.user_id }}>
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:shadow-lifted">

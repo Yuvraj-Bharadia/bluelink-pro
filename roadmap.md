@@ -17,3 +17,5 @@
 - [ ] Phone sign-up texts: connect Twilio to sign-in phone settings (waiting on user Twilio account)
 
 - [x] Test new email sign-up and existing unverified account reach dashboard without a code
+
+- [x] Tutorial mode: guided pointer, captions, read-aloud, 5 languages (en, ar, hi, ur, tl)
