@@ -19,3 +19,4 @@
 - [x] Test new email sign-up and existing unverified account reach dashboard without a code
 
 - [x] Tutorial mode: guided pointer, captions, read-aloud, 5 languages (en, ar, hi, ur, tl)
+- [x] Tutorial: one continuous cross-page walkthrough, with provider setup of services, price, areas and hours

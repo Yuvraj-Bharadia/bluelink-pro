@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, GraduationCap, Loader2, Square, Volume2, X } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { fetchUserRole } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -18,6 +20,7 @@ import {
 const START_EVENT = "bluelink:tutorial-start";
 const LANG_KEY = "bluelink-tutorial-lang";
 
+type RunningStep = TutorialStep & { tour: TutorialTourId };
 type Box = { top: number; left: number; width: number; height: number };
 
 function visibleTarget(name: string): HTMLElement | null {
@@ -48,13 +51,17 @@ export function TutorialButton({ className }: { className?: string }) {
 export function Tutorial() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [tour, setTour] = useState<TutorialTourId | null>(null);
-  const [steps, setSteps] = useState<TutorialStep[]>([]);
+  const [steps, setSteps] = useState<RunningStep[]>([]);
+  const navigate = useNavigate();
+  const expectedPath = useRef<string | null>(null);
+  const direction = useRef(1);
   const [index, setIndex] = useState(0);
   const [lang, setLang] = useState<TutorialLang>("en");
   const [box, setBox] = useState<Box | null>(null);
   const [cardHeight, setCardHeight] = useState(220);
   const [audio, setAudio] = useState<"idle" | "loading" | "playing">("idle");
   const cardRef = useRef<HTMLDivElement>(null);
+  const cardHeightRef = useRef(220);
   const playerRef = useRef<HTMLAudioElement | null>(null);
 
   const step = tour ? steps[index] : undefined;
@@ -76,6 +83,7 @@ export function Tutorial() {
 
   const close = useCallback(() => {
     stopAudio();
+    expectedPath.current = null;
     setTour(null);
     setBox(null);
   }, [stopAudio]);
@@ -86,11 +94,30 @@ export function Tutorial() {
   }, []);
 
   useEffect(() => {
-    const start = () => {
-      const id = tutorialTourForPath(window.location.pathname);
-      const available = TUTORIAL_TOURS[id].filter((x) => visibleTarget(x.target));
-      if (available.length === 0) return;
-      setSteps(available);
+    const start = async () => {
+      const here = window.location.pathname;
+      const id = tutorialTourForPath(here);
+      let all: RunningStep[] = TUTORIAL_TOURS[id].map((x) => ({ ...x, tour: id }));
+      if (id === "site") {
+        // Signed-in people continue straight into their own dashboard.
+        try {
+          const { data } = await supabase.auth.getSession();
+          const role = data.session ? await fetchUserRole(data.session.user.id) : null;
+          const next: TutorialTourId | null = role === "worker" ? "provider" : role === "client" ? "client" : null;
+          if (next) all = all.concat(TUTORIAL_TOURS[next].map((x) => ({ ...x, tour: next })));
+        } catch {
+          // The public part of the tutorial still works without an account.
+        }
+      }
+      const usable = all.filter((x) => {
+        if (x.minWidth && window.innerWidth < x.minWidth) return false;
+        const onThisPage = !x.path || x.path === here;
+        return !onThisPage || !!visibleTarget(x.target);
+      });
+      if (usable.length === 0) return;
+      expectedPath.current = here;
+      direction.current = 1;
+      setSteps(usable);
       setIndex(0);
       setTour(id);
     };
@@ -98,8 +125,10 @@ export function Tutorial() {
     return () => window.removeEventListener(START_EVENT, start);
   }, []);
 
-  // Leaving the page ends the tutorial.
-  useEffect(() => close, [pathname, close]);
+  // The tutorial moves between pages by itself; going anywhere else ends it.
+  useEffect(() => {
+    if (expectedPath.current && pathname !== expectedPath.current) close();
+  }, [pathname, close]);
 
   useEffect(() => {
     if (!tour) return;
@@ -108,30 +137,53 @@ export function Tutorial() {
     return () => window.removeEventListener("keydown", onKey);
   }, [tour, close]);
 
-  // Bring the current target into view and keep the pointer attached to it.
+  // Open the step's page if needed, then bring its target into view and keep the pointer attached to it.
   useEffect(() => {
     if (!step) return;
     stopAudio();
-    const el = visibleTarget(step.target);
-    if (!el) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ block: "center", inline: "center", behavior: calm ? "auto" : "smooth" });
+    if (step.path) {
+      expectedPath.current = step.path;
+      if (window.location.pathname !== step.path) void navigate({ to: step.path });
+    }
+    let el: HTMLElement | null = null;
     let frame = 0;
-    const track = () => {
-      const r = el.getBoundingClientRect();
-      setBox((prev) =>
-        prev && prev.top === r.top && prev.left === r.left && prev.width === r.width && prev.height === r.height
-          ? prev
-          : { top: r.top, left: r.left, width: r.width, height: r.height },
-      );
+    let arrivedAt: number | null = null;
+    const track = (now: number) => {
+      if (!el || !el.isConnected) {
+        const arrived = !step.path || window.location.pathname === step.path;
+        if (arrived && arrivedAt === null) arrivedAt = now;
+        el = arrived ? visibleTarget(step.target) : null;
+        if (el) {
+          // Jump the page so the target sits near the top with room for the caption under it; the pointer does the gliding.
+          el.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" });
+          const r = el.getBoundingClientRect();
+          const room = window.innerHeight - r.height - cardHeightRef.current - 60;
+          window.scrollBy({ top: r.top - Math.max(90, room / 2), behavior: "auto" });
+        } else if (arrivedAt !== null && now - arrivedAt > 5000) {
+          // Nothing to point at on this page (for example an empty list): move on.
+          const next = index + direction.current;
+          if (next < 0 || next >= steps.length) close(); else setIndex(next);
+          return;
+        }
+      }
+      if (el) {
+        const r = el.getBoundingClientRect();
+        setBox((prev) =>
+          prev && prev.top === r.top && prev.left === r.left && prev.width === r.width && prev.height === r.height
+            ? prev
+            : { top: r.top, left: r.left, width: r.width, height: r.height },
+        );
+      }
       frame = requestAnimationFrame(track);
     };
     frame = requestAnimationFrame(track);
     return () => cancelAnimationFrame(frame);
-  }, [step, stopAudio]);
+  }, [step, index, steps.length, stopAudio, navigate, close]);
 
   useLayoutEffect(() => {
-    if (cardRef.current) setCardHeight(cardRef.current.offsetHeight);
+    if (!cardRef.current) return;
+    cardHeightRef.current = cardRef.current.offsetHeight;
+    setCardHeight(cardRef.current.offsetHeight);
   }, [step, lang, box]);
 
   if (!tour || !step || !box) return null;
@@ -160,7 +212,7 @@ export function Tutorial() {
   const toggleAudio = () => {
     if (audio !== "idle") { stopAudio(); return; }
     const text = step.text[lang];
-    const params = new URLSearchParams({ tour, step: step.id, lang });
+    const params = new URLSearchParams({ tour: step.tour, step: step.id, lang });
     const player = new Audio(`/api/tutorial-audio?${params.toString()}`);
     playerRef.current = player;
     setAudio("loading");
@@ -191,6 +243,7 @@ export function Tutorial() {
   return (
     <div className="pointer-events-none fixed inset-0 z-[100]" role="dialog" aria-label={t("title")}>
       <div
+        data-tutorial-ring
         className="fixed rounded-xl ring-2 ring-primary transition-all duration-500 ease-out motion-reduce:transition-none"
         style={{ ...ring, boxShadow: "0 0 0 200vmax rgb(15 23 42 / 0.45)" }}
       />
@@ -231,10 +284,10 @@ export function Tutorial() {
           </Button>
         </div>
         <div className="mt-4 flex items-center justify-between gap-2" dir={langInfo.rtl ? "rtl" : "ltr"}>
-          <Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => setIndex((i) => Math.max(i - 1, 0))}>
+          <Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => { direction.current = -1; setIndex((i) => Math.max(i - 1, 0)); }}>
             <ChevronLeft className="size-4 rtl:rotate-180" /> {t("back")}
           </Button>
-          <Button type="button" size="sm" onClick={() => (last ? close() : setIndex((i) => i + 1))}>
+          <Button type="button" size="sm" onClick={() => { direction.current = 1; if (last) close(); else setIndex((i) => i + 1); }}>
             {last ? t("done") : <>{t("next")} <ChevronRight className="size-4 rtl:rotate-180" /></>}
           </Button>
         </div>

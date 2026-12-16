@@ -95,7 +95,7 @@ function WorkerCalendar() {
           <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><CalendarDays className="size-5" /></span>Calendar</h1>
           <p className="text-sm text-muted-foreground">Green is bookable, red is booked, grey is blocked, amber is a pending request.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div data-tour="cal-actions" className="flex items-center gap-2">
           <ExternalJobDialog workerId={user?.id} onDone={() => qc.invalidateQueries({ queryKey: ["worker-calendar"] })} />
           <BlockTimeDialog workerId={user?.id} onDone={() => qc.invalidateQueries({ queryKey: ["worker-calendar"] })} />
         </div>

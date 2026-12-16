@@ -170,7 +170,7 @@ function WorkerProfileEdit() {
     <div className="max-w-3xl space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><User className="size-5" /></span>Profile</h1>
 
-      <Card className="shadow-soft">
+      <Card className="shadow-soft" data-tour="pf-personal">
         <CardHeader><CardTitle>Personal</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           <div><Label>Full name</Label><Input value={profileForm.full_name} onChange={(e) => setProfileForm({ ...profileForm, full_name: e.target.value })} /></div>
@@ -181,8 +181,8 @@ function WorkerProfileEdit() {
       <Card className="shadow-soft">
         <CardHeader><CardTitle>Service provider details</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <div><Label>Bio</Label><Textarea rows={4} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} /></div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div data-tour="pf-bio"><Label>Bio</Label><Textarea rows={4} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} /></div>
+          <div data-tour="pf-rates" className="grid gap-4 sm:grid-cols-2">
             <div><Label>Hourly rate (AED)</Label><Input type="number" value={form.hourly_rate} onChange={(e) => setForm({ ...form, hourly_rate: e.target.value })} /></div>
             <div><Label>Daily rate (AED)</Label><Input type="number" value={form.daily_rate} onChange={(e) => setForm({ ...form, daily_rate: e.target.value })} /></div>
             <div><Label>Years experience</Label><Input type="number" value={form.years_experience} onChange={(e) => setForm({ ...form, years_experience: Number(e.target.value) })} /></div>
@@ -198,7 +198,7 @@ function WorkerProfileEdit() {
         </CardHeader>
         <CardContent className="space-y-4">
           <Input placeholder="Filter services…" value={catFilter} onChange={(e) => setCatFilter(e.target.value)} />
-          <div className="max-h-96 space-y-4 overflow-y-auto rounded-xl border p-4">
+          <div data-tour="pf-services" className="max-h-96 space-y-4 overflow-y-auto rounded-xl border p-4">
             {tree.map(({ parent, children }) => (
               <div key={parent.id}>
                 <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{parent.name}</div>
@@ -221,7 +221,7 @@ function WorkerProfileEdit() {
             ))}
           </div>
 
-          <div>
+          <div data-tour="pf-custom">
             <Label>Custom skills</Label>
             <div className="mt-2 flex flex-wrap gap-2">
               {(data?.custom ?? []).map((s) => (
@@ -240,7 +240,7 @@ function WorkerProfileEdit() {
         </CardContent>
       </Card>
 
-      <Card className="shadow-soft">
+      <Card className="shadow-soft" data-tour="pf-whatsapp">
         <CardHeader>
           <CardTitle>WhatsApp contact</CardTitle>
           <CardDescription>Your number stays private unless you turn this on.</CardDescription>
@@ -275,7 +275,7 @@ function WorkerProfileEdit() {
             ))}
             {(data?.areas ?? []).length === 0 && <p className="text-sm text-muted-foreground">No service areas yet — add one so nearby customers can find you.</p>}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div data-tour="pf-areas" className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2"><Label>Area name</Label><Input placeholder="Downtown Dubai" value={area.name} onChange={(e) => setArea({ ...area, name: e.target.value })} /></div>
             <div><Label>Latitude</Label><Input value={area.lat} onChange={(e) => setArea({ ...area, lat: e.target.value })} /></div>
             <div><Label>Longitude</Label><Input value={area.lng} onChange={(e) => setArea({ ...area, lng: e.target.value })} /></div>
@@ -288,7 +288,7 @@ function WorkerProfileEdit() {
         </CardContent>
       </Card>
 
-      <div className="sticky bottom-4">
+      <div className="sticky bottom-4" data-tour="pf-save">
         <Button size="lg" onClick={save} disabled={saving} className="w-full shadow-lifted">
           {saving && <Loader2 className="me-2 size-4 animate-spin" />}Save profile
         </Button>

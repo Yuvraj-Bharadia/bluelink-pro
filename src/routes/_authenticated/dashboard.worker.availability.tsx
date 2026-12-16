@@ -77,7 +77,7 @@ function Availability() {
         <p className="text-muted-foreground">Set your recurring hours and block off specific dates.</p>
       </div>
 
-      <Card className="shadow-soft">
+      <Card className="shadow-soft" data-tour="av-weekly">
         <CardHeader><CardTitle>Weekly hours</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           {!rules || rules.length === 0 ? (
@@ -109,7 +109,7 @@ function Availability() {
         </CardContent>
       </Card>
 
-      <Card className="shadow-soft">
+      <Card className="shadow-soft" data-tour="av-blocked">
         <CardHeader><CardTitle>Blocked dates</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           {!exceptions || exceptions.length === 0 ? (
