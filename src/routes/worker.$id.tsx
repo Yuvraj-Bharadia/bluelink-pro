@@ -68,12 +68,9 @@ function WorkerProfile() {
 
   const requestCall = async () => {
     if (!user) { navigate({ to: "/auth" }); return; }
-    const { data: conv } = await supabase.from("conversations").select("id").eq("client_id", user.id).eq("worker_id", id).maybeSingle();
-    const { error } = await supabase.from("call_requests").insert({ requested_by: user.id, conversation_id: conv?.id ?? null });
-    if (error) { toast.error(error.message); return; }
-    await supabase.from("notifications").insert({
-      user_id: id, type: "call_request", title: "Call requested", body: "A client would like to speak with you.",
-    });
+    if (user.id === id) { toast.error("You can't request a call with yourself."); return; }
+    const { error } = await supabase.rpc("request_call", { _worker: id });
+    if (error) { toast.error("Your call request couldn't be sent. Please try again."); return; }
     toast.success("Call request sent");
   };
 

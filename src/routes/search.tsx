@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
@@ -15,7 +15,7 @@ import { WorkersMap, type MapWorker } from "@/components/workers-map";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { detectLocation, distanceKm, formatKm, loadLocation, saveLocation, type Point } from "@/lib/geo";
+import { detectLocation, formatKm, loadLocation, saveLocation, type Point } from "@/lib/geo";
 
 const searchSchema = z.object({
   q: fallback(z.string(), "").default(""),
@@ -55,6 +55,8 @@ type WorkerRow = {
   lng: number | null;
   radius_km: number | null;
 };
+
+const PAGE_SIZE = 24;
 
 function SearchPage() {
   const { q, category, verified, sort } = Route.useSearch();
@@ -100,84 +102,41 @@ function SearchPage() {
     return (categories ?? []).filter((c) => c.parent_category_id === parentId);
   }, [categories, activeCat]);
 
-  const { data: workers, isLoading } = useQuery({
+  const {
+    data: pages, isLoading, isError, hasNextPage, fetchNextPage, isFetchingNextPage,
+  } = useInfiniteQuery({
     queryKey: ["workers-search", q, category, verified, sort, loc?.lat, loc?.lng, categories?.length],
     enabled: !category || !!categories,
-    queryFn: async (): Promise<WorkerRow[]> => {
-      let limitIds: string[] | null = null;
+    initialPageParam: 0,
+    queryFn: async ({ pageParam }): Promise<WorkerRow[]> => {
+      let categoryIds: string[] | null = null;
       if (category) {
         const cat = (categories ?? []).find((c) => c.slug === category);
         if (!cat) return [];
         // include sub-categories when a parent trade is selected
-        const catIds = [cat.id, ...(categories ?? []).filter((c) => c.parent_category_id === cat.id).map((c) => c.id)];
-        const { data: wc } = await supabase.from("worker_categories").select("worker_id").in("category_id", catIds);
-        limitIds = [...new Set((wc ?? []).map((r) => r.worker_id))];
-        if (limitIds.length === 0) return [];
+        categoryIds = [cat.id, ...(categories ?? []).filter((c) => c.parent_category_id === cat.id).map((c) => c.id)];
       }
-
-      let query = supabase
-        .from("workers")
-        .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status")
-        .eq("is_listed", true)
-        .limit(48);
-      if (verified) query = query.eq("verification_status", "verified");
-      if (limitIds) query = query.in("user_id", limitIds);
-      if (sort === "rating" || sort === "distance") query = query.order("rating_avg", { ascending: false });
-      else query = query.order("hourly_rate", { ascending: sort === "price_low", nullsFirst: false });
-
-      const { data: ws } = await query;
-      if (!ws || ws.length === 0) return [];
-      const ids = ws.map((w) => w.user_id);
-      const [{ data: profs }, { data: areas }] = await Promise.all([
-        supabase.from("display_profiles").select("id, full_name, avatar_url").in("id", ids),
-        supabase.from("service_areas").select("worker_id, name, lat, lng, radius_km").in("worker_id", ids),
-      ]);
-      const map = new Map((profs ?? []).map((p) => [p.id, p]));
-
-      const nearest = new Map<string, { km: number; name: string; radius: number; lat: number; lng: number }>();
-      const primaryArea = new Map<string, { name: string; radius: number; lat: number; lng: number }>();
-      for (const a of areas ?? []) {
-        if (!primaryArea.has(a.worker_id)) {
-          primaryArea.set(a.worker_id, { name: a.name, radius: Number(a.radius_km), lat: a.lat, lng: a.lng });
-        }
-        if (loc) {
-          const km = distanceKm(loc, { lat: a.lat, lng: a.lng });
-          const current = nearest.get(a.worker_id);
-          if (!current || km < current.km) {
-            nearest.set(a.worker_id, { km, name: a.name, radius: Number(a.radius_km), lat: a.lat, lng: a.lng });
-          }
-        }
-      }
-
-      let rows: WorkerRow[] = ws.map((w) => {
-        const pin = nearest.get(w.user_id) ?? primaryArea.get(w.user_id);
-        return {
-          ...w,
-          full_name: map.get(w.user_id)?.full_name ?? null,
-          avatar_url: map.get(w.user_id)?.avatar_url ?? null,
-          distance_km: nearest.get(w.user_id)?.km ?? null,
-          area_name: pin?.name ?? null,
-          lat: pin?.lat ?? null,
-          lng: pin?.lng ?? null,
-          radius_km: pin?.radius ?? null,
-        };
+      // Text, service, verified and distance filters all run in the database, one page at a time.
+      const { data: rows, error } = await supabase.rpc("search_providers", {
+        _q: q,
+        ...(categoryIds ? { _category_ids: categoryIds } : {}),
+        _verified: verified,
+        _sort: sort === "distance" && !loc ? "rating" : sort,
+        ...(loc ? { _lat: loc.lat, _lng: loc.lng } : {}),
+        _limit: PAGE_SIZE,
+        _offset: pageParam,
       });
-
-      if (q) {
-        const needle = q.toLowerCase();
-        rows = rows.filter(
-          (r) => (r.bio ?? "").toLowerCase().includes(needle) || (r.full_name ?? "").toLowerCase().includes(needle),
-        );
-      }
-
-      if (loc && sort === "distance") {
-        rows = rows
-          .filter((r) => r.distance_km !== null)
-          .sort((a, b) => (a.distance_km ?? Infinity) - (b.distance_km ?? Infinity));
-      }
-      return rows;
+      if (error) throw error;
+      return rows ?? [];
     },
+    getNextPageParam: (lastPage, allPages) =>
+      lastPage.length < PAGE_SIZE ? undefined : allPages.reduce((n, p) => n + p.length, 0),
   });
+  const workers = useMemo(() => {
+    if (!pages) return undefined;
+    const seen = new Set<string>();
+    return pages.pages.flat().filter((w) => (seen.has(w.user_id) ? false : (seen.add(w.user_id), true)));
+  }, [pages]);
 
   const mapWorkers: MapWorker[] = useMemo(
     () =>
@@ -348,6 +307,12 @@ function SearchPage() {
               </Card>
             ))}
           </div>
+        ) : isError ? (
+          <EmptyState
+            icon={SearchIcon}
+            title="Search isn't working right now"
+            description="We couldn't load service providers. Please try again in a moment."
+          />
         ) : !workers || workers.length === 0 ? (
           <EmptyState
             icon={SearchIcon}
@@ -391,6 +356,13 @@ function SearchPage() {
                 </Card>
               </Link>
             ))}
+          </div>
+        )}
+        {hasNextPage && !isLoading && (
+          <div className="mt-6 flex justify-center">
+            <Button variant="outline" onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
+              {isFetchingNextPage ? "Loading…" : "Show more service providers"}
+            </Button>
           </div>
         )}
       </div>

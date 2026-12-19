@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { DOCUMENT_ACCEPT, documentUploadError } from "@/lib/document-upload";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -57,14 +58,13 @@ function WorkerDocuments() {
 
   const upload = async () => {
     if (!file || !user) return;
+    const problem = documentUploadError(file);
+    if (problem) { toast.error(problem); return; }
     setUploading(true);
     const path = `${user.id}/${type}-${Date.now()}-${file.name.replace(/[^\w.\-]/g, "_")}`;
     const { error: upErr } = await supabase.storage.from("worker-documents").upload(path, file);
     if (upErr) { setUploading(false); toast.error(upErr.message); return; }
     const { error } = await supabase.from("worker_documents").insert({ worker_id: user.id, type, file_url: path });
-    if (!error) {
-      await supabase.from("workers").update({ verification_status: "pending" }).eq("user_id", user.id);
-    }
     setUploading(false);
     if (error) { toast.error(error.message); return; }
     setFile(null);
@@ -103,7 +103,13 @@ function WorkerDocuments() {
           </div>
           <div className="space-y-2">
             <Label>File</Label>
-            <Input type="file" accept="image/*,application/pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            <Input type="file" accept={DOCUMENT_ACCEPT}
+              onChange={(e) => {
+                const picked = e.target.files?.[0] ?? null;
+                const problem = picked ? documentUploadError(picked) : null;
+                if (problem) { toast.error(problem); e.target.value = ""; setFile(null); return; }
+                setFile(picked);
+              }} />
           </div>
           <Button onClick={upload} disabled={!file || uploading}>
             {uploading ? <Loader2 className="me-2 size-4 animate-spin" /> : <Upload className="me-2 size-4" />} Submit

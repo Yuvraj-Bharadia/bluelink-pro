@@ -99,6 +99,13 @@
       "when": 1797686088457,
       "tag": "0013_harden_trusted_fields_calls_search",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797686478074,
+      "tag": "0014_retire_unused_private_worker_fields",
+      "breakpoints": true
     }
   ]
 }

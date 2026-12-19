@@ -20,3 +20,10 @@
 
 - [x] Tutorial mode: guided pointer, captions, read-aloud, 5 languages (en, ar, hi, ur, tl)
 - [x] Tutorial: one continuous cross-page walkthrough, with provider setup of services, price, areas and hours
+
+# Code review follow-up (2026-12-19)
+- [x] Lock verification, rating and listing fields; providers cannot approve own documents or edit review content
+- [x] Hide home-base areas, retire unused private provider fields, remove signed-out admin check
+- [x] Document uploads limited to photos/PDF up to 10 MB (storage and form)
+- [x] Request a call links to a conversation and notifies the provider in one step
+- [x] Search filters and distance run in the database with "Show more" paging
