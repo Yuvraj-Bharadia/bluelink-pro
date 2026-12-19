@@ -1526,6 +1526,34 @@ export type Database = {
           reward_status: string
         }[]
       }
+      request_call: { Args: { _worker: string }; Returns: string }
+      search_providers: {
+        Args: {
+          _category_ids?: string[]
+          _lat?: number
+          _limit?: number
+          _lng?: number
+          _offset?: number
+          _q?: string
+          _sort?: string
+          _verified?: boolean
+        }
+        Returns: {
+          area_name: string
+          avatar_url: string
+          bio: string
+          distance_km: number
+          full_name: string
+          hourly_rate: number
+          lat: number
+          lng: number
+          radius_km: number
+          rating_avg: number
+          rating_count: number
+          user_id: string
+          verification_status: string
+        }[]
+      }
       select_account_type: {
         Args: { _referral_code?: string; _role: string }
         Returns: string

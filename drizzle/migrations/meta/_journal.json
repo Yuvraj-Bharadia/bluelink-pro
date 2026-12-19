@@ -92,6 +92,13 @@
       "when": 1794134247738,
       "tag": "0012_scope_storage_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797686088457,
+      "tag": "0013_harden_trusted_fields_calls_search",
+      "breakpoints": true
     }
   ]
 }
