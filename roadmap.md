@@ -27,3 +27,14 @@
 - [x] Document uploads limited to photos/PDF up to 10 MB (storage and form)
 - [x] Request a call links to a conversation and notifies the provider in one step
 - [x] Search filters and distance run in the database with "Show more" paging
+
+# Marketplace polish brief (2026-12-22)
+- [ ] Data: provider type, guest requests, client ratings
+- [ ] Design refresh: warm neutral surfaces, 1px borders, fewer shadows, 44px tap targets
+- [ ] Mobile: bottom bar, bottom sheets for filters and booking, scrolling category pills
+- [ ] Wording: "Services" / "Service providers" instead of "Professionals" / "Pros"
+- [ ] Encouraging empty states instead of raw zeros
+- [ ] Guest booking in three steps with a private status link and optional account save
+- [ ] AI search assistant that suggests services and pre-fills filters
+- [ ] Company vs independent freelancer: sign-up, profile, badges, filter
+- [ ] Providers rate clients; client rating shown on incoming requests
