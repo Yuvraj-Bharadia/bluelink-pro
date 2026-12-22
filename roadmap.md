@@ -42,3 +42,9 @@
 - [ ] Look over the new screens in a real browser on phone and desktop — the test browser was unavailable in this session
 - [x] Tutorial in Bengali
 - [x] Microphone on the assistant box: speak in any language, written down with Gemini 3.5 Transcribe
+
+# Native phone app
+- [x] Phone app added beside the website with BlueLink's look: browse services, search providers, provider page with hiring prices and reviews
+- [ ] Connect phone sign-in (waits for the phone's account link, which Lovable creates at the start of the next message); until then the phone shows "couldn't load"
+- [ ] Phone booking requests (guest and signed-in), My bookings, account screen with sign-out and account deletion, bottom tabs
+- [ ] Check the phone app with real providers in Quick view and test account permissions

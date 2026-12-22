@@ -7,9 +7,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv, type ConfigEnv } from "vite";
 import { fileURLToPath } from "node:url";
+import { apiContractPlugin } from "./scripts/api-contract";
 
 const configuredVite = defineConfig({
   vite: {
+    plugins: [apiContractPlugin()],
     resolve: {
       alias: {
         "entities/lib/decode.js": fileURLToPath(new URL("./node_modules/entities/lib/decode.js", import.meta.url)),

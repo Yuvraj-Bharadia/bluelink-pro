@@ -27,3 +27,4 @@
 - Whether a new request is confirmed at once is decided by the `zz_request_auto_confirm` database trigger from the provider's approval setting and published hours in UAE time; screens only report the outcome, so it cannot be bypassed.
 - Client ratings in `client_reviews` are readable only by their author and admins; everyone else gets averages through `client_trust`, which limits providers to clients who contacted them.
 - The search assistant's server function answers only with service and area slugs checked against BlueLink's own lists, and all search filters live in `/search` URL parameters; model output never reaches a query unchecked.
+- The phone app lives in `expo/` with its own screens and reads or writes BlueLink data only through operations declared under `src/routes/api/public/` (shared output shapes in `src/lib/api-schemas/`); this keeps the website untouched and installed app versions working when tables change.
