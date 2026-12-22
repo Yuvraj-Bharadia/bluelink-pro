@@ -10,6 +10,8 @@ export type ServiceSuggestion = {
   area: string | null;
   providerType: ProviderType | null;
   verifiedOnly: boolean;
+  /** Two or three letter code of the language the person used, when recognised. */
+  language: string | null;
 };
 
 export const AI_QUERY_MAX = 300;
@@ -37,5 +39,6 @@ export function sanitizeSuggestion(
     area,
     providerType: type === "company" || type === "freelancer" ? type : null,
     verifiedOnly: r["verified_only"] === true,
+    language: typeof r["language"] === "string" && /^[a-z]{2,3}$/.test(r["language"]) ? r["language"] : null,
   };
 }

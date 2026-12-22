@@ -6,12 +6,13 @@ import { sanitizeSuggestion, type ServiceSuggestion } from "./ai-search";
 const schema = {
   type: "object",
   additionalProperties: false,
-  required: ["summary", "categories", "area", "provider_type", "verified_only"],
+  required: ["summary", "categories", "area", "provider_type", "verified_only", "language"],
   properties: {
     summary: { type: "string", description: "One short friendly sentence restating what the person needs, in their language." },
     categories: { type: "array", items: { type: "string" }, description: "Up to three service slugs from the list, best match first. Empty when nothing fits." },
     area: { type: ["string", "null"], description: "Area slug from the list when a place is named, otherwise null." },
     provider_type: { type: ["string", "null"], enum: ["company", "freelancer", null], description: "Only when the person asks for a company/agency or for an individual freelancer." },
+    language: { type: "string", description: "ISO 639-1 code of the language the person wrote in, such as en, ar, hi, ur, bn or tl." },
     verified_only: { type: "boolean", description: "True only when the person asks for verified, vetted or trusted-checked providers." },
   },
 } as const;
@@ -69,4 +70,13 @@ export async function suggestServicesFor(query: string): Promise<ServiceSuggesti
     categories: new Set((cats ?? []).map((c) => c.slug)),
     areas: new Set(UAE_AREAS.map((a) => a.slug)),
   });
+}
+
+/** Writes down a short spoken request and reports the language it was spoken in. */
+export async function transcribeNeed(file: Blob): Promise<{ text: string; language: string | null }> {
+  const { transcribeAudio } = await import("@lovable.dev/ai-gateway");
+  // No language hint: the model detects it from the voice.
+  const result = await transcribeAudio({ model: "google/gemini-3.5-transcribe", file });
+  if (typeof result === "string") return { text: result.trim(), language: null };
+  return { text: result.text.trim(), language: result.languages?.[0]?.code ?? null };
 }

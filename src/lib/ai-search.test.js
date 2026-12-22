@@ -18,6 +18,6 @@ describe('search assistant suggestions', () => {
   });
   test('a broken answer becomes an empty suggestion, not an error', () => {
     const s = sanitizeSuggestion('nonsense', known);
-    expect(s).toEqual({ summary: '', categories: [], area: null, providerType: null, verifiedOnly: false });
+    expect(s).toEqual({ summary: '', categories: [], area: null, providerType: null, verifiedOnly: false, language: null });
   });
 });

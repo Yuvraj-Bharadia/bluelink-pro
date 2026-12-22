@@ -38,5 +38,7 @@
 - [x] AI search assistant that suggests services and pre-fills filters
 - [x] Company vs independent freelancer: sign-up, profile, badges, filter
 - [x] Providers rate clients; client rating shown on incoming requests
-- [x] Bookings confirm instantly by default; providers can switch on "approve requests first", and the booking screen shows which applies
+- [x] Bookings wait for provider approval by default; providers can switch approval off for instant confirmation, and the booking screen shows which applies
 - [ ] Look over the new screens in a real browser on phone and desktop — the test browser was unavailable in this session
+- [x] Tutorial in Bengali
+- [x] Microphone on the assistant box: speak in any language, written down with Gemini 3.5 Transcribe

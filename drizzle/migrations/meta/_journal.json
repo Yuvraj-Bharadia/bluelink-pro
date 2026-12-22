@@ -120,6 +120,13 @@
       "when": 1797928409306,
       "tag": "0016_instant_confirmation_setting",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797929633356,
+      "tag": "0017_provider_approval_by_default",
+      "breakpoints": true
     }
   ]
 }

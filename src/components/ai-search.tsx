@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
-import { suggestServices } from "@/lib/ai-search.functions";
+import { suggestServices, transcribeSpokenNeed } from "@/lib/ai-search.functions";
 import { AI_QUERY_MAX, type ServiceSuggestion } from "@/lib/ai-search";
 import { findArea } from "@/lib/uae-areas";
 import { providerTypeLabel } from "@/lib/provider-type";
+import { VOICE_MAX_SECONDS, languageName, recordingToWav, voiceClipError } from "@/lib/voice-input";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Loader2, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Languages, Loader2, MapPin, Mic, Sparkles, Square } from "lucide-react";
 
 const EXAMPLES = ["AC leaking in Marina", "Need a math tutor twice a week", "Deep clean 2BR apartment"];
 
@@ -40,6 +42,76 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
     onError: (_error, query) => { void keywordSearch(query); },
   });
 
+  // Speaking instead of typing: record up to 30 seconds, write it down, then match it like typed text.
+  const transcribe = useServerFn(transcribeSpokenNeed);
+  const [voice, setVoice] = useState<"idle" | "recording" | "working">("idle");
+  const [seconds, setSeconds] = useState(0);
+  const [spoken, setSpoken] = useState<string | null>(null);
+  const [heardLanguage, setHeardLanguage] = useState<string | null>(null);
+  const recorder = useRef<MediaRecorder | null>(null);
+  const discard = useRef(false);
+
+  useEffect(() => {
+    if (voice !== "recording") return;
+    const timer = window.setInterval(() => setSeconds((n) => n + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [voice]);
+  useEffect(() => { if (voice === "recording" && seconds >= VOICE_MAX_SECONDS) recorder.current?.stop(); }, [voice, seconds]);
+  // Leaving the page mid-recording switches the microphone off without sending anything.
+  useEffect(() => () => { discard.current = true; if (recorder.current?.state === "recording") recorder.current.stop(); }, []);
+
+  const sendRecording = async (recording: Blob) => {
+    setVoice("working");
+    try {
+      const wav = await recordingToWav(recording);
+      const problem = voiceClipError(wav.size, wav.type);
+      if (problem) { toast.error(problem); return; }
+      const form = new FormData();
+      form.append("audio", wav, "request.wav");
+      const heard = await transcribe({ data: form });
+      if (heard.error || heard.text.trim().length < 3) {
+        toast.error(heard.error ?? "We couldn't make out any words. Please try again or type it instead.");
+        return;
+      }
+      setText(heard.text);
+      setSpoken(heard.text);
+      setHeardLanguage(heard.language);
+      run(heard.text);
+    } catch {
+      toast.error("We couldn't hear that. Please try again or type it instead.");
+    } finally {
+      setVoice("idle");
+    }
+  };
+
+  const startRecording = async () => {
+    if (voice !== "idle" || mutation.isPending) return;
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      toast.error("This browser can't record your voice. Please type your request instead.");
+      return;
+    }
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      toast.error("Allow microphone access in your browser to speak your request.");
+      return;
+    }
+    const chunks: Blob[] = [];
+    const next = new MediaRecorder(stream);
+    next.ondataavailable = (event) => { if (event.data.size > 0) chunks.push(event.data); };
+    next.onstop = () => {
+      stream.getTracks().forEach((track) => track.stop());
+      recorder.current = null;
+      if (discard.current) return;
+      void sendRecording(new Blob(chunks, { type: next.mimeType }));
+    };
+    recorder.current = next;
+    setSeconds(0);
+    setVoice("recording");
+    next.start();
+  };
+
   const run = (value: string) => {
     const query = value.trim().slice(0, AI_QUERY_MAX);
     if (query.length < 3 || mutation.isPending) return;
@@ -51,6 +123,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
     mutation.data?.suggestion && mutation.data.suggestion.categories.length > 0 ? mutation.data.suggestion : null;
   const nameOf = (slug: string) => categories?.find((c) => c.slug === slug)?.name ?? slug;
   const area = findArea(suggestion?.area);
+  const heardIn = spoken !== null && spoken === asked ? languageName(heardLanguage ?? suggestion?.language) : null;
   const filters = (category: string) => ({
     category,
     ...(suggestion?.area ? { near: suggestion.area, sort: "distance" as const } : {}),
@@ -79,11 +152,34 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
             placeholder="Describe it in your own words, e.g. “AC leaking in Marina”"
             className="min-h-14 flex-1 resize-none rounded-lg bg-transparent px-3 py-2 text-base outline-hidden placeholder:text-muted-foreground"
           />
-          <Button type="submit" size="lg" className="shrink-0 rounded-xl" disabled={mutation.isPending || text.trim().length < 3}>
-            {mutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-            {mutation.isPending ? "Matching…" : "Find services"}
-          </Button>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button
+              type="button"
+              size="lg"
+              variant={voice === "recording" ? "destructive" : "outline"}
+              className="shrink-0 rounded-xl px-3.5"
+              disabled={voice === "working" || mutation.isPending}
+              aria-pressed={voice === "recording"}
+              aria-label={voice === "recording" ? "Stop and send" : "Speak your request"}
+              title={voice === "recording" ? "Stop and send" : "Speak your request in any language"}
+              onClick={() => { if (voice === "recording") recorder.current?.stop(); else void startRecording(); }}
+            >
+              {voice === "working" ? <Loader2 className="size-4 animate-spin" /> : voice === "recording" ? <Square className="size-4 fill-current" /> : <Mic className="size-4" />}
+              {voice === "recording" && <span className="tabular-nums">0:{String(seconds).padStart(2, "0")}</span>}
+            </Button>
+            <Button type="submit" size="lg" className="flex-1 rounded-xl sm:flex-none" disabled={mutation.isPending || voice !== "idle" || text.trim().length < 3}>
+              {mutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+              {mutation.isPending ? "Matching…" : "Find services"}
+            </Button>
+          </div>
         </div>
+        {voice !== "idle" && (
+          <p className="px-3 pb-1 pt-2 text-xs text-muted-foreground" role="status" aria-live="polite">
+            {voice === "recording"
+              ? `Listening… speak in any language, then tap stop. Up to ${VOICE_MAX_SECONDS} seconds.`
+              : "Writing down what you said…"}
+          </p>
+        )}
       </form>
 
       {!suggestion && !mutation.isPending && (
@@ -106,6 +202,9 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
 
       {suggestion && (
         <div className="mt-3 rounded-2xl border bg-card p-4" role="status" aria-live="polite">
+          {heardIn && (
+            <p className="mb-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Languages className="size-3.5" /> Heard in {heardIn}</p>
+          )}
           <p className="text-sm font-medium">{suggestion.summary || `Here's what fits “${asked}”.`}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {suggestion.categories.map((slug, i) => (

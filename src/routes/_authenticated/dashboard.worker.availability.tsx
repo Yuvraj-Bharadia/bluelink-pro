@@ -72,7 +72,7 @@ function Availability() {
   const { data: approval } = useQuery({
     queryKey: ["worker-approval", user?.id],
     enabled: !!user,
-    queryFn: async () => (await supabase.from("workers").select("requires_approval").eq("user_id", user!.id).maybeSingle()).data?.requires_approval ?? false,
+    queryFn: async () => (await supabase.from("workers").select("requires_approval").eq("user_id", user!.id).maybeSingle()).data?.requires_approval ?? true,
   });
   const setApproval = async (value: boolean) => {
     const { error } = await supabase.from("workers").update({ requires_approval: value }).eq("user_id", user!.id);
