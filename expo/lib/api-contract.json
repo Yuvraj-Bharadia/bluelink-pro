@@ -334,6 +334,6 @@
     "src/routes/api/public/providers.$id.ts": "sha256:deeaebc7697b73f3826c7b1e058539f6c4bb59fb974002829fdecf4f11e6775c",
     "src/routes/api/public/providers.ts": "sha256:14d1c6f44a7d0c851c6c9518e1356bdd712d49e7614ff1873f38528553ca4f26",
     "src/routes/api/public/services.ts": "sha256:78943b6cb242d09ecf66e5b1ec3ccef93cd036c5cf11b384ac134e0058e1868f",
-    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+    "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e"
   }
 }
