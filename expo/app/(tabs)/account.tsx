@@ -1,10 +1,11 @@
 import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import type { SFSymbol } from "expo-symbols";
-import { useCallback, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { LoadProblem } from "@/components/bluelink/LoadProblem";
+import { TourTarget, useTutorial } from "@/components/bluelink/Tutorial";
 import { ProviderAvatar } from "@/components/bluelink/ProviderAvatar";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
@@ -16,13 +17,28 @@ import { symbolProps } from "@/lib/symbols";
 import { useTabScreenPadding } from "@/lib/tab-insets";
 import { useThemeColors } from "@/lib/theme";
 
+// Rows of one kind sit together on one surface, a line between them and none after the last.
+function Group({ children }: { children: React.ReactNode }) {
+  const rows = React.Children.toArray(children);
+  return (
+    <View className="rounded-card bg-secondary">
+      {rows.map((row, i) => (
+        <View key={i}>
+          {i > 0 ? <View className="ml-[50px] mr-inset h-hairline bg-border" /> : null}
+          {row}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function Row({ icon, label, onPress, opens = true }: { icon: SFSymbol; label: string; onPress: () => void; opens?: boolean }) {
   const c = useThemeColors();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      className="min-h-[56px] flex-row items-center gap-item border-b-hairline border-border active:opacity-60"
+      className="min-h-[56px] flex-row items-center gap-item px-inset active:opacity-60"
     >
       <SymbolView {...symbolProps(icon)} size={22} tintColor={c.foreground} />
       <Text className="flex-1 text-[17px] text-foreground">{label}</Text>
@@ -34,6 +50,7 @@ function Row({ icon, label, onPress, opens = true }: { icon: SFSymbol; label: st
 export default function AccountScreen() {
   const padding = useTabScreenPadding();
   const toast = useToast();
+  const tutorial = useTutorial();
   const { session, loading } = useSession();
   const [account, setAccount] = useState<GetAccountOutput | null>(null);
   const [failed, setFailed] = useState(false);
@@ -77,9 +94,11 @@ export default function AccountScreen() {
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ ...readable, ...padding, paddingHorizontal: 20 }}>
-      <Text accessibilityRole="header" className="pb-inset text-[34px] font-bold leading-[40px] tracking-tight text-foreground">
-        Account
-      </Text>
+      <TourTarget name="account" className="self-start">
+        <Text accessibilityRole="header" className="pb-inset text-[34px] font-bold leading-[40px] tracking-tight text-foreground">
+          Account
+        </Text>
+      </TourTarget>
 
       {loading ? (
         <View className="gap-inset" accessibilityLabel="Loading your account">
@@ -106,8 +125,9 @@ export default function AccountScreen() {
               This is a service provider account. Manage your services, hours and incoming requests on the BlueLink website.
             </Text>
           ) : null}
-          <View className="border-t-hairline border-border">
+          <Group>
             <Row icon="calendar" label="My bookings" onPress={() => router.navigate("/bookings")} />
+            <Row icon="questionmark.circle" label="Tutorial" opens={false} onPress={tutorial.start} />
             <Row icon="lock" label="Privacy" onPress={() => router.push("/privacy")} />
             <Row
               icon="rectangle.portrait.and.arrow.right"
@@ -117,7 +137,7 @@ export default function AccountScreen() {
                 void signOut().then(() => toast.show({ message: "Signed out" }));
               }}
             />
-          </View>
+          </Group>
           <View className="gap-stack pt-group">
             {confirmingDelete ? (
               <>
@@ -160,9 +180,10 @@ export default function AccountScreen() {
               Create an account
             </Button>
           </View>
-          <View className="border-t-hairline border-border">
+          <Group>
+            <Row icon="questionmark.circle" label="Tutorial" opens={false} onPress={tutorial.start} />
             <Row icon="lock" label="Privacy" onPress={() => router.push("/privacy")} />
-          </View>
+          </Group>
         </>
       )}
     </ScrollView>

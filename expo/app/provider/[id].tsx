@@ -99,22 +99,25 @@ export default function ProviderScreen() {
               {p.companyName ? `${providerKind(p.providerType)}, run by ${p.name}` : providerKind(p.providerType)}
             </Text>
           </View>
-          <View className="flex-row flex-wrap items-center gap-x-inset gap-y-stack">
+          {p.verified ? (
             <View className="flex-row items-center gap-inline">
-              {rated ? <SymbolView {...symbolProps("star.fill")} size={15} tintColor={c.primary} /> : null}
-              <Text className="text-[15px] font-medium text-foreground">{ratingLabel(p.ratingAvg, p.ratingCount)}</Text>
+              <SymbolView {...symbolProps("checkmark.seal.fill", { android: "verified" })} size={16} tintColor={c.primary} />
+              <Text className="text-[15px] font-medium text-foreground">Verified by BlueLink</Text>
             </View>
-            {p.verified ? (
-              <View className="flex-row items-center gap-inline">
-                <SymbolView {...symbolProps("checkmark.seal.fill", { android: "verified" })} size={16} tintColor={c.primary} />
-                <Text className="text-[15px] font-medium text-foreground">Verified by BlueLink</Text>
-              </View>
-            ) : null}
+          ) : null}
+          <View
+            className="mt-stack flex-row rounded-card border-hairline border-border py-item"
+            accessibilityLabel={ratingLabel(p.ratingAvg, p.ratingCount)}
+          >
+            <Fact
+              value={rated && p.ratingAvg !== null ? p.ratingAvg.toFixed(1) : "New"}
+              label={rated ? (p.ratingCount === 1 ? "1 review" : `${p.ratingCount} reviews`) : "on BlueLink"}
+              star={rated}
+            />
             {p.yearsExperience ? (
-              <Text className="text-[15px] text-muted-foreground">
-                {p.yearsExperience} {p.yearsExperience === 1 ? "year" : "years"} of experience
-              </Text>
+              <Fact value={String(p.yearsExperience)} label={p.yearsExperience === 1 ? "year of experience" : "years of experience"} divided />
             ) : null}
+            <Fact value={p.providerType === "company" ? "Company" : "Independent"} label="service provider" divided />
           </View>
         </View>
 
@@ -196,17 +199,46 @@ export default function ProviderScreen() {
       </ScrollView>
       {ready ? (
         <View
-          className="gap-stack border-t-hairline border-border bg-background px-margin pt-item"
+          className="flex-row items-center gap-item border-t-hairline border-border bg-background px-margin pt-item"
           style={{ paddingBottom: insets.bottom + 12 }}
         >
-          <Text className="text-center text-[13px] text-muted-foreground">
-            {ready.requiresApproval
-              ? "They confirm each request before it's booked."
-              : "Open times are confirmed straight away."}
-          </Text>
-          <Button onPress={() => router.push({ pathname: "/book/[id]", params: { id: ready.id } })}>Request a booking</Button>
+          <View className="flex-1 gap-inline">
+            {ready.hourlyRate !== null ? (
+              <View className="flex-row items-baseline gap-inline">
+                <Text className="text-[13px] font-medium text-muted-foreground">AED</Text>
+                <Text className="text-[22px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+                  {Math.round(ready.hourlyRate)}
+                </Text>
+                <Text className="text-[15px] text-muted-foreground">per hour</Text>
+              </View>
+            ) : (
+              <Text className="text-[17px] font-semibold text-foreground">Price on request</Text>
+            )}
+            <Text className="text-[13px] leading-[17px] text-muted-foreground">
+              {ready.requiresApproval ? "They confirm each request" : "Open times confirmed at once"}
+            </Text>
+          </View>
+          <Button className="px-margin" onPress={() => router.push({ pathname: "/book/[id]", params: { id: ready.id } })}>
+            Request a booking
+          </Button>
         </View>
       ) : null}
     </>
+  );
+}
+
+// One figure in the strip under the provider's name: what it is, and what it counts.
+function Fact({ value, label, star, divided }: { value: string; label: string; star?: boolean; divided?: boolean }) {
+  const c = useThemeColors();
+  return (
+    <View className={divided ? "flex-1 items-center gap-inline border-l-hairline border-border px-stack" : "flex-1 items-center gap-inline px-stack"}>
+      <View className="flex-row items-center gap-inline">
+        {star ? <SymbolView {...symbolProps("star.fill")} size={14} tintColor={c.primary} /> : null}
+        <Text className="text-[17px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
+          {value}
+        </Text>
+      </View>
+      <Text className="text-center text-[13px] leading-[17px] text-muted-foreground">{label}</Text>
+    </View>
   );
 }

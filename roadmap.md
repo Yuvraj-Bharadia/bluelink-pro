@@ -47,5 +47,7 @@
 - [x] Phone app beside the website: browse services, search providers, provider page with hiring prices and reviews
 - [x] Phone sign-in and sign-up with the website's accounts, account screen with sign-out and account deletion, privacy screen
 - [x] Phone booking requests (guest and signed-in), Bookings tab with cancel, guest bookings move to the account on sign-in, bottom tabs
-- [ ] Check the phone app on a real iPhone and Android phone (only Quick view was tested)
-- [ ] Before the stores: public privacy policy page and account-deletion page on the website, app icon from the BlueLink logo; Google sign-in and password reset are website-only for now
+- [x] Phone app: "What do you need help with today?" assistant with microphone, guided tutorial with read-aloud in six languages, design polish (logo in header, provider facts and price bar, grouped Account rows)
+- [x] Phone app icon from the BlueLink logo
+- [ ] Check the phone app on a real iPhone and Android phone (only Quick view was tested); the microphone and read-aloud need a rebuilt app there
+- [ ] Before the stores: public privacy policy page and account-deletion page on the website, Google sign-in and password reset are website-only for now

@@ -36,10 +36,12 @@ import { Route as AuthenticatedAdminWorkersRouteImport } from './routes/_authent
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAreasRouteImport } from './routes/api/public/areas'
+import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicGuestRequestsRouteImport } from './routes/api/public/guest-requests'
 import { Route as ApiPublicProvidersRouteImport } from './routes/api/public/providers'
 import { Route as ApiPublicRequestsRouteImport } from './routes/api/public/requests'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
+import { Route as ApiPublicTutorialRouteImport } from './routes/api/public/tutorial'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as AuthenticatedDashboardClientBookingsRouteImport } from './routes/_authenticated/dashboard/client/bookings'
 import { Route as AuthenticatedDashboardClientFavoritesRouteImport } from './routes/_authenticated/dashboard/client/favorites'
@@ -60,9 +62,11 @@ import { Route as AuthenticatedDashboardWorkerProfileRouteImport } from './route
 import { Route as AuthenticatedDashboardWorkerReferralsRouteImport } from './routes/_authenticated/dashboard.worker.referrals'
 import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
 import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
+import { Route as ApiPublicAssistantVoiceRouteImport } from './routes/api/public/assistant.voice'
 import { Route as ApiPublicGuestRequestsTokenRouteImport } from './routes/api/public/guest-requests.$token'
 import { Route as ApiPublicGuestRequestsClaimRouteImport } from './routes/api/public/guest-requests.claim'
 import { Route as ApiPublicProvidersIdRouteImport } from './routes/api/public/providers.$id'
+import { Route as ApiPublicTutorialAudioRouteImport } from './routes/api/public/tutorial.audio'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -209,6 +213,11 @@ const ApiPublicAreasRoute = ApiPublicAreasRouteImport.update({
   path: '/api/public/areas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
+  id: '/api/public/assistant',
+  path: '/api/public/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicGuestRequestsRoute = ApiPublicGuestRequestsRouteImport.update({
   id: '/api/public/guest-requests',
   path: '/api/public/guest-requests',
@@ -227,6 +236,11 @@ const ApiPublicRequestsRoute = ApiPublicRequestsRouteImport.update({
 const ApiPublicServicesRoute = ApiPublicServicesRouteImport.update({
   id: '/api/public/services',
   path: '/api/public/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTutorialRoute = ApiPublicTutorialRouteImport.update({
+  id: '/api/public/tutorial',
+  path: '/api/public/tutorial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -348,6 +362,11 @@ const AuthenticatedDashboardWorkerReviewsRoute =
     path: '/worker/reviews',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const ApiPublicAssistantVoiceRoute = ApiPublicAssistantVoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => ApiPublicAssistantRoute,
+} as any)
 const ApiPublicGuestRequestsTokenRoute =
   ApiPublicGuestRequestsTokenRouteImport.update({
     id: '/$token',
@@ -364,6 +383,11 @@ const ApiPublicProvidersIdRoute = ApiPublicProvidersIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => ApiPublicProvidersRoute,
+} as any)
+const ApiPublicTutorialAudioRoute = ApiPublicTutorialAudioRouteImport.update({
+  id: '/audio',
+  path: '/audio',
+  getParentRoute: () => ApiPublicTutorialRoute,
 } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
@@ -413,10 +437,12 @@ export interface FileRoutesByFullPath {
   '/admin/workers': typeof AuthenticatedAdminWorkersRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/areas': typeof ApiPublicAreasRoute
+  '/api/public/assistant': typeof ApiPublicAssistantRouteWithChildren
   '/api/public/guest-requests': typeof ApiPublicGuestRequestsRouteWithChildren
   '/api/public/providers': typeof ApiPublicProvidersRouteWithChildren
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRoute
+  '/api/public/tutorial': typeof ApiPublicTutorialRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
@@ -439,9 +465,11 @@ export interface FileRoutesByFullPath {
   '/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
+  '/api/public/assistant/voice': typeof ApiPublicAssistantVoiceRoute
   '/api/public/guest-requests/$token': typeof ApiPublicGuestRequestsTokenRoute
   '/api/public/guest-requests/claim': typeof ApiPublicGuestRequestsClaimRoute
   '/api/public/providers/$id': typeof ApiPublicProvidersIdRoute
+  '/api/public/tutorial/audio': typeof ApiPublicTutorialAudioRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -470,10 +498,12 @@ export interface FileRoutesByTo {
   '/admin/workers': typeof AuthenticatedAdminWorkersRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/areas': typeof ApiPublicAreasRoute
+  '/api/public/assistant': typeof ApiPublicAssistantRouteWithChildren
   '/api/public/guest-requests': typeof ApiPublicGuestRequestsRouteWithChildren
   '/api/public/providers': typeof ApiPublicProvidersRouteWithChildren
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRoute
+  '/api/public/tutorial': typeof ApiPublicTutorialRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
@@ -496,9 +526,11 @@ export interface FileRoutesByTo {
   '/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
+  '/api/public/assistant/voice': typeof ApiPublicAssistantVoiceRoute
   '/api/public/guest-requests/$token': typeof ApiPublicGuestRequestsTokenRoute
   '/api/public/guest-requests/claim': typeof ApiPublicGuestRequestsClaimRoute
   '/api/public/providers/$id': typeof ApiPublicProvidersIdRoute
+  '/api/public/tutorial/audio': typeof ApiPublicTutorialAudioRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -531,10 +563,12 @@ export interface FileRoutesById {
   '/_authenticated/admin/workers': typeof AuthenticatedAdminWorkersRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/areas': typeof ApiPublicAreasRoute
+  '/api/public/assistant': typeof ApiPublicAssistantRouteWithChildren
   '/api/public/guest-requests': typeof ApiPublicGuestRequestsRouteWithChildren
   '/api/public/providers': typeof ApiPublicProvidersRouteWithChildren
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRoute
+  '/api/public/tutorial': typeof ApiPublicTutorialRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
@@ -557,9 +591,11 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/worker/referrals': typeof AuthenticatedDashboardWorkerReferralsRoute
   '/_authenticated/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/_authenticated/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
+  '/api/public/assistant/voice': typeof ApiPublicAssistantVoiceRoute
   '/api/public/guest-requests/$token': typeof ApiPublicGuestRequestsTokenRoute
   '/api/public/guest-requests/claim': typeof ApiPublicGuestRequestsClaimRoute
   '/api/public/providers/$id': typeof ApiPublicProvidersIdRoute
+  '/api/public/tutorial/audio': typeof ApiPublicTutorialAudioRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -592,10 +628,12 @@ export interface FileRouteTypes {
     | '/admin/workers'
     | '/api/public/account'
     | '/api/public/areas'
+    | '/api/public/assistant'
     | '/api/public/guest-requests'
     | '/api/public/providers'
     | '/api/public/requests'
     | '/api/public/services'
+    | '/api/public/tutorial'
     | '/api/public/version'
     | '/admin/'
     | '/dashboard/'
@@ -618,9 +656,11 @@ export interface FileRouteTypes {
     | '/dashboard/worker/referrals'
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
+    | '/api/public/assistant/voice'
     | '/api/public/guest-requests/$token'
     | '/api/public/guest-requests/claim'
     | '/api/public/providers/$id'
+    | '/api/public/tutorial/audio'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -649,10 +689,12 @@ export interface FileRouteTypes {
     | '/admin/workers'
     | '/api/public/account'
     | '/api/public/areas'
+    | '/api/public/assistant'
     | '/api/public/guest-requests'
     | '/api/public/providers'
     | '/api/public/requests'
     | '/api/public/services'
+    | '/api/public/tutorial'
     | '/api/public/version'
     | '/admin'
     | '/dashboard'
@@ -675,9 +717,11 @@ export interface FileRouteTypes {
     | '/dashboard/worker/referrals'
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
+    | '/api/public/assistant/voice'
     | '/api/public/guest-requests/$token'
     | '/api/public/guest-requests/claim'
     | '/api/public/providers/$id'
+    | '/api/public/tutorial/audio'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -709,10 +753,12 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/workers'
     | '/api/public/account'
     | '/api/public/areas'
+    | '/api/public/assistant'
     | '/api/public/guest-requests'
     | '/api/public/providers'
     | '/api/public/requests'
     | '/api/public/services'
+    | '/api/public/tutorial'
     | '/api/public/version'
     | '/_authenticated/admin/'
     | '/_authenticated/dashboard/'
@@ -735,9 +781,11 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/worker/referrals'
     | '/_authenticated/dashboard/worker/requests'
     | '/_authenticated/dashboard/worker/reviews'
+    | '/api/public/assistant/voice'
     | '/api/public/guest-requests/$token'
     | '/api/public/guest-requests/claim'
     | '/api/public/providers/$id'
+    | '/api/public/tutorial/audio'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -761,10 +809,12 @@ export interface RootRouteChildren {
   WorkerIdRoute: typeof WorkerIdRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAreasRoute: typeof ApiPublicAreasRoute
+  ApiPublicAssistantRoute: typeof ApiPublicAssistantRouteWithChildren
   ApiPublicGuestRequestsRoute: typeof ApiPublicGuestRequestsRouteWithChildren
   ApiPublicProvidersRoute: typeof ApiPublicProvidersRouteWithChildren
   ApiPublicRequestsRoute: typeof ApiPublicRequestsRouteWithChildren
   ApiPublicServicesRoute: typeof ApiPublicServicesRoute
+  ApiPublicTutorialRoute: typeof ApiPublicTutorialRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -962,6 +1012,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAreasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/assistant': {
+      id: '/api/public/assistant'
+      path: '/api/public/assistant'
+      fullPath: '/api/public/assistant'
+      preLoaderRoute: typeof ApiPublicAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/guest-requests': {
       id: '/api/public/guest-requests'
       path: '/api/public/guest-requests'
@@ -988,6 +1045,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/services'
       fullPath: '/api/public/services'
       preLoaderRoute: typeof ApiPublicServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/tutorial': {
+      id: '/api/public/tutorial'
+      path: '/api/public/tutorial'
+      fullPath: '/api/public/tutorial'
+      preLoaderRoute: typeof ApiPublicTutorialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/version': {
@@ -1130,6 +1194,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardWorkerReviewsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/api/public/assistant/voice': {
+      id: '/api/public/assistant/voice'
+      path: '/voice'
+      fullPath: '/api/public/assistant/voice'
+      preLoaderRoute: typeof ApiPublicAssistantVoiceRouteImport
+      parentRoute: typeof ApiPublicAssistantRoute
+    }
     '/api/public/guest-requests/$token': {
       id: '/api/public/guest-requests/$token'
       path: '/$token'
@@ -1150,6 +1221,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/providers/$id'
       preLoaderRoute: typeof ApiPublicProvidersIdRouteImport
       parentRoute: typeof ApiPublicProvidersRoute
+    }
+    '/api/public/tutorial/audio': {
+      id: '/api/public/tutorial/audio'
+      path: '/audio'
+      fullPath: '/api/public/tutorial/audio'
+      preLoaderRoute: typeof ApiPublicTutorialAudioRouteImport
+      parentRoute: typeof ApiPublicTutorialRoute
     }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
@@ -1294,6 +1372,17 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ApiPublicAssistantRouteChildren {
+  ApiPublicAssistantVoiceRoute: typeof ApiPublicAssistantVoiceRoute
+}
+
+const ApiPublicAssistantRouteChildren: ApiPublicAssistantRouteChildren = {
+  ApiPublicAssistantVoiceRoute: ApiPublicAssistantVoiceRoute,
+}
+
+const ApiPublicAssistantRouteWithChildren =
+  ApiPublicAssistantRoute._addFileChildren(ApiPublicAssistantRouteChildren)
+
 interface ApiPublicGuestRequestsRouteChildren {
   ApiPublicGuestRequestsTokenRoute: typeof ApiPublicGuestRequestsTokenRoute
   ApiPublicGuestRequestsClaimRoute: typeof ApiPublicGuestRequestsClaimRoute
@@ -1332,6 +1421,17 @@ const ApiPublicRequestsRouteChildren: ApiPublicRequestsRouteChildren = {
 const ApiPublicRequestsRouteWithChildren =
   ApiPublicRequestsRoute._addFileChildren(ApiPublicRequestsRouteChildren)
 
+interface ApiPublicTutorialRouteChildren {
+  ApiPublicTutorialAudioRoute: typeof ApiPublicTutorialAudioRoute
+}
+
+const ApiPublicTutorialRouteChildren: ApiPublicTutorialRouteChildren = {
+  ApiPublicTutorialAudioRoute: ApiPublicTutorialAudioRoute,
+}
+
+const ApiPublicTutorialRouteWithChildren =
+  ApiPublicTutorialRoute._addFileChildren(ApiPublicTutorialRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1349,10 +1449,12 @@ const rootRouteChildren: RootRouteChildren = {
   WorkerIdRoute: WorkerIdRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAreasRoute: ApiPublicAreasRoute,
+  ApiPublicAssistantRoute: ApiPublicAssistantRouteWithChildren,
   ApiPublicGuestRequestsRoute: ApiPublicGuestRequestsRouteWithChildren,
   ApiPublicProvidersRoute: ApiPublicProvidersRouteWithChildren,
   ApiPublicRequestsRoute: ApiPublicRequestsRouteWithChildren,
   ApiPublicServicesRoute: ApiPublicServicesRoute,
+  ApiPublicTutorialRoute: ApiPublicTutorialRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

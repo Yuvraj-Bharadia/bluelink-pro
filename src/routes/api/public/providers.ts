@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 
 import { apiGet, apiHandlers } from "@/lib/api-route";
 import { ProviderSummary, toNumber } from "@/lib/api-schemas/provider";
+import { UAE_AREAS } from "@/lib/uae-areas";
 
 const PAGE_SIZE = 20;
 
@@ -17,6 +18,10 @@ export const Route = createFileRoute("/api/public/providers")({
         input: z.object({
           q: z.string().trim().max(80).optional(),
           serviceId: z.uuid().optional(),
+          /** Area slug from listAreas or the assistant: nearest providers first. */
+          areaSlug: z.string().max(60).optional(),
+          providerType: z.enum(["company", "freelancer"]).optional(),
+          verifiedOnly: z.boolean().optional(),
           offset: z.number().int().min(0).max(5000).optional(),
         }),
         output: z.object({ providers: z.array(ProviderSummary), nextOffset: z.number().nullable() }),
@@ -32,10 +37,14 @@ export const Route = createFileRoute("/api/public/providers")({
             if (childError) throw childError;
             categoryIds = [input.serviceId, ...children.map((c) => c.id)];
           }
+          const area = input.areaSlug ? UAE_AREAS.find((a) => a.slug === input.areaSlug) : undefined;
           const { data, error } = await supabase.rpc("search_providers", {
             ...(input.q ? { _q: input.q } : {}),
             ...(categoryIds ? { _category_ids: categoryIds } : {}),
-            _sort: "rating",
+            ...(input.verifiedOnly ? { _verified: true } : {}),
+            ...(input.providerType ? { _provider_type: input.providerType } : {}),
+            ...(area ? { _lat: area.lat, _lng: area.lng } : {}),
+            _sort: area ? "distance" : "rating",
             _limit: PAGE_SIZE,
             _offset: offset,
           });

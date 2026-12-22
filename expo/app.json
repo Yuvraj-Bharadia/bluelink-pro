@@ -29,7 +29,14 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "BlueLink uses the microphone so you can say what you need help with instead of typing it.",
+          "enableBackgroundPlayback": false
+        }
+      ]
     ],
     "android": {
       "package": "app.bluelinkpro.hjz92w",

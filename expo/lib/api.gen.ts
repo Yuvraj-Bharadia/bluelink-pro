@@ -6,6 +6,28 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface AskAssistantInput {
+  query: string;
+}
+export interface AskAssistantOutput {
+  summary: string;
+  services: {
+    id: string;
+    slug: string;
+    name: string;
+  }[];
+  area: {
+    slug: string;
+    name: string;
+  } | null;
+  providerType: string | null;
+  verifiedOnly: boolean;
+  languageName: string | null;
+}
+export function askAssistant(input: AskAssistantInput): Promise<AskAssistantOutput> {
+  return api.post<AskAssistantOutput>(`/api/public/assistant`, input);
+}
+
 export interface CancelGuestRequestInput {
   token: string;
 }
@@ -152,6 +174,49 @@ export function getProvider(input: GetProviderInput): Promise<GetProviderOutput>
   return api.get<GetProviderOutput>(`/api/public/providers/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetTutorialInput {
+  lang: string;
+}
+export interface GetTutorialOutput {
+  lang: string;
+  rtl: boolean;
+  languages: {
+    code: string;
+    label: string;
+  }[];
+  labels: {
+    title: string;
+    next: string;
+    back: string;
+    done: string;
+    listen: string;
+    stop: string;
+    language: string;
+    close: string;
+    audioError: string;
+  };
+  steps: {
+    id: string;
+    target: string;
+    screen: string;
+    text: string;
+  }[];
+}
+export function getTutorial(input: GetTutorialInput): Promise<GetTutorialOutput> {
+  return api.get<GetTutorialOutput>(`/api/public/tutorial` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetTutorialAudioInput {
+  step: string;
+  lang: string;
+}
+export interface GetTutorialAudioOutput {
+  url: string;
+}
+export function getTutorialAudio(input: GetTutorialAudioInput): Promise<GetTutorialAudioOutput> {
+  return api.get<GetTutorialAudioOutput>(`/api/public/tutorial/audio` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface ListAreasOutput {
   areas: {
     name: string;
@@ -197,6 +262,9 @@ export function listServices(): Promise<ListServicesOutput> {
 export interface SearchProvidersInput {
   q?: string;
   serviceId?: string;
+  areaSlug?: string;
+  providerType?: "company" | "freelancer";
+  verifiedOnly?: boolean;
   offset?: number;
 }
 export interface SearchProvidersOutput {
@@ -227,4 +295,16 @@ export interface SetUpClientAccountOutput {
 }
 export function setUpClientAccount(input: SetUpClientAccountInput): Promise<SetUpClientAccountOutput> {
   return api.post<SetUpClientAccountOutput>(`/api/public/account`, input);
+}
+
+export interface TranscribeVoiceInput {
+  audio: string;
+  format: "audio/mp4" | "audio/webm" | "audio/wav";
+}
+export interface TranscribeVoiceOutput {
+  text: string;
+  languageName: string | null;
+}
+export function transcribeVoice(input: TranscribeVoiceInput): Promise<TranscribeVoiceOutput> {
+  return api.post<TranscribeVoiceOutput>(`/api/public/assistant/voice`, input);
 }

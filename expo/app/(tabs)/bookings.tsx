@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from "react";
 import { FlatList, Pressable, RefreshControl, View } from "react-native";
 
 import { LoadProblem } from "@/components/bluelink/LoadProblem";
+import { TourTarget } from "@/components/bluelink/Tutorial";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
@@ -104,9 +105,11 @@ export default function BookingsScreen() {
 
   const header = (
     <View className="gap-inline px-margin pb-inset">
-      <Text accessibilityRole="header" className="text-[34px] font-bold leading-[40px] tracking-tight text-foreground">
-        Bookings
-      </Text>
+      <TourTarget name="bookings" className="self-start">
+        <Text accessibilityRole="header" className="text-[34px] font-bold leading-[40px] tracking-tight text-foreground">
+          Bookings
+        </Text>
+      </TourTarget>
       {!signedIn && !sessionLoading && requests.length ? (
         <Text className="text-[15px] text-muted-foreground">Made on this phone without an account.</Text>
       ) : null}

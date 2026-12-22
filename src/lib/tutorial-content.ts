@@ -17,7 +17,7 @@ export type TutorialPath =
   | `/dashboard/worker/${"overview" | "profile" | "availability" | "requests" | "jobs" | "calendar" | "messages" | "reviews" | "documents" | "referrals"}`;
 // `path` is the page the step lives on; the tutorial opens it by itself. `minWidth` hides a step on narrower screens.
 export type TutorialStep = { id: string; target: string; text: TutorialText; path?: TutorialPath; minWidth?: number };
-export type TutorialTourId = "site" | "client" | "provider";
+export type TutorialTourId = "site" | "client" | "provider" | "phone";
 
 export function isTutorialLang(value: unknown): value is TutorialLang {
   return TUTORIAL_LANGS.some((l) => l.code === value);
@@ -438,6 +438,95 @@ export const TUTORIAL_TOURS: Record<TutorialTourId, TutorialStep[]> = {
     }, w("referrals")),
     switchStep(w("referrals")),
   ],
+  // The phone app's own tour. Its targets are names the app's screens register, not page elements.
+  phone: [
+    s("welcome", "", {
+      en: "Welcome to BlueLink. This short tour shows you how to find a service provider and request a booking.",
+      ar: "مرحبًا بك في BlueLink. هذه الجولة القصيرة توضّح لك كيف تجد مقدّم خدمة وتطلب حجزًا.",
+      hi: "BlueLink में आपका स्वागत है। यह छोटा टूर दिखाता है कि सेवा प्रदाता कैसे खोजें और बुकिंग का अनुरोध कैसे करें।",
+      ur: "BlueLink میں خوش آمدید۔ یہ مختصر رہنمائی بتاتی ہے کہ سروس فراہم کرنے والا کیسے تلاش کریں اور بکنگ کی درخواست کیسے کریں۔",
+      tl: "Maligayang pagdating sa BlueLink. Ipinapakita ng maikling tour na ito kung paano humanap ng service provider at humiling ng booking.",
+      bn: "BlueLink-এ স্বাগতম। এই ছোট ট্যুরে দেখানো হবে কীভাবে সেবাদাতা খুঁজবেন এবং বুকিংয়ের অনুরোধ করবেন।",
+    }),
+    s("assistant", "assistant", {
+      en: "Type what you need help with in your own words, for example “my AC is leaking in Marina”. BlueLink finds the matching service for you.",
+      ar: "اكتب ما تحتاج إليه بكلماتك، مثل “my AC is leaking in Marina”. يجد BlueLink الخدمة المناسبة لك.",
+      hi: "आपको जिस काम में मदद चाहिए, उसे अपने शब्दों में लिखें, जैसे “my AC is leaking in Marina”। BlueLink आपके लिए सही सेवा ढूँढ़ देता है।",
+      ur: "آپ کو جس کام میں مدد چاہیے، اسے اپنے الفاظ میں لکھیں، مثلاً “my AC is leaking in Marina”۔ BlueLink آپ کے لیے مناسب سروس ڈھونڈ دیتا ہے۔",
+      tl: "I-type kung ano ang kailangan mo sa sarili mong salita, halimbawa “my AC is leaking in Marina”. Hahanapin ng BlueLink ang tamang serbisyo para sa iyo.",
+      bn: "আপনার কী সাহায্য দরকার তা নিজের ভাষায় লিখুন, যেমন “my AC is leaking in Marina”। BlueLink আপনার জন্য সঠিক সেবা খুঁজে দেবে।",
+    }),
+    s("mic", "mic", {
+      en: "Or tap the microphone and say it. You can speak in your own language.",
+      ar: "أو اضغط على الميكروفون وقل ما تحتاج إليه. يمكنك التحدّث بلغتك.",
+      hi: "या माइक्रोफ़ोन दबाएँ और बोलकर बताएँ। आप अपनी भाषा में बोल सकते हैं।",
+      ur: "یا مائیکروفون دبائیں اور بول کر بتائیں۔ آپ اپنی زبان میں بات کر سکتے ہیں۔",
+      tl: "O pindutin ang mikropono at sabihin ito. Maaari kang magsalita sa sarili mong wika.",
+      bn: "অথবা মাইক্রোফোনে চাপ দিয়ে মুখে বলুন। আপনি নিজের ভাষায় বলতে পারেন।",
+    }),
+    s("services", "services", {
+      en: "You can also tap a service here to see only the providers who offer it.",
+      ar: "يمكنك أيضًا الضغط على خدمة هنا لترى فقط مقدّمي الخدمات الذين يقدّمونها.",
+      hi: "आप यहाँ किसी सेवा को दबाकर केवल वही प्रदाता देख सकते हैं जो वह सेवा देते हैं।",
+      ur: "آپ یہاں کسی سروس کو دبا کر صرف وہی فراہم کرنے والے دیکھ سکتے ہیں جو یہ سروس دیتے ہیں۔",
+      tl: "Maaari mo ring pindutin ang isang serbisyo rito para makita lang ang mga provider na nag-aalok nito.",
+      bn: "এখানে কোনো সেবায় চাপ দিলে শুধু সেই সেবা দেওয়া সেবাদাতাদের দেখতে পাবেন।",
+    }),
+    s("provider", "provider", {
+      en: "Each row is a service provider, with their rating and their price per hour. Tap one to see their prices, services and reviews.",
+      ar: "كل صف هو مقدّم خدمة مع تقييمه وسعره في الساعة. اضغط على أحدهم لترى أسعاره وخدماته وتقييماته.",
+      hi: "हर पंक्ति एक सेवा प्रदाता है, उनकी रेटिंग और प्रति घंटे की कीमत के साथ। उनकी कीमतें, सेवाएँ और समीक्षाएँ देखने के लिए किसी एक को दबाएँ।",
+      ur: "ہر قطار ایک سروس فراہم کرنے والا ہے، اس کی ریٹنگ اور فی گھنٹہ قیمت کے ساتھ۔ ان کی قیمتیں، سروسز اور تبصرے دیکھنے کے لیے کسی ایک کو دبائیں۔",
+      tl: "Bawat hanay ay isang service provider, kasama ang rating at presyo kada oras. Pindutin ang isa para makita ang mga presyo, serbisyo at review nila.",
+      bn: "প্রতিটি সারি একজন সেবাদাতা, সঙ্গে তাঁর রেটিং ও ঘণ্টাপ্রতি দাম। তাঁর দাম, সেবা ও রিভিউ দেখতে একজনকে চাপুন।",
+    }),
+    s("request", "provider", {
+      en: "On a provider's page, tap “Request a booking”. Choose the service, the day and the time, then add your name, WhatsApp number and area. You don't need an account.",
+      ar: "في صفحة مقدّم الخدمة، اضغط على “Request a booking”. اختر الخدمة واليوم والوقت، ثم أضف اسمك ورقم واتساب ومنطقتك. لا تحتاج إلى حساب.",
+      hi: "प्रदाता के पेज पर “Request a booking” दबाएँ। सेवा, दिन और समय चुनें, फिर अपना नाम, WhatsApp नंबर और इलाका लिखें। इसके लिए खाते की ज़रूरत नहीं है।",
+      ur: "فراہم کرنے والے کے صفحے پر “Request a booking” دبائیں۔ سروس، دن اور وقت چنیں، پھر اپنا نام، واٹس ایپ نمبر اور علاقہ لکھیں۔ اس کے لیے اکاؤنٹ کی ضرورت نہیں۔",
+      tl: "Sa page ng provider, pindutin ang “Request a booking”. Piliin ang serbisyo, araw at oras, saka ilagay ang pangalan mo, WhatsApp number at lugar. Hindi mo kailangan ng account.",
+      bn: "সেবাদাতার পাতায় “Request a booking” চাপুন। সেবা, দিন ও সময় বেছে নিন, তারপর আপনার নাম, WhatsApp নম্বর ও এলাকা লিখুন। এর জন্য অ্যাকাউন্ট লাগে না।",
+    }),
+    s("approval", "", {
+      en: "Most providers answer each request themselves, so wait for their reply. Some confirm their open times straight away, and the booking screen tells you which applies.",
+      ar: "معظم مقدّمي الخدمات يردّون على كل طلب بأنفسهم، فانتظر ردّهم. بعضهم يؤكّد الأوقات المتاحة فورًا، وشاشة الحجز تخبرك أيّهما ينطبق.",
+      hi: "ज़्यादातर प्रदाता हर अनुरोध का जवाब ख़ुद देते हैं, इसलिए उनके जवाब का इंतज़ार करें। कुछ प्रदाता खाली समय तुरंत पक्का कर देते हैं, और बुकिंग स्क्रीन बताती है कि कौन-सा तरीका लागू है।",
+      ur: "زیادہ تر فراہم کرنے والے ہر درخواست کا جواب خود دیتے ہیں، اس لیے ان کے جواب کا انتظار کریں۔ کچھ دستیاب اوقات فوراً کنفرم کر دیتے ہیں، اور بکنگ اسکرین بتاتی ہے کہ کون سا طریقہ لاگو ہے۔",
+      tl: "Karamihan sa mga provider ay sila mismo ang sumasagot sa bawat request, kaya hintayin ang sagot nila. Ang ilan ay agad na kinukumpirma ang mga bakanteng oras, at sinasabi ng booking screen kung alin ang nalalapat.",
+      bn: "বেশিরভাগ সেবাদাতা প্রতিটি অনুরোধের উত্তর নিজেই দেন, তাই তাঁদের উত্তরের অপেক্ষা করুন। কেউ কেউ খালি সময় সঙ্গে সঙ্গে নিশ্চিত করেন, আর বুকিং স্ক্রিনে লেখা থাকে কোনটি প্রযোজ্য।",
+    }),
+    s("bookings", "bookings", {
+      en: "Bookings shows every request you sent and whether it is waiting, accepted or declined. You can cancel a request that is still waiting.",
+      ar: "تعرض Bookings كل طلب أرسلته وهل هو قيد الانتظار أو مقبول أو مرفوض. يمكنك إلغاء الطلب الذي ما زال قيد الانتظار.",
+      hi: "Bookings में आपके भेजे हुए सभी अनुरोध दिखते हैं और यह भी कि वे प्रतीक्षा में हैं, स्वीकार हुए या अस्वीकार। जो अनुरोध अभी प्रतीक्षा में है, उसे आप रद्द कर सकते हैं।",
+      ur: "Bookings میں آپ کی بھیجی ہوئی ہر درخواست نظر آتی ہے اور یہ بھی کہ وہ انتظار میں ہے، قبول ہوئی یا مسترد۔ جو درخواست ابھی انتظار میں ہے اسے آپ منسوخ کر سکتے ہیں۔",
+      tl: "Ipinapakita ng Bookings ang bawat request na ipinadala mo at kung ito ay naghihintay, tinanggap o tinanggihan. Maaari mong kanselahin ang request na naghihintay pa.",
+      bn: "Bookings-এ আপনার পাঠানো প্রতিটি অনুরোধ দেখা যায় এবং সেটি অপেক্ষায় আছে, গৃহীত হয়েছে নাকি প্রত্যাখ্যাত হয়েছে। যে অনুরোধ এখনো অপেক্ষায় আছে তা বাতিল করতে পারেন।",
+    }),
+    s("account", "account", {
+      en: "In Account you can sign in or create an account with the same details as the BlueLink website, so your bookings follow you to any phone.",
+      ar: "في Account يمكنك تسجيل الدخول أو إنشاء حساب بنفس بيانات موقع BlueLink، فتبقى حجوزاتك معك على أي هاتف.",
+      hi: "Account में आप BlueLink वेबसाइट वाली ही जानकारी से साइन इन कर सकते हैं या खाता बना सकते हैं, ताकि आपकी बुकिंग हर फ़ोन पर आपके साथ रहें।",
+      ur: "Account میں آپ BlueLink ویب سائٹ والی ہی معلومات سے سائن اِن کر سکتے ہیں یا اکاؤنٹ بنا سکتے ہیں، تاکہ آپ کی بکنگز ہر فون پر آپ کے ساتھ رہیں۔",
+      tl: "Sa Account maaari kang mag-sign in o gumawa ng account gamit ang parehong detalye sa website ng BlueLink, para kasama mo ang mga booking mo sa anumang phone.",
+      bn: "Account-এ আপনি BlueLink ওয়েবসাইটের একই তথ্য দিয়ে সাইন ইন করতে বা অ্যাকাউন্ট খুলতে পারেন, ফলে আপনার বুকিং যেকোনো ফোনে আপনার সঙ্গে থাকে।",
+    }),
+    s("finish", "tutorial", {
+      en: "That's all. Tap “Tutorial” whenever you want to see this tour again.",
+      ar: "هذا كل شيء. اضغط على “Tutorial” متى أردت مشاهدة هذه الجولة مرة أخرى.",
+      hi: "बस इतना ही। यह टूर दोबारा देखने के लिए कभी भी “Tutorial” दबाएँ।",
+      ur: "بس اتنا ہی۔ یہ رہنمائی دوبارہ دیکھنے کے لیے کسی بھی وقت “Tutorial” دبائیں۔",
+      tl: "Iyon lang. Pindutin ang “Tutorial” kahit kailan para makita ulit ang tour na ito.",
+      bn: "এটুকুই। এই ট্যুর আবার দেখতে যেকোনো সময় “Tutorial” চাপুন।",
+    }),
+  ],
+};
+
+// Which of the phone app's tabs each phone step lives on; the tour opens it by itself.
+export const PHONE_TUTORIAL_SCREENS: Record<string, "explore" | "bookings" | "account"> = {
+  bookings: "bookings",
+  account: "account",
 };
 
 export function tutorialTourForPath(pathname: string): TutorialTourId {

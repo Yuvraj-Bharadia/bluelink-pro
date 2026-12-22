@@ -19,6 +19,7 @@ import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { TutorialProvider } from "../components/bluelink/Tutorial";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -88,12 +89,14 @@ export default function RootLayout() {
                 <StatusBar style="auto" />
                 <LovableApiGate>
                   <ExpandHost>
-                    <Stack
-                      screenOptions={{
-                        headerShown: false,
-                        ...platformStackOptions,
-                      }}
-                    />
+                    <TutorialProvider>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          ...platformStackOptions,
+                        }}
+                      />
+                    </TutorialProvider>
                   </ExpandHost>
                 </LovableApiGate>
                 <ToastHost />
