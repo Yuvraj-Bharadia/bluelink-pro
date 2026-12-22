@@ -18,18 +18,18 @@ const NAV = [
 ] as const;
 
 const linkCls =
-  "relative rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
-const activeCls = "text-foreground after:absolute after:inset-x-3 after:-bottom-[13px] after:h-px after:bg-foreground";
+  "rounded-xl px-3 py-2.5 font-medium transition-colors hover:text-brand";
+const activeCls = "underline decoration-2 underline-offset-8";
 
-const tabCls = "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground";
-const tabActive = "text-foreground";
+const tabCls = "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium text-muted-foreground";
+const tabActive = "font-semibold text-foreground";
 
 /** Fixed bottom bar on phones: the four places people go most. */
 function MobileTabBar({ signedIn }: { signedIn: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const on = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
   return (
-    <nav aria-label="Primary" className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-safe md:hidden">
+    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 bg-card pb-safe shadow-[0_-8px_30px_-18px_rgba(10,31,68,.45)] md:hidden">
       <div className="mx-auto flex max-w-md px-2">
         <Link to="/" className={tabCls + " " + (on("/") ? tabActive : "")}><Home className="size-5" />Home</Link>
         <Link to="/search" className={tabCls + " " + (on("/search") || on("/worker") ? tabActive : "")}><Search className="size-5" />Find</Link>
@@ -54,7 +54,8 @@ async function signOut() {
   window.location.href = "/";
 }
 
-export function SiteHeader() {
+/** `tone="sky"` lets the bar sit on the sky-blue top of a page until the visitor scrolls. */
+export function SiteHeader({ tone = "plain" }: { tone?: "plain" | "sky" }) {
   const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -69,14 +70,14 @@ export function SiteHeader() {
     <>
     <header
       className={
-        "sticky top-0 z-40 w-full border-b transition-colors duration-200 " +
-        (scrolled ? "glass" : "border-transparent bg-background")
+        "sticky top-0 z-40 w-full transition-colors duration-200 " +
+        (tone === "sky" ? "bg-sky" : "bg-background") + (scrolled ? " shadow-lifted" : "")
       }
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:h-16 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-5 px-4 sm:h-20 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2">
-          <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8 object-contain" />
-          <span className="font-display text-lg font-semibold tracking-tight">BlueLink</span>
+          <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-9 object-contain" />
+          <span className="font-display text-2xl font-semibold tracking-tight">BlueLink</span>
         </Link>
 
         <nav className="hidden flex-1 items-center gap-0.5 lg:flex" aria-label="Main">
@@ -107,10 +108,10 @@ export function SiteHeader() {
               </>
             ) : (
               <>
-                <Button asChild variant="ghost" size="sm">
+                <Button asChild variant="ghost">
                   <Link to="/auth" search={{ mode: "login" }}>Sign In</Link>
                 </Button>
-                <Button asChild size="sm">
+                <Button asChild>
                   <Link to="/auth" search={{ mode: "signup" }}>Get Started</Link>
                 </Button>
               </>
@@ -136,7 +137,7 @@ export function SiteHeader() {
                     to={n.to}
                     search={"search" in n ? n.search : undefined}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-12 items-center rounded-lg px-3 text-base font-medium hover:bg-secondary"
+                    className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium hover:bg-secondary"
                   >
                     {n.label}
                   </Link>

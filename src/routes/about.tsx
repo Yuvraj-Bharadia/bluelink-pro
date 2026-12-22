@@ -28,39 +28,38 @@ const VALUES = [
 
 function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
+    <div className="min-h-screen bg-background text-[17px]">
+      <SiteHeader tone="sky" />
 
-      <section className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-          <Users className="size-3.5" /> About us
-        </span>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      <div className="mb-16 bg-sky">
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 lg:px-8">
+        <h1 className="max-w-4xl font-display text-[clamp(2.9rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
           Dignity in work begins with fair access to it.
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-xl leading-snug">
           BlueLink is a UAE platform that connects blue-collar and migrant service providers directly to
           local service opportunities — making it easier for this workforce to find clients directly.
         </p>
       </section>
+      </div>
 
       {/* Mission & goals */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-2">
-          <Card className="shadow-soft">
+          <Card className="rounded-[2.25rem] bg-surface">
             <CardContent className="p-8">
-              <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Target className="size-5" /></div>
-              <h2 className="mt-4 font-display text-2xl font-bold">Our mission</h2>
+              <Target className="size-8" strokeWidth={1.75} />
+              <h2 className="mt-4 font-display text-2xl font-semibold">Our mission</h2>
               <p className="mt-3 text-muted-foreground">
                 To give every blue-collar and migrant service provider in the UAE a direct, dignified route to
                 employment — one where they are found on merit and connect directly with the people who need their services.
               </p>
             </CardContent>
           </Card>
-          <Card className="shadow-soft">
+          <Card className="rounded-[2.25rem] bg-surface">
             <CardContent className="p-8">
-              <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><ArrowRight className="size-5" /></div>
-              <h2 className="mt-4 font-display text-2xl font-bold">Our goals</h2>
+              <ArrowRight className="size-8" strokeWidth={1.75} />
+              <h2 className="mt-4 font-display text-2xl font-semibold">Our goals</h2>
               <ul className="mt-3 space-y-2 text-muted-foreground">
                 <li>• Onboard and verify service providers across every trade in the UAE.</li>
                 <li>• Keep the platform free for service providers, forever.</li>
@@ -74,10 +73,10 @@ function AboutPage() {
         <h2 className="sr-only">Our values</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {VALUES.map((v) => (
-            <div key={v.t} className="rounded-2xl border bg-card p-6 shadow-soft">
-              <v.icon className="size-5 text-primary" />
+            <div key={v.t} className="rounded-[2.25rem] bg-mint p-7">
+              <v.icon className="size-5 " />
               <h3 className="mt-3 font-display text-lg font-semibold">{v.t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{v.d}</p>
+              <p className="mt-2 text-muted-foreground">{v.d}</p>
             </div>
           ))}
         </div>
@@ -85,17 +84,17 @@ function AboutPage() {
 
       {/* Founders */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl font-bold">Meet the founders</h2>
+        <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Meet the founders</h2>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
-          <Card className="shadow-lifted">
+          <Card className="rounded-[2.25rem] bg-surface">
             <CardContent className="p-8">
               <div className="flex items-center gap-4">
-                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)] font-display text-2xl font-bold text-primary-foreground">
+                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-[1.75rem] bg-sky font-display text-2xl font-semibold text-foreground">
                   YB
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl font-bold">Yuvraj Bharadia</h3>
-                  <div className="text-sm text-primary">Founder</div>
+                  <h3 className="font-display text-2xl font-semibold">Yuvraj Bharadia</h3>
+                  <div className="text-muted-foreground">Founder</div>
                 </div>
               </div>
               <div className="mt-6 space-y-4 text-muted-foreground">
@@ -120,29 +119,29 @@ function AboutPage() {
                   to it.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
-                    <Bike className="size-4 text-primary" /> 80+ bicycles donated via Bikeford
+                  <div className="flex items-center gap-2 rounded-2xl bg-card px-4 py-2.5">
+                    <Bike className="size-4 " /> 80+ bicycles donated via Bikeford
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
-                    <Globe2 className="size-4 text-primary" /> 7,500+ members, 100+ countries
+                  <div className="flex items-center gap-2 rounded-2xl bg-card px-4 py-2.5">
+                    <Globe2 className="size-4 " /> 7,500+ members, 100+ countries
                   </div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="shadow-lifted">
+          <Card className="rounded-[2.25rem] bg-surface">
             <CardContent className="p-8">
               <div className="flex items-center gap-4">
-                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-dashed bg-muted/50 font-display text-2xl font-bold text-muted-foreground">
+                <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-[1.75rem] bg-mango font-display text-2xl font-semibold text-foreground">
                   AR
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl font-bold">Aditya Rathi</h3>
-                  <div className="text-sm text-primary">Founder</div>
+                  <h3 className="font-display text-2xl font-semibold">Aditya Rathi</h3>
+                  <div className="text-muted-foreground">Founder</div>
                 </div>
               </div>
-              <p className="mt-6 rounded-2xl border border-dashed bg-muted/40 p-5 text-sm text-muted-foreground">
+              <p className="mt-6 rounded-2xl bg-card p-5 text-muted-foreground">
                 Aditya's full profile is on its way — his story, role and photo will appear here as
                 soon as they're ready.
               </p>
@@ -152,12 +151,12 @@ function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)] p-10 text-primary-foreground shadow-lifted">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#0b5cff] p-8 text-white sm:p-12">
           <div>
-            <h2 className="font-display text-2xl font-bold">Want to build this with us?</h2>
-            <p className="mt-2 text-primary-foreground/85">Partner, invest, or hire through BlueLink.</p>
+            <h2 className="font-display text-2xl font-semibold">Want to build this with us?</h2>
+            <p className="mt-2 ">Partner, invest, or hire through BlueLink.</p>
           </div>
-          <Button asChild size="lg" variant="secondary" className="rounded-xl">
+          <Button asChild size="lg" variant="secondary" >
             <Link to="/b2b">Partner with us <ArrowRight className="ms-1 size-4" /></Link>
           </Button>
         </div>

@@ -97,7 +97,7 @@ function Requests() {
 
   return (
     <div className="space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Briefcase className="size-5" /></span>Requests</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Requests</h1>
       {loadingSlots || isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> : empty ? (
         <EmptyState icon={Briefcase} title="You're all caught up" description="New requests land here. Share your service link so clients can find and book you." actionLabel="Check my working hours" actionHref="/dashboard/worker/availability" />
       ) : (

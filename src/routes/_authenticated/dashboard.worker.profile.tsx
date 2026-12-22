@@ -175,7 +175,7 @@ function WorkerProfileEdit() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><User className="size-5" /></span>Profile</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Profile</h1>
 
       <Card className="shadow-soft" data-tour="pf-personal">
         <CardHeader><CardTitle>Personal</CardTitle></CardHeader>
@@ -204,7 +204,7 @@ function WorkerProfileEdit() {
                   setConfirmingCompany(false);
                   setForm({ ...form, provider_type: t.value });
                 }}
-                className={"rounded-xl border p-4 text-left transition-colors " + (form.provider_type === t.value ? "border-primary bg-primary-soft" : "hover:border-foreground/30")}
+                className={"rounded-xl border p-4 text-left transition-colors " + (form.provider_type === t.value ? "border-primary bg-primary-soft" : "hover:bg-primary-soft")}
               >
                 <div className="text-sm font-semibold">{t.label}</div>
                 <div className="mt-1 text-xs text-muted-foreground">{t.hint}</div>
@@ -247,10 +247,10 @@ function WorkerProfileEdit() {
         </CardHeader>
         <CardContent className="space-y-4">
           <Input placeholder="Filter services…" value={catFilter} onChange={(e) => setCatFilter(e.target.value)} />
-          <div data-tour="pf-services" className="max-h-96 space-y-4 overflow-y-auto rounded-xl border p-4">
+          <div data-tour="pf-services" className="max-h-96 space-y-4 overflow-y-auto rounded-3xl bg-surface p-5">
             {tree.map(({ parent, children }) => (
               <div key={parent.id}>
-                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{parent.name}</div>
+                <div className="text-xs font-semibold text-muted-foreground">{parent.name}</div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {[parent, ...children].map((c) => (
                     <button
@@ -296,7 +296,7 @@ function WorkerProfileEdit() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div><Label>WhatsApp number</Label><Input placeholder="+971 50 123 4567" value={wa.number} onChange={(e) => setWa({ ...wa, number: e.target.value })} /></div>
-          <div className="flex items-center justify-between rounded-xl border p-4">
+          <div className="flex items-center justify-between rounded-3xl bg-surface p-5">
             <div>
               <div className="text-sm font-medium">Show my WhatsApp on my profile</div>
               <p className="text-xs text-muted-foreground">Customers can start a prefilled chat with you.</p>
@@ -314,7 +314,7 @@ function WorkerProfileEdit() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             {(data?.areas ?? []).map((a) => (
-              <div key={a.id} className="flex items-center justify-between rounded-lg border p-3 text-sm">
+              <div key={a.id} className="flex items-center justify-between rounded-2xl bg-surface p-4">
                 <span className="flex items-center gap-2"><MapPin className="size-4 text-muted-foreground" />{a.name}</span>
                 <span className="flex items-center gap-3 text-xs text-muted-foreground">
                   {Number(a.radius_km)} km

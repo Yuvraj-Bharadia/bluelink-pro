@@ -39,7 +39,7 @@ function AdminReferralsPage() {
       <div className="flex items-center gap-3">
         <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Gift className="size-5" /></div>
         <div>
-          <h1 className="font-display text-2xl font-bold">Referrals & raffle</h1>
+          <h1 className="font-display text-2xl font-semibold">Referrals & raffle</h1>
           <p className="text-sm text-muted-foreground">Who referred whom, and every entry in the AED 500 draw.</p>
         </div>
       </div>
@@ -51,17 +51,17 @@ function AdminReferralsPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             <Card className="shadow-soft"><CardContent className="p-6">
               <Users className="size-5 text-primary" />
-              <div className="mt-3 font-display text-3xl font-bold">{data!.refs.length}</div>
+              <div className="mt-3 font-display text-3xl font-semibold">{data!.refs.length}</div>
               <div className="text-sm text-muted-foreground">Total referrals</div>
             </CardContent></Card>
             <Card className="shadow-soft"><CardContent className="p-6">
               <Ticket className="size-5 text-primary" />
-              <div className="mt-3 font-display text-3xl font-bold">{data!.entries.length}</div>
+              <div className="mt-3 font-display text-3xl font-semibold">{data!.entries.length}</div>
               <div className="text-sm text-muted-foreground">Raffle entries</div>
             </CardContent></Card>
             <Card className="shadow-soft"><CardContent className="p-6">
               <Trophy className="size-5 text-primary" />
-              <div className="mt-3 font-display text-3xl font-bold">{data!.leaderboard[0]?.name ?? "—"}</div>
+              <div className="mt-3 font-display text-3xl font-semibold">{data!.leaderboard[0]?.name ?? "—"}</div>
               <div className="text-sm text-muted-foreground">Top referrer</div>
             </CardContent></Card>
           </div>

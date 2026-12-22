@@ -33,7 +33,7 @@ const DOC_TYPES: { value: DocType; label: string }[] = [
 
 const STATUS_STYLE: Record<string, string> = {
   pending: "bg-warning/15 text-warning-foreground",
-  approved: "bg-success/15 text-success-foreground",
+  approved: "bg-success/15 text-success",
   rejected: "bg-destructive/15 text-destructive",
 };
 
@@ -81,7 +81,7 @@ function WorkerDocuments() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><ShieldCheck className="size-5" /></span>Verification</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Verification</h1>
         {data && (
           <Badge className={STATUS_STYLE[data.verification === "verified" ? "approved" : data.verification === "rejected" ? "rejected" : "pending"] ?? ""}>
             {data.verification}

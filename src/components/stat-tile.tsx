@@ -17,14 +17,14 @@ export function StatTile({
 }) {
   const hasValue = value !== null && value !== undefined && value !== 0 && value !== "";
   return (
-    <div className="flex min-h-28 flex-col justify-between gap-3 rounded-xl border bg-card p-4">
-      <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
+    <div className="flex min-h-36 flex-col justify-between gap-3 rounded-3xl bg-card p-5 sm:p-6">
+      <div className="font-medium text-muted-foreground">{label}</div>
       {loading ? (
         <Loader2 className="size-5 animate-spin text-muted-foreground" />
       ) : hasValue ? (
-        <div className="font-display text-3xl font-semibold tabular-nums tracking-tight">{value}</div>
+        <div className="font-display text-5xl font-semibold tabular-nums tracking-tight">{value}</div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-2 max-sm:[&_button]:h-auto max-sm:[&_button]:py-2 max-sm:[&_button]:max-w-full max-sm:[&_button]:whitespace-normal max-sm:[&_button]:px-3 max-sm:[&_button]:text-start">
           <p className="text-sm leading-snug text-foreground">{empty}</p>
           {action}
         </div>

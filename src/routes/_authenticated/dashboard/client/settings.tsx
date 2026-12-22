@@ -44,7 +44,7 @@ function Settings() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><User className="size-5" /></span>Settings</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Settings</h1>
       <Card className="shadow-soft">
         <CardHeader><CardTitle>Profile</CardTitle></CardHeader>
         <CardContent className="space-y-4">

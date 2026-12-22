@@ -38,7 +38,7 @@ function Analytics() {
 
   return (
     <div className="space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><BarChart3 className="size-5" /></span>Analytics</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Analytics</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((s) => <StatTile key={s.k} label={s.k} value={s.v} empty={s.empty} />)}
       </div>

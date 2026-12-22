@@ -65,11 +65,11 @@ function GuestBookingPage() {
     : { icon: XCircle, tone: "text-muted-foreground bg-muted", title: "Request cancelled", text: "This request was cancelled." };
 
   return (
-    <div className="min-h-screen bg-background pb-tabbar md:pb-0">
+    <div className="min-h-screen pb-tabbar md:pb-0 bg-surface">
       <SiteHeader />
       <main className="mx-auto max-w-lg px-4 py-8 sm:py-12">
         {!valid || isError || (!isLoading && !data) ? (
-          <div className="rounded-xl border bg-card p-6 text-center">
+          <div className="rounded-3xl bg-card p-6 text-center">
             <h1 className="font-display text-xl font-semibold">We couldn't find this booking</h1>
             <p className="mt-2 text-sm text-muted-foreground">The link may be incomplete. Check the link you saved, or start a new booking.</p>
             <Button asChild className="mt-5"><Link to="/search">Find a service</Link></Button>
@@ -78,12 +78,12 @@ function GuestBookingPage() {
           <div className="flex justify-center py-20"><Loader2 className="size-6 animate-spin text-muted-foreground" /></div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-xl border bg-card p-6">
+            <div className="rounded-[2.25rem] bg-card p-6 sm:p-9">
               <span className={"grid size-11 place-items-center rounded-full " + state.tone}><state.icon className="size-5" /></span>
-              <h1 className="mt-4 font-display text-2xl font-semibold tracking-tight">{state.title}</h1>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{state.text}</p>
+              <h1 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em]">{state.title}</h1>
+              <p className="mt-1.5 text-lg text-muted-foreground">{state.text}</p>
 
-              <dl className="mt-6 divide-y border-y text-sm">
+              <dl className="mt-6 divide-y border-y">
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Service</dt><dd className="text-right font-medium">{data.service_label ?? "Service request"}</dd></div>
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">With</dt><dd className="text-right font-medium">{data.provider_name ?? "Service provider"}</dd></div>
                 <div className="flex justify-between gap-4 py-3"><dt className="flex items-center gap-1.5 text-muted-foreground"><CalendarClock className="size-4" /> When</dt><dd className="text-right font-medium">{fmtDay(new Date(data.starts_at))}<br />{fmtTime(new Date(data.starts_at))} – {fmtTime(new Date(data.ends_at))}</dd></div>
@@ -97,12 +97,12 @@ function GuestBookingPage() {
             </div>
 
             {data.claimed ? (
-              <div className="rounded-xl border bg-card p-5 text-sm">
+              <div className="rounded-3xl bg-card p-5 text-sm">
                 This booking is saved to an account.
                 <Button asChild size="sm" className="mt-3"><Link to="/dashboard">Open my bookings</Link></Button>
               </div>
             ) : (
-              <div className="rounded-xl border bg-card p-5">
+              <div className="rounded-3xl bg-card p-5">
                 <div className="flex items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full border bg-surface"><UserPlus className="size-4" /></span>
                   <div>

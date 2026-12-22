@@ -41,9 +41,9 @@ function ResetPassword() {
     <div className="flex min-h-screen flex-col bg-background px-4 py-4 sm:px-8">
       <BackHomeBar />
       <div className="flex flex-1 items-center justify-center py-8">
-      <Card className="w-full max-w-md shadow-lifted">
+      <Card className="w-full max-w-md">
         <CardHeader>
-          <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">Choose a new password</h1>
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em]">Choose a new password</h1>
           <CardDescription>Choose a strong password (at least 8 characters).</CardDescription>
         </CardHeader>
         <CardContent>

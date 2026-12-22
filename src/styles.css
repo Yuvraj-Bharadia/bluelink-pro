@@ -6,9 +6,10 @@
 
 /*
  * BlueLink design system.
- * Palette: warm neutral surfaces, 1px hairline borders, near-black ink, BlueLink blue as the single accent.
- * Depth comes from borders, not shadows. Font: Inter, loaded via <link> in src/routes/__root.tsx.
- * All colors in oklch. Semantic tokens only — never hardcode hex in components.
+ * Funnel Display for headings, Funnel Sans for text (loaded in src/routes/__root.tsx).
+ * Navy ink does the work, sky is the brand field, and mango, mint and rose mark things apart.
+ * Shape comes from the logo's rounded links: large soft corners and filled surfaces instead of outlined boxes.
+ * Semantic tokens only. Never hardcode a colour in a component.
  */
 
 @theme inline {
@@ -19,8 +20,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
 
-  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display", "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,116 +58,126 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-sky: var(--sky);
+  --color-mango: var(--mango);
+  --color-mint: var(--mint);
+  --color-rose: var(--rose);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
 
-  --shadow-soft: 0 1px 0 0 oklch(0.2 0.01 80 / 0.03);
-  --shadow-lifted: 0 1px 2px 0 oklch(0.2 0.01 80 / 0.05), 0 12px 28px -18px oklch(0.2 0.01 80 / 0.22);
+  --shadow-soft: 0 0 0 0 transparent;
+  --shadow-lifted: 0 18px 44px -20px oklch(0.25 0.08 262 / 0.36);
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  /* Warm neutral surfaces */
-  --background: oklch(0.985 0.004 85);
-  --surface: oklch(0.968 0.006 85);
-  --foreground: oklch(0.2 0.012 265);
-  --ink: oklch(0.2 0.012 265);
-  --ink-foreground: oklch(0.985 0.004 85);
+  --background: #ffffff;
+  --surface: #f1f6fb;
+  --foreground: #0a1f44;
+  --ink: #0a1f44;
+  --ink-foreground: #ffffff;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.012 265);
+  --card: #ffffff;
+  --card-foreground: #0a1f44;
+  --popover: #ffffff;
+  --popover-foreground: #0a1f44;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.012 265);
+  /* Navy does the work; brand blue is for progress, links on hover and verified marks. */
+  --primary: #0a1f44;
+  --primary-foreground: #ffffff;
+  --primary-soft: #c6e3ff;
+  --primary-deep: #0b5cff;
+  --brand: #0a4fdb;
+  --brand-foreground: #ffffff;
 
-  /* BlueLink blue: the one accent */
-  --primary: oklch(0.52 0.19 260);
-  --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.955 0.022 258);
-  --primary-deep: oklch(0.42 0.17 262);
+  --sky: #c6e3ff;
+  --mango: #ffc866;
+  --mint: #c9ebd8;
+  --rose: #ffd6cc;
 
-  --secondary: oklch(0.962 0.006 85);
-  --secondary-foreground: oklch(0.26 0.012 265);
+  --secondary: #e4eef8;
+  --secondary-foreground: #0a1f44;
+  --muted: #e9f0f8;
+  --muted-foreground: #40516f;
+  --accent: #e4eef8;
+  --accent-foreground: #0a1f44;
 
-  --muted: oklch(0.962 0.006 85);
-  --muted-foreground: oklch(0.48 0.012 265);
+  --destructive: #c4321c;
+  --destructive-foreground: #ffffff;
+  --success: #0f7a4d;
+  --success-foreground: #ffffff;
+  --warning: #f0a11f;
+  --warning-foreground: #4a2c00;
 
-  --accent: oklch(0.955 0.007 85);
-  --accent-foreground: oklch(0.2 0.012 265);
+  --border: #dce7f2;
+  --input: #c3d2e3;
+  --ring: #0b5cff;
 
-  --destructive: oklch(0.56 0.21 27);
-  --destructive-foreground: oklch(0.99 0.002 85);
-
-  --success: oklch(0.56 0.13 158);
-  --success-foreground: oklch(0.99 0.002 85);
-
-  --warning: oklch(0.76 0.15 75);
-  --warning-foreground: oklch(0.24 0.03 70);
-
-  --border: oklch(0.912 0.007 85);
-  --input: oklch(0.87 0.008 85);
-  --ring: oklch(0.52 0.19 260);
-
-  --sidebar: oklch(0.975 0.005 85);
-  --sidebar-foreground: oklch(0.2 0.012 265);
-  --sidebar-primary: oklch(0.52 0.19 260);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.945 0.008 85);
-  --sidebar-accent-foreground: oklch(0.2 0.012 265);
-  --sidebar-border: oklch(0.912 0.007 85);
-  --sidebar-ring: oklch(0.52 0.19 260);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a1f44;
+  --sidebar-primary: #0a1f44;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #c6e3ff;
+  --sidebar-accent-foreground: #0a1f44;
+  --sidebar-border: #dce7f2;
+  --sidebar-ring: #0b5cff;
 }
 
 .dark {
-  --background: oklch(0.17 0.008 265);
-  --surface: oklch(0.21 0.01 265);
-  --foreground: oklch(0.97 0.004 85);
-  --ink: oklch(0.97 0.004 85);
-  --ink-foreground: oklch(0.17 0.008 265);
+  color-scheme: dark;
+  --background: #081429;
+  --surface: #0d1c38;
+  --foreground: #eaf2fc;
+  --ink: #eaf2fc;
+  --ink-foreground: #081429;
 
-  --card: oklch(0.205 0.01 265);
-  --card-foreground: oklch(0.97 0.005 250);
+  --card: #12244a;
+  --card-foreground: #eaf2fc;
+  --popover: #15294f;
+  --popover-foreground: #eaf2fc;
 
-  --popover: oklch(0.205 0.01 265);
-  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: #c6e3ff;
+  --primary-foreground: #081429;
+  --primary-soft: #1d3f78;
+  --primary-deep: #ffffff;
+  --brand: #8fc3ff;
+  --brand-foreground: #081429;
 
-  --primary: oklch(0.72 0.16 258);
-  --primary-foreground: oklch(0.15 0.03 260);
-  --primary-soft: oklch(0.28 0.08 258);
-  --primary-deep: oklch(0.62 0.18 262);
+  --sky: #17386d;
+  --mango: #6b4710;
+  --mint: #1c4d3a;
+  --rose: #5e2f2b;
 
-  --secondary: oklch(0.245 0.012 265);
-  --secondary-foreground: oklch(0.97 0.005 250);
+  --secondary: #1a3059;
+  --secondary-foreground: #eaf2fc;
+  --muted: #182c53;
+  --muted-foreground: #b3c4de;
+  --accent: #1a3059;
+  --accent-foreground: #eaf2fc;
 
-  --muted: oklch(0.245 0.012 265);
-  --muted-foreground: oklch(0.72 0.02 258);
+  --destructive: #ff8a75;
+  --destructive-foreground: #2a0802;
+  --success: #6fd6a5;
+  --success-foreground: #062418;
+  --warning: #ffc866;
+  --warning-foreground: #ffe3b0;
 
-  --accent: oklch(0.275 0.014 265);
-  --accent-foreground: oklch(0.97 0.005 250);
+  --border: #24406f;
+  --input: #35507f;
+  --ring: #8fc3ff;
 
-  --destructive: oklch(0.65 0.22 22);
-  --destructive-foreground: oklch(0.15 0.03 260);
-
-  --success: oklch(0.72 0.15 152);
-  --success-foreground: oklch(0.15 0.03 260);
-
-  --warning: oklch(0.80 0.16 75);
-  --warning-foreground: oklch(0.15 0.03 260);
-
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.72 0.16 258);
-
-  --sidebar: oklch(0.19 0.009 265);
-  --sidebar-foreground: oklch(0.97 0.005 250);
-  --sidebar-primary: oklch(0.72 0.16 258);
-  --sidebar-primary-foreground: oklch(0.15 0.03 260);
-  --sidebar-accent: oklch(0.26 0.012 265);
-  --sidebar-accent-foreground: oklch(0.97 0.005 250);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.72 0.16 258);
+  --sidebar: #0d1c38;
+  --sidebar-foreground: #eaf2fc;
+  --sidebar-primary: #c6e3ff;
+  --sidebar-primary-foreground: #081429;
+  --sidebar-accent: #1d3f78;
+  --sidebar-accent-foreground: #eaf2fc;
+  --sidebar-border: #213863;
+  --sidebar-ring: #8fc3ff;
 }
 
 @layer base {
@@ -184,7 +195,16 @@
   }
   h1, h2, h3, h4, h5, h6, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.022em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+  ::selection { background-color: var(--color-mango); color: #0a1f44; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   }
 }
 

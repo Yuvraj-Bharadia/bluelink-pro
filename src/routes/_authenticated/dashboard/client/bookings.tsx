@@ -24,7 +24,7 @@ const STATUS_COLOR: Record<string, string> = {
   worker_on_the_way: "bg-primary/15 text-primary",
   arrived: "bg-primary/15 text-primary",
   in_progress: "bg-primary/15 text-primary",
-  completed: "bg-success/15 text-success-foreground",
+  completed: "bg-success/15 text-success",
   rejected: "bg-destructive/15 text-destructive",
   cancelled: "bg-muted text-muted-foreground",
   refunded: "bg-muted text-muted-foreground",
@@ -75,8 +75,8 @@ function ClientBookings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Calendar className="size-5" /></span>My bookings</h1>
-      <section data-tour="bk-requests" className="space-y-3"><h2 className="text-xl font-semibold">Service requests</h2>{requestsLoading ? <Loader2 className="size-5 animate-spin" /> : requests?.filter(r => !r.booking_id).length ? requests.filter(r => !r.booking_id).map(r => <Card key={r.id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-5"><div><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{r.service_label ?? 'Service request'}</p><Badge variant="outline">{r.status === 'pending' ? 'Awaiting approval' : r.status}</Badge></div><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()} – {new Date(r.ends_at).toLocaleTimeString()}</p><p className="text-sm">{r.location_text}</p></div><div className="flex gap-2"><Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: r.worker_id }}>View provider</Link></Button>{r.status === 'pending' && <Button size="sm" variant="ghost" onClick={() => cancelRequest(r.id)}>Cancel request</Button>}</div></CardContent></Card>) : <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">Nothing waiting for approval. Requests you send appear here until the service provider confirms.</p>}</section>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">My bookings</h1>
+      <section data-tour="bk-requests" className="space-y-3"><h2 className="text-xl font-semibold">Service requests</h2>{requestsLoading ? <Loader2 className="size-5 animate-spin" /> : requests?.filter(r => !r.booking_id).length ? requests.filter(r => !r.booking_id).map(r => <Card key={r.id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-5"><div><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{r.service_label ?? 'Service request'}</p><Badge variant="outline">{r.status === 'pending' ? 'Awaiting approval' : r.status}</Badge></div><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()} – {new Date(r.ends_at).toLocaleTimeString()}</p><p className="text-sm">{r.location_text}</p></div><div className="flex gap-2"><Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: r.worker_id }}>View provider</Link></Button>{r.status === 'pending' && <Button size="sm" variant="ghost" onClick={() => cancelRequest(r.id)}>Cancel request</Button>}</div></CardContent></Card>) : <p className="rounded-3xl bg-card p-4 text-sm text-muted-foreground">Nothing waiting for approval. Requests you send appear here until the service provider confirms.</p>}</section>
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (
@@ -85,17 +85,17 @@ function ClientBookings() {
         <div className="space-y-3">
           {data.map((b) => (
             <Card key={b.id} className="shadow-soft">
-              <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
-                <div className="min-w-0 flex-1">
+              <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0 sm:flex-1">
                   <div className="flex items-center gap-2">
                     <div className="font-display font-semibold">{b.worker?.full_name ?? "Service provider"}</div>
                     <Badge className={STATUS_COLOR[b.status] ?? ""}>{b.status.replaceAll("_", " ")}</Badge>
                   </div>
-                  <div className="mt-1 text-sm text-muted-foreground">{new Date(b.scheduled_start).toLocaleString()} · {b.notes?.slice(0, 80) ?? ""}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">{new Date(b.scheduled_start).toLocaleString()}{b.notes ? ` · ${b.notes.slice(0, 80)}` : ""}</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="text-right">
-                    <div className="text-xs uppercase text-muted-foreground">Est.</div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="w-full whitespace-nowrap sm:me-2 sm:w-auto sm:text-right">
+                    <div className="text-xs text-muted-foreground">Estimate</div>
                     <div className="font-semibold">{b.price_estimate ? `AED ${Number(b.price_estimate).toFixed(2)}` : "To be agreed"}</div>
                   </div>
                   <Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: b.worker_id }}>View</Link></Button>

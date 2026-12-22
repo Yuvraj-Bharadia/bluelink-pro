@@ -34,8 +34,8 @@ function BookPage() {
     <div className="min-h-screen pb-tabbar md:pb-0">
       <SiteHeader />
       <main className="mx-auto max-w-lg space-y-5 px-4 py-10">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Book {data?.name ?? "a service"}</h1>
-        <p className="text-muted-foreground">Three short steps: the service, a date and time, then your contact details. No account needed.</p>
+        <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.035em]">Book {data?.name ?? "a service"}</h1>
+        <p className="text-xl text-muted-foreground">Three short steps: the service, a date and time, then your contact details. No account needed.</p>
         {isLoading ? <Loader2 className="size-6 animate-spin text-muted-foreground" />
           : error ? <p role="alert">We couldn't load this service provider.</p>
           : data && <BookingRequestDialog workerId={workerId} workerName={data.name} services={data.services} trigger={<Button size="lg" className="w-full sm:w-auto">Start booking</Button>} />}

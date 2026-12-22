@@ -5,21 +5,21 @@ import logoMark from "@/assets/bluelink-logo.png";
 const CONTACT = "yuvrajbharadia0@gmail.com";
 
 export function SiteFooter() {
-  const head = "mb-3 text-xs font-semibold uppercase tracking-wider text-foreground";
-  const a = "block py-2 text-sm text-muted-foreground sm:py-1 transition-colors hover:text-foreground";
+  const head = "mb-2 font-display text-xl font-semibold";
+  const a = "block py-2 opacity-85 transition-opacity hover:underline hover:opacity-100 sm:py-1.5";
   return (
-    <footer className="border-t bg-surface pb-tabbar md:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="bg-[#0a1f44] pb-tabbar text-[#eaf2fc] md:pb-0 dark:bg-[#050d1c]">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Link to="/" className="flex items-center gap-2">
               <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8" loading="lazy" />
-              <span className="font-display text-lg font-semibold">BlueLink</span>
+              <span className="font-display text-3xl font-semibold tracking-tight">BlueLink</span>
             </Link>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+            <p className="mt-3 max-w-xs text-lg">
               Fair, direct access to companies and independent service providers across the UAE.
             </p>
-            <a href={`mailto:${CONTACT}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+            <a href={`mailto:${CONTACT}`} className="mt-4 inline-flex items-center gap-2 font-semibold underline decoration-2 underline-offset-4">
               <Mail className="size-4" /> Contact us
             </a>
           </div>
@@ -47,7 +47,7 @@ export function SiteFooter() {
             <a href={`mailto:${CONTACT}?subject=Report%20an%20issue`} className={a}>Report an issue</a>
           </div>
         </div>
-        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-6 sm:flex-row">
           <div>© {new Date().getFullYear()} BlueLink. All rights reserved.</div>
           <div>Made in the UAE for fair, dignified work.</div>
         </div>

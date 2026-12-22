@@ -29,41 +29,40 @@ const STEPS = [
 
 function ReferralsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
+    <div className="min-h-screen bg-background text-[17px]">
+      <SiteHeader tone="sky" />
 
-      <section className="mx-auto max-w-7xl px-4 pb-12 pt-16 sm:px-6 lg:px-8">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-          <Gift className="size-3.5" /> Service provider referral programme
-        </span>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      <div className="mb-16 bg-sky">
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 lg:px-8">
+        <h1 className="max-w-4xl font-display text-[clamp(2.9rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
           Bring a friend to BlueLink. Win AED 500.
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-xl leading-snug">
           Every service provider on BlueLink has their own referral link. Each service provider who joins through it gives
           you a free ticket in our AED 500 raffle draw — and gives them one too.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild size="lg" className="rounded-xl">
+          <Button asChild size="lg" >
             <Link to="/dashboard/worker/referrals">Get my referral link</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-xl">
+          <Button asChild size="lg" variant="secondary">
             <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }}>Join as a service provider</Link>
           </Button>
         </div>
       </section>
+      </div>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <Card key={s.t} className="shadow-soft">
-              <CardContent className="p-6">
+              <CardContent className="p-7">
                 <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><s.icon className="size-5" /></div>
+                  <s.icon className="size-8" strokeWidth={1.75} />
                   <span className="text-sm font-semibold text-muted-foreground">Step {i + 1}</span>
                 </div>
                 <h2 className="mt-4 font-display text-lg font-semibold">{s.t}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+                <p className="mt-2 text-muted-foreground">{s.d}</p>
               </CardContent>
             </Card>
           ))}
@@ -71,12 +70,12 @@ function ReferralsPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border bg-card p-8 shadow-lifted">
+        <div className="rounded-[2.25rem] bg-mango p-8 sm:p-10">
           <div className="flex items-center gap-3">
-            <Trophy className="size-6 text-primary" />
-            <h2 className="font-display text-2xl font-bold">The AED 500 raffle draw</h2>
+            <Trophy className="size-6 " />
+            <h2 className="font-display text-2xl font-semibold">The AED 500 raffle draw</h2>
           </div>
-          <ul className="mt-4 space-y-2 text-muted-foreground">
+          <ul className="mt-4 space-y-2 ">
             <li>• One winner receives the AED 500 raffle prize.</li>
             <li>• Unlimited entries — every service provider you refer is another ticket.</li>
             <li>• Referred service providers get one entry too, just for joining.</li>

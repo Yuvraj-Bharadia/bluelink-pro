@@ -45,44 +45,43 @@ const TRACKS = [
 
 function B2BPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
+    <div className="min-h-screen bg-background text-[17px]">
+      <SiteHeader tone="sky" />
 
-      <section className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-          <Sparkles className="size-3.5" /> B2B & partnerships
-        </span>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      <div className="mb-16 bg-sky">
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 lg:px-8">
+        <h1 className="max-w-4xl font-display text-[clamp(2.9rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
           Join us in making work fair.
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-xl leading-snug">
           BlueLink removes the middlemen between UAE service providers and the people who need them. Whether
           you hire at scale, run a community programme, or want to invest in the cause — there's a
           way in.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild size="lg" className="rounded-xl">
+          <Button asChild size="lg" >
             <a href={`mailto:${CONTACT_EMAIL}?subject=BlueLink%20partnership`}>
               <Mail className="me-2 size-4" /> Reach out to us
             </a>
           </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-xl">
+          <Button asChild size="lg" variant="secondary">
             <Link to="/about">Our mission</Link>
           </Button>
         </div>
       </section>
+      </div>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           {TRACKS.map((t) => (
             <Card key={t.t} className="shadow-soft">
               <CardContent className="p-7">
-                <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><t.icon className="size-5" /></div>
-                <h2 className="mt-4 font-display text-xl font-bold">{t.t}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{t.d}</p>
-                <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <t.icon className="size-8" strokeWidth={1.75} />
+                <h2 className="mt-4 font-display text-xl font-semibold">{t.t}</h2>
+                <p className="mt-2 text-muted-foreground">{t.d}</p>
+                <ul className="mt-4 space-y-2 text-muted-foreground">
                   {t.points.map((p) => (
-                    <li key={p} className="flex gap-2"><span className="text-primary">•</span> {p}</li>
+                    <li key={p} className="flex gap-2"><span aria-hidden>•</span> {p}</li>
                   ))}
                 </ul>
               </CardContent>
@@ -92,29 +91,29 @@ function B2BPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="grid gap-4 rounded-3xl border bg-card p-8 shadow-soft sm:grid-cols-3">
+        <div className="grid gap-4 rounded-[2.25rem] bg-mango p-8 sm:p-10 sm:grid-cols-3">
           {[
             { i: Users, k: "Verified workforce", v: "Identity and trade checks on every service provider" },
             { i: HeartHandshake, k: "Zero provider fees", v: "Service providers never pay to find a job" },
             { i: TrendingUp, k: "Transparent pricing", v: "Hourly rates set by service providers, visible upfront" },
           ].map((s) => (
             <div key={s.k}>
-              <s.i className="size-5 text-primary" />
+              <s.i className="size-5 " />
               <div className="mt-3 font-display text-lg font-semibold">{s.k}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{s.v}</div>
+              <div className="mt-1 text-muted-foreground">{s.v}</div>
             </div>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-24 text-center sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl font-bold">Let's talk</h2>
+        <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Let's talk</h2>
         <p className="mt-3 text-muted-foreground">
           Tell us who you are and what you're looking for. We reply to every serious enquiry.
         </p>
         <a
           href={`mailto:${CONTACT_EMAIL}?subject=BlueLink%20partnership`}
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-4 text-lg font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
         >
           <Mail className="size-4" /> {CONTACT_EMAIL}
         </a>

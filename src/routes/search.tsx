@@ -9,8 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { EmptyState } from "@/components/empty-state";
 import { AiSearch } from "@/components/ai-search";
 import { ResponsiveSheet } from "@/components/responsive-sheet";
-import { ProviderTypeBadge } from "@/components/provider-type-badge";
-import { Avatar } from "@/components/home-avatar";
+import { ProviderCard, RatingText } from "@/components/provider-card";
 import { Search as SearchIcon, MapPin, Star, Crosshair, X, Map as MapIcon, List, SlidersHorizontal, BadgeCheck } from "lucide-react";
 import { WorkersMap, type MapWorker } from "@/components/workers-map";
 import { Button } from "@/components/ui/button";
@@ -220,14 +219,15 @@ function SearchPage() {
 
   return (
     <div className="min-h-screen bg-background pb-tabbar md:pb-0">
-      <SiteHeader />
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Find a service</h1>
-          <p className="mt-2 text-muted-foreground">Describe the job, or browse services below. Companies and independent service providers across the UAE.</p>
-          <AiSearch className="mt-5" tour="search-box" />
+      <SiteHeader tone="sky" />
+      <div className="bg-sky pb-8">
+        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+          <h1 className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">Find a service</h1>
+          <p className="mt-3 max-w-2xl text-lg">Describe the job, or browse services below. Companies and independent service providers across the UAE.</p>
+          <AiSearch className="relative z-10 mt-6" tour="search-box" />
         </div>
-
+      </div>
+      <div className="mx-auto max-w-7xl px-4 pb-20 pt-2 text-[17px] sm:px-6 lg:px-8">
         <div data-tour="search-filters" className="mt-8">
           <div className="scroll-row -mx-4 gap-2 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:px-0" aria-label="Services">
             <Chip active={!category} onClick={() => setParam({ category: undefined })}>All services</Chip>
@@ -250,13 +250,13 @@ function SearchPage() {
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+          <div className="mt-5 flex flex-wrap items-start gap-2">
             {/* Phones: one Filters button opening a bottom sheet. */}
             <Button variant="outline" size="sm" className="md:hidden" onClick={() => setFiltersOpen(true)}>
               <SlidersHorizontal className="size-4" /> Filters{activeFilters > 0 ? ` · ${activeFilters}` : ""}
             </Button>
             {/* Larger screens: the same filters inline. */}
-            <div className="hidden flex-wrap items-center gap-2 md:flex">
+            <div className="hidden min-w-0 flex-1 flex-wrap items-center gap-2 md:flex">
               <Chip active={!providerType} onClick={() => setParam({ type: undefined })}>Any provider</Chip>
               {PROVIDER_TYPES.map((t) => (
                 <Chip key={t.value} active={providerType === t.value} onClick={() => setParam({ type: t.value })}>{t.short === "Company" ? "Companies" : "Independent freelancers"}</Chip>
@@ -270,7 +270,7 @@ function SearchPage() {
               {loc && <Chip active={false} onClick={clearLocation}><X className="size-3.5" /> Clear area</Chip>}
               <div className="w-44">
                 <Select value={sort === "distance" && !loc ? "rating" : sort} onValueChange={(v) => setParam({ sort: v as SearchParams["sort"] })}>
-                  <SelectTrigger className="h-9 rounded-full text-sm sm:h-9" aria-label="Sort by"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="h-11 text-[15px] font-medium" aria-label="Sort by"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {SORTS.filter((s) => s.value !== "distance" || loc).map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
                   </SelectContent>
@@ -280,12 +280,12 @@ function SearchPage() {
             {q && (
               <Chip active onClick={() => setParam({ q: "" })}><X className="size-3.5" /> “{q.length > 28 ? q.slice(0, 28) + "…" : q}”</Chip>
             )}
-            <div className="ms-auto flex overflow-hidden rounded-full border bg-card" role="group" aria-label="View">
+            <div className="ms-auto flex rounded-2xl bg-surface p-1" role="group" aria-label="View">
               <button
                 type="button"
                 aria-pressed={view === "list"}
                 onClick={() => setView("list")}
-                className={"flex min-h-11 items-center gap-1.5 px-4 text-sm font-medium transition-colors sm:min-h-9 " + (view === "list" ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={"flex min-h-10 items-center gap-1.5 rounded-xl px-4 text-[15px] font-semibold transition-colors " + (view === "list" ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground")}
               >
                 <List className="size-4" /> List
               </button>
@@ -293,7 +293,7 @@ function SearchPage() {
                 type="button"
                 aria-pressed={view === "map"}
                 onClick={() => setView("map")}
-                className={"flex min-h-11 items-center gap-1.5 px-4 text-sm font-medium transition-colors sm:min-h-9 " + (view === "map" ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={"flex min-h-10 items-center gap-1.5 rounded-xl px-4 text-[15px] font-semibold transition-colors " + (view === "map" ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground")}
               >
                 <MapIcon className="size-4" /> Map
               </button>
@@ -325,15 +325,15 @@ function SearchPage() {
                     workers={mapWorkers}
                     center={loc}
                     showRadius
-                    className="h-[60dvh] w-full overflow-hidden rounded-xl border md:h-[520px]"
+                    className="h-[60dvh] w-full overflow-hidden rounded-[2rem] md:h-[520px]"
                     onSelect={(id) => setSelectedId(id)}
                   />
                   {selected && (
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-surface p-5">
                       <div>
                         <div className="font-semibold">{selected.company_name || selected.full_name || "Service provider"}</div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                          <Rating avg={selected.rating_avg} count={selected.rating_count} />
+                          <RatingText avg={selected.rating_avg} count={selected.rating_count} />
                           <span className="flex items-center gap-1"><MapPin className="size-3" />{selected.area_name}{selected.distance_km !== null ? ` · ${formatKm(selected.distance_km)}` : ""}</span>
                           {selected.hourly_rate && <span>AED {selected.hourly_rate}/hr</span>}
                         </div>
@@ -349,22 +349,8 @@ function SearchPage() {
           )}
 
           {view === "map" ? null : isLoading ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="animate-pulse rounded-xl border bg-card p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="size-12 rounded-full bg-muted" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-4 w-1/2 rounded bg-muted" />
-                      <div className="h-3 w-1/3 rounded bg-muted" />
-                    </div>
-                  </div>
-                  <div className="mt-4 space-y-2">
-                    <div className="h-3 w-full rounded bg-muted" />
-                    <div className="h-3 w-4/5 rounded bg-muted" />
-                  </div>
-                </div>
-              ))}
+            <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
+              {Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-[2.5rem] bg-surface" />)}
             </div>
           ) : isError ? (
             <EmptyState
@@ -385,44 +371,15 @@ function SearchPage() {
               <Button variant="outline" onClick={() => navigate({ search: { q: "", sort: "rating", verified: false } })}>Clear all filters</Button>
             </EmptyState>
           ) : (
-            <div data-tour="search-results" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-tour="search-results" className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {workers.map((w) => (
-                <Link
-                  key={w.user_id}
-                  to="/worker/$id"
-                  params={{ id: w.user_id }}
-                  className="group flex flex-col rounded-xl border bg-card p-4 transition-colors hover:border-foreground/30"
-                >
-                  <div className="flex items-start gap-3">
-                    <Avatar name={w.full_name ?? "Service provider"} url={w.avatar_url} size="size-12" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate font-semibold">{w.company_name || w.full_name || "Service provider"}</span>
-                        {w.verification_status === "verified" && <BadgeCheck className="size-4 shrink-0 text-primary" aria-label="Verified" />}
-                      </div>
-                      <div className="mt-0.5 text-xs text-muted-foreground"><Rating avg={w.rating_avg} count={w.rating_count} /></div>
-                      <ProviderTypeBadge type={w.provider_type} className="mt-2" />
-                    </div>
-                  </div>
-                  <p className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {w.bio?.trim() || "Message this service provider to ask what they can do for you."}
-                  </p>
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t pt-3 text-sm">
-                    <span className="flex min-w-0 items-center gap-1 text-muted-foreground">
-                      <MapPin className="size-3.5 shrink-0" />
-                      <span className="truncate">{w.area_name ? (w.distance_km !== null ? `${w.area_name} · ${formatKm(w.distance_km)}` : w.area_name) : "UAE"}</span>
-                    </span>
-                    {w.hourly_rate
-                      ? <span className="shrink-0 font-semibold">AED {w.hourly_rate}<span className="font-normal text-muted-foreground">/hr</span></span>
-                      : <span className="shrink-0 text-muted-foreground">Price on request</span>}
-                  </div>
-                </Link>
+                <ProviderCard key={w.user_id} provider={{ ...w, place: w.area_name ? (w.distance_km !== null ? `${w.area_name}, ${formatKm(w.distance_km)}` : w.area_name) : "UAE" }} />
               ))}
             </div>
           )}
           {hasNextPage && !isLoading && view === "list" && (
-            <div className="mt-6 flex justify-center">
-              <Button variant="outline" onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
+            <div className="mt-12 flex justify-center">
+              <Button size="lg" variant="outline" onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
                 {isFetchingNextPage ? "Loading…" : "Show more service providers"}
               </Button>
             </div>
@@ -434,20 +391,10 @@ function SearchPage() {
   );
 }
 
-function Rating({ avg, count }: { avg: number | null; count: number | null }) {
-  // New providers have no reviews: say so instead of showing "0.0 · 0 reviews".
-  if (!count) return <span>New on BlueLink</span>;
-  return (
-    <span className="inline-flex items-center gap-1">
-      <Star className="size-3 fill-warning text-warning" /> {Number(avg ?? 0).toFixed(1)} · {count} review{count === 1 ? "" : "s"}
-    </span>
-  );
-}
-
 function AreaSelect({ value, onChange, compact = false }: { value: string | undefined; onChange: (slug: string) => void; compact?: boolean }) {
   return (
     <Select value={findArea(value)?.slug ?? ""} onValueChange={onChange}>
-      <SelectTrigger className={compact ? "h-9 rounded-full text-sm sm:h-9" : ""} aria-label="Area"><SelectValue placeholder="Any area" /></SelectTrigger>
+      <SelectTrigger className={compact ? "h-11 text-[15px] font-medium" : ""} aria-label="Area"><SelectValue placeholder="Any area" /></SelectTrigger>
       <SelectContent className="max-h-72">
         {EMIRATES.map((e) => (
           <SelectGroup key={e}>
@@ -467,10 +414,8 @@ function Chip({ active, subtle = false, onClick, children }: { active: boolean; 
       aria-pressed={active}
       onClick={onClick}
       className={
-        "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-9 " +
-        (active
-          ? subtle ? "border-primary bg-primary-soft text-primary" : "border-ink bg-ink text-ink-foreground"
-          : "bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground")
+        "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl px-4 text-[15px] font-medium transition-colors " +
+        (active ? (subtle ? "bg-sky text-foreground" : "bg-ink text-ink-foreground") : "bg-surface hover:bg-sky")
       }
     >
       {children}

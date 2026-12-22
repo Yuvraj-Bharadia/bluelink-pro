@@ -54,12 +54,12 @@ function WorkerOverview() {
 
   return <div className="space-y-8">
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <div><h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Good day, {name}</h1><p className="mt-1 text-muted-foreground">Here's what's happening with your services.</p></div>
+      <div><h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Good day, {name}</h1><p className="mt-1 text-muted-foreground">Here's what's happening with your services.</p></div>
       <div className="flex flex-wrap gap-2">{share}<Button asChild variant="outline" size="sm"><Link to="/dashboard/worker/profile">Edit service profile</Link></Button></div>
     </div>
     {error && <p role="alert" className="text-destructive">We couldn't load your jobs. Please try again.</p>}
 
-    <div data-tour="ov-stats" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-tour="ov-stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <StatTile label="Requests to answer" value={data?.requests.length} loading={isLoading} empty="You're all caught up. New requests appear here the moment a client books." />
       <StatTile label="Scheduled jobs" value={upcoming.length} loading={isLoading} empty="Your calendar is open. Share your service link to fill it." action={share} />
       <StatTile label="Completed jobs" value={completed} loading={isLoading} empty="Your storefront is ready. Complete your first booking to start building your reputation." />
@@ -67,7 +67,7 @@ function WorkerOverview() {
     </div>
 
     {todo.length > 0 && (
-      <section className="rounded-xl border bg-card p-5">
+      <section className="rounded-3xl bg-card p-5">
         <h2 className="font-semibold">Finish setting up to get booked</h2>
         <p className="mt-1 text-sm text-muted-foreground">{todo.length === 1 ? "One step left." : `${todo.length} quick steps left.`} Complete profiles get chosen more often.</p>
         <ul className="mt-3 divide-y border-t">
@@ -80,14 +80,14 @@ function WorkerOverview() {
 
     <section className="space-y-3">
       <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 text-lg font-semibold"><Briefcase className="size-5" />Requests to answer</h2><Button asChild variant="ghost" size="sm"><Link to="/dashboard/worker/requests">View all</Link></Button></div>
-      {data?.requests.length ? <div className="divide-y rounded-xl border bg-card">{data.requests.slice(0, 5).map(r => <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div className="min-w-0"><p className="font-medium">{r.service_label ?? 'Service request'}</p><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()}</p>{r.message && <p className="mt-1 line-clamp-2 text-sm">{r.message}</p>}</div><Button asChild size="sm"><Link to="/dashboard/worker/requests">Review</Link></Button></div>)}</div>
-        : <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">Nothing waiting for you. When a client books, you'll get a notification and see it here.</p>}
+      {data?.requests.length ? <div className="divide-y rounded-3xl bg-card">{data.requests.slice(0, 5).map(r => <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div className="min-w-0"><p className="font-medium">{r.service_label ?? 'Service request'}</p><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()}</p>{r.message && <p className="mt-1 line-clamp-2 text-sm">{r.message}</p>}</div><Button asChild size="sm"><Link to="/dashboard/worker/requests">Review</Link></Button></div>)}</div>
+        : <p className="rounded-3xl bg-card p-4 text-sm text-muted-foreground">Nothing waiting for you. When a client books, you'll get a notification and see it here.</p>}
     </section>
 
     <section className="space-y-3">
       <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 text-lg font-semibold"><CalendarDays className="size-5" />Upcoming jobs</h2><Button asChild variant="ghost" size="sm"><Link to="/dashboard/worker/calendar">Open calendar</Link></Button></div>
-      {upcoming.length ? <div className="divide-y rounded-xl border bg-card">{upcoming.slice(0, 5).map(j => <div key={j.id} className="flex items-center justify-between gap-3 p-4"><p className="text-sm font-medium">{new Date(j.scheduled_start).toLocaleString()}</p><Button asChild size="sm" variant="outline"><Link to="/dashboard/worker/jobs">Manage job</Link></Button></div>)}</div>
-        : <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">Confirmed bookings appear here and in your calendar.</p>}
+      {upcoming.length ? <div className="divide-y rounded-3xl bg-card">{upcoming.slice(0, 5).map(j => <div key={j.id} className="flex items-center justify-between gap-3 p-4"><p className="text-sm font-medium">{new Date(j.scheduled_start).toLocaleString()}</p><Button asChild size="sm" variant="outline"><Link to="/dashboard/worker/jobs">Manage job</Link></Button></div>)}</div>
+        : <p className="rounded-3xl bg-card p-4 text-sm text-muted-foreground">Confirmed bookings appear here and in your calendar.</p>}
       <Button asChild variant="outline" size="sm"><Link to="/dashboard/worker/jobs"><CheckCircle className="size-4" />Active and completed jobs</Link></Button>
     </section>
   </div>;

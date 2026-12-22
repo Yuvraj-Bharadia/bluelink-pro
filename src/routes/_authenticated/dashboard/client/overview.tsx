@@ -38,29 +38,29 @@ function ClientOverview() {
   return <div className="space-y-8">
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back, {user?.user_metadata?.["full_name"] ?? 'there'}</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Welcome back, {user?.user_metadata?.["full_name"] ?? 'there'}</h1>
         {rating?.rating != null && <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground"><Star className="size-4 fill-warning text-warning" /> Your client rating: {rating.label}</p>}
       </div>
       <Button asChild data-tour="cl-find"><Link to="/search"><Search className="size-4" />Find a service</Link></Button>
     </div>
     {error && <p role="alert" className="text-destructive">We couldn't load your bookings. Please try again.</p>}
 
-    <div data-tour="cl-stats" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-tour="cl-stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <StatTile label="Waiting for approval" value={data?.requests} loading={isLoading} empty="Nothing waiting. Requests you send appear here until the service provider confirms." />
       <StatTile label="Upcoming bookings" value={upcoming.length} loading={isLoading} empty="No bookings yet. Tell us what you need help with today and get matched in seconds." action={find} />
       <StatTile label="Completed bookings" value={completed} loading={isLoading} empty="After your first job is done, you can review it and rebook in a tap." />
       <StatTile label="Saved services" value={data?.favorites} loading={isLoading} empty="Tap the heart on any service provider to keep them here for next time." />
     </div>
 
-    <section data-tour="cl-request" className="space-y-3 rounded-xl border bg-card p-5">
-      <h2 className="text-lg font-semibold">What do you need help with today?</h2>
+    <section data-tour="cl-request" className="space-y-4 rounded-[2.25rem] bg-sky p-5 sm:p-7">
+      <h2 className="font-display text-2xl font-semibold tracking-tight">What do you need help with today?</h2>
       <AiSearch tour="cl-ai" />
     </section>
 
     <section className="space-y-3">
-      <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Upcoming bookings</h2><Button asChild variant="ghost" size="sm"><Link to="/dashboard/client/bookings"><Calendar className="size-4" />View all</Link></Button></div>
-      {upcoming.length ? <div className="divide-y rounded-xl border bg-card">{upcoming.slice(0, 5).map(b => <div key={b.id} className="flex flex-wrap justify-between gap-3 p-4"><div className="min-w-0"><p className="font-medium">{new Date(b.scheduled_start).toLocaleString()}</p>{b.notes && <p className="line-clamp-2 text-sm text-muted-foreground">{b.notes}</p>}</div><p className="text-sm capitalize">{b.status.replaceAll('_', ' ')}</p></div>)}</div>
-        : <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">Your next booking will show up here with its date, time and status.</p>}
+      <div className="flex items-center justify-between"><h2 className="font-display text-2xl font-semibold tracking-tight">Upcoming bookings</h2><Button asChild variant="ghost" size="sm"><Link to="/dashboard/client/bookings"><Calendar className="size-4" />View all</Link></Button></div>
+      {upcoming.length ? <div className="divide-y rounded-3xl bg-card">{upcoming.slice(0, 5).map(b => <div key={b.id} className="flex flex-wrap justify-between gap-3 p-4"><div className="min-w-0"><p className="font-medium">{new Date(b.scheduled_start).toLocaleString()}</p>{b.notes && <p className="line-clamp-2 text-sm text-muted-foreground">{b.notes}</p>}</div><p className="text-sm capitalize">{b.status.replaceAll('_', ' ')}</p></div>)}</div>
+        : <p className="rounded-3xl bg-card p-4 text-sm text-muted-foreground">Your next booking will show up here with its date, time and status.</p>}
     </section>
   </div>;
 }

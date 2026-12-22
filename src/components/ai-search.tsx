@@ -5,13 +5,16 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { suggestServices, transcribeSpokenNeed } from "@/lib/ai-search.functions";
 import { AI_QUERY_MAX, type ServiceSuggestion } from "@/lib/ai-search";
-import { findArea } from "@/lib/uae-areas";
+import { matchServices } from "@/lib/service-match";
+import { UAE_AREAS, findArea } from "@/lib/uae-areas";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { providerTypeLabel } from "@/lib/provider-type";
 import { VOICE_MAX_SECONDS, VOICE_SILENCE_PEAK, languageName, recordingToWav, voiceClipError, watchLevel } from "@/lib/voice-input";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Languages, Loader2, MapPin, Mic, Sparkles, Square } from "lucide-react";
+import { ArrowRight, Languages, Loader2, MapPin, Mic, Square } from "lucide-react";
 
+const EMIRATES = Array.from(new Set(UAE_AREAS.map((a) => a.emirate)));
 const EXAMPLES = ["AC leaking in Marina", "Need a math tutor twice a week", "Deep clean 2BR apartment"];
 
 /**
@@ -23,6 +26,8 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
   const suggest = useServerFn(suggestServices);
   const [text, setText] = useState("");
   const [asked, setAsked] = useState("");
+  const [where, setWhere] = useState("");
+  const [matched, setMatched] = useState<ServiceSuggestion | null>(null);
 
   const { data: categories } = useQuery({
     queryKey: ["categories"],
@@ -31,15 +36,20 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
       (await supabase.from("categories").select("id, name, slug, parent_category_id, sort_order").eq("is_active", true).order("sort_order")).data ?? [],
   });
 
-  const keywordSearch = (q: string) => navigate({ to: "/search", search: { q } });
+  const keywordSearch = (q: string) => navigate({ to: "/search", search: { q, ...(where ? { near: where, sort: "distance" as const } : {}) } });
+
+  // The assistant found nothing or can't be reached: match everyday words, then try a plain keyword search.
+  const fallBack = (query: string) => {
+    const found = matchServices(query, (categories ?? []).map((c) => c.slug));
+    if (found) setMatched(found); else void keywordSearch(query);
+  };
 
   const mutation = useMutation({
     mutationFn: (query: string) => suggest({ data: { query } }),
     onSuccess: (result, query) => {
-      // Nothing recognised (or the assistant is unavailable): fall back to a plain keyword search.
-      if (!result.suggestion || result.suggestion.categories.length === 0) void keywordSearch(query);
+      if (!result.suggestion || result.suggestion.categories.length === 0) fallBack(query);
     },
-    onError: (_error, query) => { void keywordSearch(query); },
+    onError: (_error, query) => fallBack(query),
   });
 
   // Speaking instead of typing: record up to 30 seconds, write it down, then match it like typed text.
@@ -190,134 +200,140 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
 
   const run = (value: string) => {
     const query = value.trim().slice(0, AI_QUERY_MAX);
-    if (query.length < 3 || mutation.isPending) return;
+    if (mutation.isPending) return;
+    if (query.length < 3) { if (where) void keywordSearch(""); else document.getElementById(`${tour}-need`)?.focus(); return; }
     setAsked(query);
+    setMatched(null);
     mutation.mutate(query);
   };
 
   const suggestion: ServiceSuggestion | null =
-    mutation.data?.suggestion && mutation.data.suggestion.categories.length > 0 ? mutation.data.suggestion : null;
+    mutation.data?.suggestion && mutation.data.suggestion.categories.length > 0 ? mutation.data.suggestion : matched;
   const nameOf = (slug: string) => categories?.find((c) => c.slug === slug)?.name ?? slug;
-  const area = findArea(suggestion?.area);
+  const area = findArea(where || suggestion?.area);
   const heardIn = spoken !== null && spoken === asked ? languageName(heardLanguage ?? suggestion?.language) : null;
   const filters = (category: string) => ({
     category,
-    ...(suggestion?.area ? { near: suggestion.area, sort: "distance" as const } : {}),
+    ...(area ? { near: area.slug, sort: "distance" as const } : {}),
     ...(suggestion?.providerType ? { type: suggestion.providerType } : {}),
     ...(suggestion?.verifiedOnly ? { verified: true } : {}),
   });
 
+  const listening = voice === "recording";
   return (
     <div className={className}>
       <form
         data-tour={tour}
         onSubmit={(e) => { e.preventDefault(); run(text); }}
-        className="rounded-2xl border bg-card p-2 shadow-lifted focus-within:border-foreground/40"
+        className="flex flex-col gap-1 rounded-[2rem] bg-card p-2.5 text-card-foreground shadow-lifted md:flex-row md:items-center"
       >
-        <label htmlFor="ai-need" className="flex items-center gap-2 px-3 pt-2 text-xs font-medium text-muted-foreground">
-          <Sparkles className="size-3.5 text-primary" /> What do you need help with today?
-        </label>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-          <textarea
-            id="ai-need"
-            rows={2}
+        <label htmlFor={`${tour}-need`} className="min-w-0 cursor-text rounded-[1.4rem] px-5 py-3 transition-colors focus-within:bg-surface md:flex-[5]">
+          <span className="block text-[15px] font-semibold">What do you need help with today?</span>
+          <input
+            id={`${tour}-need`}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(text); } }}
             maxLength={AI_QUERY_MAX}
-            placeholder="Describe it in your own words, e.g. “AC leaking in Marina”"
-            className="min-h-14 flex-1 resize-none rounded-lg bg-transparent px-3 py-2 text-base outline-hidden placeholder:text-muted-foreground"
+            autoComplete="off"
+            enterKeyHint="search"
+            placeholder="AC leaking, math tutor"
+            className="mt-0.5 w-full bg-transparent text-xl outline-hidden placeholder:text-muted-foreground"
           />
-          <div className="flex shrink-0 items-center gap-2">
-            <Button
-              type="button"
-              size="lg"
-              variant={voice === "recording" ? "destructive" : "outline"}
-              className="shrink-0 rounded-xl px-3.5"
-              disabled={voice === "working" || mutation.isPending}
-              aria-pressed={voice === "recording"}
-              aria-label={voice === "recording" ? "Stop and send" : "Speak your request"}
-              title={voice === "recording" ? "Stop and send" : "Speak your request in any language"}
-              onClick={() => { if (voice === "recording") stopRecording(); else void startRecording(); }}
-            >
-              {voice === "working" ? <Loader2 className="size-4 animate-spin" /> : voice === "recording" ? <Square className="size-4 fill-current" /> : <Mic className="size-4" />}
-              {voice === "recording" && <span className="tabular-nums">0:{String(seconds).padStart(2, "0")}</span>}
-            </Button>
-            <Button type="submit" size="lg" className="flex-1 rounded-xl sm:flex-none" disabled={mutation.isPending || voice !== "idle" || text.trim().length < 3}>
-              {mutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-              {mutation.isPending ? "Matching…" : "Find services"}
-            </Button>
-          </div>
+        </label>
+        <div className="min-w-0 rounded-[1.4rem] px-5 py-3 transition-colors focus-within:bg-surface md:flex-[2.4]">
+          <label htmlFor={`${tour}-where`} className="block text-[15px] font-semibold">Where?</label>
+          <Select value={where || "any"} onValueChange={(v) => setWhere(v === "any" ? "" : v)}>
+            <SelectTrigger id={`${tour}-where`} className="mt-0.5 h-auto rounded-none border-0 bg-transparent p-0 text-xl focus:ring-0"><SelectValue /></SelectTrigger>
+            <SelectContent className="max-h-80">
+              <SelectItem value="any">Anywhere</SelectItem>
+              {EMIRATES.map((e) => (
+                <SelectGroup key={e}>
+                  <SelectLabel>{e}</SelectLabel>
+                  {UAE_AREAS.filter((a) => a.emirate === e).map((a) => <SelectItem key={a.slug} value={a.slug}>{a.name}</SelectItem>)}
+                </SelectGroup>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
-        {voice !== "idle" && (
-          <div className="px-3 pb-1 pt-2">
-            {voice === "recording" && (
-              <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true" data-testid="voice-level">
-                <div className="h-full rounded-full bg-primary transition-[width] duration-100" style={{ width: `${Math.min(100, Math.round(Math.sqrt(level) * 100))}%` }} />
-              </div>
-            )}
-            <p className={"text-xs " + (voice === "recording" && !heardSound && seconds >= 2 ? "font-medium text-destructive" : "text-muted-foreground")} role="status" aria-live="polite">
-              {voice !== "recording"
-                ? "Writing down what you said…"
-                : !heardSound && seconds >= 2
-                  ? "We can't hear anything yet. Check your microphone isn't muted, or choose another one in your browser's settings."
-                  : `Listening… speak in any language, then tap stop. Up to ${VOICE_MAX_SECONDS} seconds.`}
-            </p>
-          </div>
-        )}
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            className={"flex h-15 min-w-15 items-center justify-center gap-2 rounded-[1.4rem] px-4 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 " + (listening ? "bg-destructive text-destructive-foreground" : "bg-sky text-foreground hover:bg-mango")}
+            disabled={voice === "working" || mutation.isPending}
+            aria-pressed={listening}
+            aria-label={listening ? "Stop and send" : "Speak your request"}
+            title={listening ? "Stop and send" : "Speak your request in any language"}
+            onClick={() => { if (listening) stopRecording(); else void startRecording(); }}
+          >
+            {voice === "working" ? <Loader2 className="size-6 animate-spin" /> : listening ? <Square className="size-5 fill-current" /> : <Mic className="size-6" />}
+            {listening && <span className="tabular-nums">0:{String(seconds).padStart(2, "0")}</span>}
+          </button>
+          <Button type="submit" size="lg" className="h-15 flex-1 rounded-[1.4rem] sm:h-15 md:flex-none" disabled={mutation.isPending || voice !== "idle"}>
+            {mutation.isPending && <Loader2 className="size-5 animate-spin" />}
+            {mutation.isPending ? "Matching…" : "Find services"}
+          </Button>
+        </div>
       </form>
 
-      {!suggestion && !mutation.isPending && (
-        <div className="scroll-row -mx-4 mt-3 gap-2 px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-          <span className="hidden shrink-0 self-center text-sm text-muted-foreground sm:inline">Try:</span>
+      {voice !== "idle" && (
+        <div className="px-5 pt-3">
+          {listening && (
+            <div className="mb-2 h-2 max-w-sm overflow-hidden rounded-full bg-card" aria-hidden="true" data-testid="voice-level">
+              <div className="h-full rounded-full bg-brand transition-[width] duration-100" style={{ width: `${Math.min(100, Math.round(Math.sqrt(level) * 100))}%` }} />
+            </div>
+          )}
+          <p className={listening && !heardSound && seconds >= 2 ? "font-medium text-destructive" : ""} role="status" aria-live="polite">
+            {!listening
+              ? "Writing down what you said…"
+              : !heardSound && seconds >= 2
+                ? "We can't hear anything yet. Check your microphone isn't muted, or choose another one in your browser's settings."
+                : `Listening… speak in any language, then tap stop. Up to ${VOICE_MAX_SECONDS} seconds.`}
+          </p>
+        </div>
+      )}
+
+      {!suggestion && !mutation.isPending && voice === "idle" && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 px-2">
+          <span>Try</span>
           {EXAMPLES.map((example) => (
-            <button
-              key={example}
-              type="button"
-              onClick={() => { setText(example); run(example); }}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-full border bg-card px-4 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:min-h-9"
-            >
+            <button key={example} type="button" onClick={() => { setText(example); run(example); }} className="min-h-10 font-semibold underline decoration-2 underline-offset-4 transition-colors hover:text-brand">
               {example}
             </button>
           ))}
         </div>
       )}
 
-      {mutation.isPending && <p className="mt-3 text-sm text-muted-foreground" role="status">Finding the right services for “{asked}”…</p>}
+      {mutation.isPending && <p className="mt-4 px-2" role="status">Finding the right services for “{asked}”…</p>}
 
       {suggestion && (
-        <div className="mt-3 rounded-2xl border bg-card p-4" role="status" aria-live="polite">
-          {heardIn && (
-            <p className="mb-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Languages className="size-3.5" /> Heard in {heardIn}</p>
-          )}
-          <p className="text-sm font-medium">{suggestion.summary || `Here's what fits “${asked}”.`}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 rounded-[2rem] bg-card p-6 text-card-foreground shadow-lifted" role="status" aria-live="polite">
+          {heardIn && <p className="mb-2 inline-flex items-center gap-1.5 text-muted-foreground"><Languages className="size-4" /> Heard in {heardIn}</p>}
+          <p className="font-display text-2xl font-semibold">{suggestion.summary || `Here's what fits “${asked}”.`}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
             {suggestion.categories.map((slug, i) => (
               <Link
                 key={slug}
                 to="/search"
                 search={filters(slug)}
-                className={"inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-9 " + (i === 0 ? "border-primary bg-primary-soft text-primary" : "hover:border-foreground/30")}
+                className={"inline-flex min-h-12 items-center rounded-2xl px-5 font-semibold transition-colors hover:bg-mango " + (i === 0 ? "bg-sky" : "bg-surface")}
               >
                 {nameOf(slug)}
               </Link>
             ))}
           </div>
           {(area || suggestion.providerType || suggestion.verifiedOnly) && (
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
               <span>Filters filled in:</span>
-              {area && <span className="inline-flex items-center gap-1"><MapPin className="size-3" /> Near {area.name}</span>}
+              {area && <span className="inline-flex items-center gap-1"><MapPin className="size-4" /> Near {area.name}</span>}
               {suggestion.providerType && <span>{providerTypeLabel(suggestion.providerType, "label")}</span>}
               {suggestion.verifiedOnly && <span>Verified only</span>}
             </div>
           )}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Button asChild>
-              <Link to="/search" search={filters(suggestion.categories[0] ?? "")}>
-                Show matching services <ArrowRight className="size-4" />
-              </Link>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button asChild size="lg">
+              <Link to="/search" search={filters(suggestion.categories[0] ?? "")}>Show matching services <ArrowRight className="size-4" /></Link>
             </Button>
-            <Button variant="ghost" onClick={() => keywordSearch(asked)}>Search “{asked.length > 24 ? asked.slice(0, 24) + "…" : asked}” instead</Button>
+            <Button variant="ghost" size="lg" onClick={() => keywordSearch(asked)}>Search “{asked.length > 24 ? asked.slice(0, 24) + "…" : asked}” instead</Button>
           </div>
         </div>
       )}

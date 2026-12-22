@@ -41,7 +41,7 @@ function AdminLayout() {
   if (!allowed) {
     return (
       <div className="mx-auto max-w-md px-6 py-24 text-center">
-        <h1 className="font-display text-2xl font-bold">Admins only</h1>
+        <h1 className="font-display text-2xl font-semibold">Admins only</h1>
         <p className="mt-2 text-sm text-muted-foreground">Your account doesn’t have access to the admin console.</p>
         <div className="mt-6 flex justify-center gap-4 text-sm font-medium text-primary"><Link to="/">Back to home</Link><Link to="/dashboard">My dashboard</Link></div>
       </div>
@@ -49,12 +49,12 @@ function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-secondary/30">
-      <div className="border-b bg-background">
+    <div className="min-h-screen bg-surface">
+      <div className="bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6 lg:px-8">
-          <Link to="/" className="me-2 font-display font-bold">BlueLink <span className="text-muted-foreground">admin</span></Link>
-          <Link to="/" className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted"><ArrowLeft className="size-4" /> Website</Link>
-          <Link to="/dashboard" className="me-2 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted"><LayoutDashboard className="size-4" /> My dashboard</Link>
+          <Link to="/" className="me-2 font-display text-xl font-semibold tracking-tight">BlueLink <span className="text-muted-foreground">admin</span></Link>
+          <Link to="/" className="flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-[15px] font-medium text-muted-foreground hover:bg-muted"><ArrowLeft className="size-4" /> Website</Link>
+          <Link to="/dashboard" className="me-2 flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-[15px] font-medium text-muted-foreground hover:bg-muted"><LayoutDashboard className="size-4" /> My dashboard</Link>
           <span className="hidden h-5 w-px bg-border sm:block" aria-hidden />
           {NAV.map((n) => {
             const active = n.exact ? pathname === n.to || pathname === `${n.to}/` : pathname.startsWith(n.to);
@@ -63,7 +63,7 @@ function AdminLayout() {
               <Link
                 key={n.to}
                 to={n.to}
-                className={"flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors " + (active ? "bg-primary-soft text-primary" : "text-muted-foreground hover:bg-muted")}
+                className={"flex items-center gap-2 rounded-2xl px-4 py-2.5 text-[15px] font-medium transition-colors " + (active ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:bg-muted")}
               >
                 <Icon className="size-4" /> {n.label}
               </Link>

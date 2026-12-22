@@ -7,14 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { VerifyCodeStep } from "@/components/verify-code-step";
 import { BUSINESS_EMAIL_HINT, businessEmailProblem } from "@/lib/business-email";
-import { sendCompanyEmailCode, verifyCompanyEmailCode } from "@/lib/company-email.functions";
+import { companyEmail } from "@/demo/company-email";
 
 type Props = { defaultCompanyName?: string; onVerified: () => void; onCancel: () => void };
 
 /** Company name and business email, then the 6-digit code that grants registered-company status. */
 export function CompanyEmailVerify({ defaultCompanyName = "", onVerified, onCancel }: Props) {
-  const send = useServerFn(sendCompanyEmailCode);
-  const verify = useServerFn(verifyCompanyEmailCode);
+  const send = useServerFn(companyEmail.send);
+  const verify = useServerFn(companyEmail.verify);
   const [companyName, setCompanyName] = useState(defaultCompanyName);
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -47,7 +47,7 @@ export function CompanyEmailVerify({ defaultCompanyName = "", onVerified, onCanc
 
   return (
     <form
-      className="space-y-3 rounded-xl border p-4"
+      className="space-y-3 rounded-3xl bg-surface p-5"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);

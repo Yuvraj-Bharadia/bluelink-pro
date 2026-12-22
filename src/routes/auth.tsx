@@ -12,6 +12,8 @@ import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/
 import { toast } from "sonner";
 import { UserRound, HardHat, Loader2 } from "lucide-react";
 import logoMark from "@/assets/bluelink-logo.png";
+import plumberImg from "@/assets/hero-plumber.jpg";
+import electricianImg from "@/assets/hero-electrician.jpg";
 import { BackHomeBar } from "@/components/back-home-bar";
 import { fetchUserRole, selectAccountType } from "@/lib/auth";
 import { VerifyCodeStep } from "@/components/verify-code-step";
@@ -22,7 +24,7 @@ import { loadGuestContact } from "@/lib/guest-booking";
 import type { ProviderType } from "@/lib/ai-search";
 import { useServerFn } from "@tanstack/react-start";
 import { BUSINESS_EMAIL_HINT, businessEmailProblem } from "@/lib/business-email";
-import { checkBusinessEmail, sendCompanyEmailCode, verifyCompanyEmailCode } from "@/lib/company-email.functions";
+import { companyEmail } from "@/demo/company-email";
 
 const searchSchema = z.object({
   mode: fallback(z.string(), "login").default("login"),
@@ -69,9 +71,9 @@ function AuthPage() {
     setPhone((v) => v || saved.whatsapp);
   }, []);
   const [step, setStep] = useState<null | { channel: "email" | "phone"; destination: string; kind: "signup" | "sms" | "phone_change" | "company"; then?: string }>(null);
-  const checkEmail = useServerFn(checkBusinessEmail);
-  const sendCompanyCode = useServerFn(sendCompanyEmailCode);
-  const verifyCompanyCode = useServerFn(verifyCompanyEmailCode);
+  const checkEmail = useServerFn(companyEmail.check);
+  const sendCompanyCode = useServerFn(companyEmail.send);
+  const verifyCompanyCode = useServerFn(companyEmail.verify);
   const registeringCompany = tab === "signup" && role === "worker" && providerType === "company";
 
 
@@ -283,29 +285,31 @@ function AuthPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="hidden bg-ink text-ink-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="grid size-9 place-items-center rounded-lg bg-background/90 p-1.5"><img src={logoMark} alt="BlueLink logo" width={24} height={24} className="size-full object-contain" /></span>
-          <span className="font-display text-lg font-bold">BlueLink</span>
+      <div className="hidden flex-col justify-between overflow-hidden bg-sky p-12 lg:flex xl:p-16">
+        <Link to="/" className="flex items-center gap-2.5">
+          <img src={logoMark} alt="BlueLink logo" width={36} height={36} className="size-9 object-contain" />
+          <span className="font-display text-2xl font-semibold tracking-tight">BlueLink</span>
         </Link>
-        <div className="max-w-md">
-          <h2 className="font-display text-3xl font-bold leading-tight">Skilled help, one tap away.</h2>
-          <p className="mt-4 text-ink-foreground/75">
-            Book service providers — or offer your services on your own schedule.
-          </p>
+        <div>
+          <div className="flex items-start" aria-hidden="true">
+            <img src={plumberImg} alt="" width={550} height={530} className="h-64 w-52 rounded-[4.5rem] object-cover object-right" />
+            <img src={electricianImg} alt="" width={520} height={480} className="-ml-10 mt-20 box-content h-64 w-52 rounded-[5rem] border-[10px] border-sky object-cover object-[38%_50%]" />
+          </div>
+          <h2 className="mt-10 max-w-lg font-display text-5xl font-semibold leading-[1.02] tracking-[-0.035em]">Skilled help, one tap away.</h2>
+          <p className="mt-4 max-w-md text-xl">Book service providers, or offer your services on your own schedule.</p>
         </div>
-        <div className="text-sm text-ink-foreground/60">© {new Date().getFullYear()} BlueLink</div>
+        <div>© {new Date().getFullYear()} BlueLink</div>
       </div>
 
       <div className="flex flex-col bg-background px-4 py-4 sm:px-8">
         <BackHomeBar />
         <div className="flex flex-1 items-center justify-center py-8">
-        <Card className="w-full max-w-md">
+        <Card className="w-full max-w-lg">
           <CardHeader>
-            <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em]">
               {tab === "signup" ? "Create your BlueLink account" : "Sign in to BlueLink"}
             </h1>
-            <CardDescription>
+            <CardDescription className="text-base">
               {tab === "signup" ? "Choose your role, then sign up." : "Sign in to continue to BlueLink."}
             </CardDescription>
           </CardHeader>
@@ -321,18 +325,18 @@ function AuthPage() {
                 {...(step.kind === "company" ? { backLabel: "Finish later" } : {})}
               />
             ) : (<>
-            <div className="flex overflow-hidden rounded-lg border [&>button]:min-h-11">
+            <div className="flex rounded-2xl bg-surface p-1 [&>button]:min-h-11 [&>button]:rounded-xl [&>button]:text-[15px]">
               <button
                 type="button"
                 onClick={() => setTab("login")}
-                className={"flex-1 py-2 text-sm font-medium transition-colors " + (tab === "login" ? "bg-primary text-primary-foreground" : "bg-transparent text-muted-foreground hover:bg-accent")}
+                className={"flex-1 py-2 text-sm font-medium transition-colors " + (tab === "login" ? "bg-primary text-primary-foreground" : "bg-transparent text-muted-foreground hover:text-foreground")}
               >
                 Sign in
               </button>
               <button
                 type="button"
                 onClick={() => setTab("signup")}
-                className={"flex-1 py-2 text-sm font-medium transition-colors " + (tab === "signup" ? "bg-primary text-primary-foreground" : "bg-transparent text-muted-foreground hover:bg-accent")}
+                className={"flex-1 py-2 text-sm font-medium transition-colors " + (tab === "signup" ? "bg-primary text-primary-foreground" : "bg-transparent text-muted-foreground hover:text-foreground")}
               >
                 Sign up
               </button>
@@ -345,20 +349,20 @@ function AuthPage() {
                   <button
                     type="button"
                     onClick={() => setRole("client")}
-                    className={"flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-all " + (role === "client" ? "border-primary bg-primary-soft" : "border-input hover:bg-accent")}
+                    className={"flex flex-col items-start gap-1 rounded-3xl p-4 text-left transition-colors " + (role === "client" ? "bg-mango" : "bg-surface hover:bg-primary-soft")}
                   >
-                    <UserRound className={"size-5 " + (role === "client" ? "text-primary" : "text-muted-foreground")} />
+                    <UserRound className={"size-5 " + ""} />
                     <div className="font-semibold">Client</div>
-                    <div className="text-xs text-muted-foreground">I want to book services</div>
+                    <div className="text-sm text-muted-foreground">I want to book services</div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setRole("worker")}
-                    className={"flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-all " + (role === "worker" ? "border-primary bg-primary-soft" : "border-input hover:bg-accent")}
+                    className={"flex flex-col items-start gap-1 rounded-3xl p-4 text-left transition-colors " + (role === "worker" ? "bg-mango" : "bg-surface hover:bg-primary-soft")}
                   >
-                    <HardHat className={"size-5 " + (role === "worker" ? "text-primary" : "text-muted-foreground")} />
+                    <HardHat className={"size-5 " + ""} />
                     <div className="font-semibold">Service provider</div>
-                    <div className="text-xs text-muted-foreground">I want to offer services</div>
+                    <div className="text-sm text-muted-foreground">I want to offer services</div>
                   </button>
                 </div>
               </div>
@@ -375,10 +379,10 @@ function AuthPage() {
                       role="radio"
                       aria-checked={providerType === t.value}
                       onClick={() => setProviderType(t.value)}
-                      className={"rounded-xl border p-3 text-left transition-colors " + (providerType === t.value ? "border-primary bg-primary-soft" : "border-input hover:border-foreground/30")}
+                      className={"rounded-3xl p-4 text-left transition-colors " + (providerType === t.value ? "bg-mango" : "bg-surface hover:bg-primary-soft")}
                     >
                       <div className="text-sm font-semibold">{t.label}</div>
-                      <div className="text-xs text-muted-foreground">{t.hint}</div>
+                      <div className="text-sm text-muted-foreground">{t.hint}</div>
                     </button>
                   ))}
                 </div>
@@ -388,12 +392,12 @@ function AuthPage() {
                     <Input id="companyName" value={companyName} onChange={(e) => setCompanyName(e.target.value)} required minLength={2} maxLength={120} placeholder="As clients should see it" form="signup-form" />
                   </div>
                 )}
-                <p className="mt-2 text-xs text-muted-foreground">Clients see this as a badge on your profile and can filter by it.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Clients see this as a badge on your profile and can filter by it.</p>
               </fieldset>
             )}
 
             {registeringCompany ? (
-              <p className="rounded-xl border bg-primary-soft p-3 text-sm">
+              <p className="rounded-2xl bg-primary-soft p-3 text-sm">
                 Registered companies sign up with a business email. We'll email a 6-digit code to confirm it.
               </p>
             ) : (<>
@@ -425,7 +429,7 @@ function AuthPage() {
                     maxLength={12}
                     className="font-mono"
                   />
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Joined through a friend? Enter their code — you both get a free entry in the AED 500 raffle.
                   </p>
                 </div>
@@ -436,12 +440,12 @@ function AuthPage() {
                   <div>
                     <Label htmlFor="phone">Phone number</Label>
                     <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+971 50 123 4567" autoComplete="tel" maxLength={30} />
-                    <p className="mt-1 text-xs text-muted-foreground">Include your country code. You'll sign in with this number.</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Include your country code. You'll sign in with this number.</p>
                   </div>
                   <div>
                     <Label htmlFor="email">{registeringCompany ? "Business email" : <>Email <span className="text-muted-foreground">(optional)</span></>}</Label>
                     <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required={registeringCompany} maxLength={254} placeholder={registeringCompany ? "name@yourcompany.com" : undefined} />
-                    <p className="mt-1 text-xs text-muted-foreground">{registeringCompany ? `${BUSINESS_EMAIL_HINT} You'll sign in with this email.` : "Add one to reset your password by email. You'll then sign in with your email."}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{registeringCompany ? `${BUSINESS_EMAIL_HINT} You'll sign in with this email.` : "Add one to reset your password by email. You'll then sign in with your email."}</p>
                   </div>
                 </>
               ) : (
@@ -451,15 +455,15 @@ function AuthPage() {
                 </div>
               )}
               <div>
-                <div className="flex items-center justify-between">
+                <div className="mb-1.5 flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
                   {tab === "login" && (
-                    <Link to="/forgot-password" className="text-xs text-primary hover:underline">Forgot?</Link>
+                    <Link to="/forgot-password" className="text-sm font-semibold underline underline-offset-4 hover:text-brand">Forgot?</Link>
                   )}
                 </div>
                 <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} autoComplete={tab === "signup" ? "new-password" : "current-password"} />
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
                 {loading && <Loader2 className="me-2 size-4 animate-spin" />}
                 {tab === "signup" ? "Create account" : "Sign in"}
               </Button>

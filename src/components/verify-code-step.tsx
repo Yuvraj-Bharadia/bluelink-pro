@@ -40,7 +40,7 @@ export function VerifyCodeStep({ channel, destination, onVerify, onResend, onBac
   const Icon = channel === "email" ? Mail : Smartphone;
   return (
     <form onSubmit={submit} className="space-y-4">
-      <div className="flex items-start gap-3 rounded-xl border bg-primary-soft p-3">
+      <div className="flex items-start gap-3 rounded-2xl bg-primary-soft p-3">
         <Icon className="mt-0.5 size-5 text-primary" />
         <p className="text-sm">
           We sent a 6-digit code {channel === "email" ? "by email" : "by text message"} to{" "}

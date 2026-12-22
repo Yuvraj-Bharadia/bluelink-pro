@@ -75,7 +75,7 @@ function Jobs() {
 
   return (
     <div className="space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Calendar className="size-5" /></span>Jobs</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Jobs</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> :
         !data || data.length === 0 ? <EmptyState icon={Calendar} title="Your first job is one booking away" description="Confirmed bookings show up here with the client's details. Keep your working hours up to date so clients can book you." actionLabel="Set my working hours" actionHref="/dashboard/worker/availability" /> : (
           <div className="space-y-3">

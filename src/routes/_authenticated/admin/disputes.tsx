@@ -44,7 +44,7 @@ function AdminDisputes() {
 
   return (
     <div className="space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><ShieldAlert className="size-5" /></span>Disputes</h1>
+      <h1 className="font-display text-3xl font-semibold sm:text-4xl">Disputes</h1>
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (

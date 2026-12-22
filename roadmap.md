@@ -61,4 +61,6 @@
 - [ ] Rating the client after a job; company or independent, daily price, WhatsApp number
 - [ ] Reviews with replies, calendar, messages, verification documents, referrals
 - [ ] Sign up as a service provider from the phone app (today only client sign-up)
-- [ ] Design change away from the "Bootstrap" look (brief point 3) — postponed by the user, to be done later
+- [x] Design change away from the "Bootstrap" look (brief point 3): new fonts, colours and layouts on every website page (`redesign` branch)
+- [x] Demo mode on preview addresses: 150 provider and 150 client accounts, kept out of the real database
+- [ ] New look in the phone app (`expo/`), which still uses the earlier design

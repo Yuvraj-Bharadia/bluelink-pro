@@ -270,11 +270,11 @@ export function Tutorial() {
       </div>
       <div
         ref={cardRef}
-        className="pointer-events-auto fixed rounded-2xl border bg-card p-4 text-card-foreground shadow-lifted transition-all duration-500 ease-out motion-reduce:transition-none"
+        className="pointer-events-auto fixed rounded-3xl bg-card p-4 text-card-foreground shadow-lifted transition-all duration-500 ease-out motion-reduce:transition-none"
         style={{ top: cardTop, left: cardLeft, width: cardWidth }}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+          <span className="text-xs font-semibold text-primary">
             {t("title")} · {index + 1}/{steps.length}
           </span>
           <div className="flex items-center gap-1">

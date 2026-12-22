@@ -42,12 +42,12 @@ function AdminWorkersPage() {
       <div className="flex items-center gap-3">
         <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><HardHat className="size-5" /></div>
         <div>
-          <h1 className="font-display text-2xl font-bold">Service providers</h1>
+          <h1 className="font-display text-2xl font-semibold">Service providers</h1>
           <p className="text-sm text-muted-foreground">{data?.length ?? 0} service provider accounts on BlueLink.</p>
         </div>
       </div>
 
-      <Input placeholder="Search by name or email…" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm" />
+      <Input placeholder="Search by name or email…" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm bg-card" />
 
       <Card className="shadow-soft"><CardContent className="p-6">
         {isLoading ? (

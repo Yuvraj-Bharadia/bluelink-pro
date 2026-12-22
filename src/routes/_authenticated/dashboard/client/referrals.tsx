@@ -83,7 +83,7 @@ function ClientReferralsPage() {
       <div className="flex items-center gap-3">
         <div className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Gift className="size-5" /></div>
         <div>
-          <h1 className="font-display text-2xl font-bold">Refer & win</h1>
+          <h1 className="font-display text-2xl font-semibold">Refer & win</h1>
           <p className="text-sm text-muted-foreground">Share your link — every friend who joins as a client gets you a ticket in the AED 500 draw.</p>
         </div>
       </div>
@@ -91,17 +91,17 @@ function ClientReferralsPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="shadow-soft"><CardContent className="p-6">
           <Users className="size-5 text-primary" />
-          <div className="mt-3 font-display text-3xl font-bold">{referrals?.length ?? 0}</div>
+          <div className="mt-3 font-display text-3xl font-semibold">{referrals?.length ?? 0}</div>
           <div className="text-sm text-muted-foreground">Friends referred</div>
         </CardContent></Card>
         <Card className="shadow-soft"><CardContent className="p-6">
           <Ticket className="size-5 text-primary" />
-          <div className="mt-3 font-display text-3xl font-bold">{entries ?? 0}</div>
+          <div className="mt-3 font-display text-3xl font-semibold">{entries ?? 0}</div>
           <div className="text-sm text-muted-foreground">Raffle entries</div>
         </CardContent></Card>
         <Card className="shadow-soft"><CardContent className="p-6">
           <Trophy className="size-5 text-primary" />
-          <div className="mt-3 font-display text-3xl font-bold">AED 500</div>
+          <div className="mt-3 font-display text-3xl font-semibold">AED 500</div>
           <div className="text-sm text-muted-foreground">Prize for one winner</div>
         </CardContent></Card>
       </div>

@@ -54,13 +54,14 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
     setText("");
     const { error } = await supabase.from("messages").insert({ conversation_id: activeId, sender_id: user.id, type: "text", content: body });
     if (error) console.error(error);
+    void qc.invalidateQueries({ queryKey: ["messages", activeId] });
   };
 
   if (isLoading) return <Loader2 className="mx-auto size-5 animate-spin" />;
 
   return (
     <div className="space-y-4">
-      <h1 className="font-display text-3xl font-bold">Messages</h1>
+      <h1 className="font-display text-3xl font-semibold">Messages</h1>
       {!conversations || conversations.length === 0 ? (
         <EmptyState icon={MessageSquare} title="No conversations" description="Message a service provider from their profile to start a conversation." />
       ) : (
@@ -74,7 +75,7 @@ export function ConversationsPanel({ role }: { role: "client" | "worker" }) {
               </Button>
             ))}
           </CardContent></Card>
-          <Card className="flex h-[70vh] flex-col shadow-soft">
+          <Card className="flex h-[70vh] flex-col">
             {!activeId ? (
               <div className="grid flex-1 place-items-center text-muted-foreground">Select a conversation</div>
             ) : (

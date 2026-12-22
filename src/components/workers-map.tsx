@@ -132,7 +132,7 @@ export function WorkersMap({ workers, center, onSelect, className, zoom = 11, sh
   }, [workers, center, status, showRadius, zoom, onSelect]);
 
   return (
-    <div className={"relative overflow-hidden rounded-xl border bg-muted " + (className ?? "h-[420px] w-full")}>
+    <div className={"relative overflow-hidden rounded-[2rem] bg-muted " + (className ?? "h-[420px] w-full")}>
       <div ref={ref} className="size-full" />
       {status !== "ready" && (
         <div className="absolute inset-0 grid place-items-center gap-2 bg-muted/80 text-center text-sm text-muted-foreground">

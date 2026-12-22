@@ -124,19 +124,19 @@ function DashboardLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="hidden w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground md:flex md:flex-col">
-        <div className="flex h-16 items-center gap-2 border-b px-6">
+    <div className="flex min-h-screen bg-surface">
+      <aside className="hidden sticky top-0 h-screen w-68 shrink-0 bg-sidebar text-sidebar-foreground md:flex md:flex-col">
+        <div className="flex h-20 items-center gap-2 px-7">
           <Link to="/" className="flex items-center gap-2">
             <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8 object-contain" />
-            <span className="font-display font-bold">BlueLink</span>
+            <span className="font-display text-xl font-semibold tracking-tight">BlueLink</span>
           </Link>
         </div>
-        <nav className="flex-1 space-y-1 p-3">
-          <Link to="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+        <nav className="flex-1 space-y-0.5 overflow-y-auto px-4 pb-4">
+          <Link to="/" className="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
             <ArrowLeft className="size-4" /> Back to website
           </Link>
-          <div className="my-2 border-t" />
+          <div className="h-3" />
           {nav.map((item) => {
             const active = pathname.startsWith(item.to);
             const Icon = item.icon;
@@ -146,7 +146,7 @@ function DashboardLayout() {
                 to={item.to}
                 data-tour={"nav-" + item.to.split("/").pop()}
                 className={
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors " +
+                  "flex items-center gap-3 rounded-2xl px-4 py-2.5 text-base font-medium transition-colors " +
                   (active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground")
                 }
               >
@@ -156,11 +156,11 @@ function DashboardLayout() {
             );
           })}
         </nav>
-        <div className="border-t p-3">
+        <div className="p-4">
           {isAdmin && (
             <Link
               to="/admin"
-              className="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              className="mb-1 flex items-center gap-3 rounded-2xl px-4 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
               <ShieldCheck className="size-4" /> Admin console
             </Link>
@@ -179,24 +179,24 @@ function DashboardLayout() {
           <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
             <Link to="/" className="flex items-center gap-2" aria-label="BlueLink home">
               <img src={logoMark} alt="" width={28} height={28} className="size-7 object-contain" />
-              <span className="font-display font-bold">BlueLink</span>
+              <span className="font-display text-xl font-semibold tracking-tight">BlueLink</span>
             </Link>
             <Button asChild size="sm" variant="ghost"><Link to="/"><ArrowLeft className="size-4" /> Home</Link></Button>
           </div>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-              {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-3.5" />}
+            <span className="inline-flex items-center gap-2 rounded-2xl px-1 py-1 font-semibold">
+              {role === "worker" ? <HardHat className="size-3.5" /> : <UserRound className="size-5" />}
               {role === "worker" ? "Service provider account" : "Client account"}
             </span>
             <div className="flex flex-wrap items-center justify-end gap-1"><TutorialButton /><Button size="sm" variant="outline" data-tour="dash-switch" onClick={switchAccount}>{role === 'worker' ? 'Book as a client' : 'Offer services'}</Button><ThemeToggle /><NotificationsBell /></div>
           </div>
 
-          <nav aria-label="Account navigation" className="scroll-row -mx-4 mb-6 gap-2 border-b px-4 pb-3 md:hidden">{nav.map((item) => { const active = pathname.startsWith(item.to); return <Link key={item.to} to={item.to} data-tour={"nav-" + item.to.split("/").pop()} aria-current={active ? "page" : undefined} className={"inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium " + (active ? "border-ink bg-ink text-ink-foreground" : "bg-card text-muted-foreground")}><item.icon className="size-4" />{item.label}</Link>; })}{isAdmin && <Link to="/admin" className="inline-flex min-h-11 shrink-0 items-center rounded-full border bg-card px-4 text-sm font-medium text-muted-foreground">Admin console</Link>}<button type="button" onClick={signOut} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-muted-foreground"><LogOut className="size-4" />Sign out</button></nav>
+          <nav aria-label="Account navigation" className="scroll-row -mx-4 mb-6 gap-2 px-4 pb-1 md:hidden">{nav.map((item) => { const active = pathname.startsWith(item.to); return <Link key={item.to} to={item.to} data-tour={"nav-" + item.to.split("/").pop()} aria-current={active ? "page" : undefined} className={"inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl px-4 font-medium " + (active ? "bg-ink text-ink-foreground" : "bg-card")}><item.icon className="size-4" />{item.label}</Link>; })}{isAdmin && <Link to="/admin" className="inline-flex min-h-11 shrink-0 items-center rounded-2xl bg-card px-4 font-medium">Admin console</Link>}<button type="button" onClick={signOut} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl px-4 font-medium"><LogOut className="size-4" />Sign out</button></nav>
           {!wrongDashboard && <Outlet />}
         </div>
       </main>
       {/* Phones: the places used most stay one thumb-tap away. */}
-      <nav aria-label="Quick navigation" className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-safe md:hidden">
+      <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 bg-card pb-safe shadow-[0_-8px_30px_-18px_rgba(10,31,68,.45)] md:hidden">
         <div className="mx-auto flex max-w-md px-2">
           {(role === "worker"
             ? [WORKER_NAV[0], WORKER_NAV[1], WORKER_NAV[2], WORKER_NAV[3], WORKER_NAV[10]]
@@ -204,7 +204,7 @@ function DashboardLayout() {
           ).map((item) => {
             const active = pathname.startsWith(item.to);
             return (
-              <Link key={item.to} to={item.to} aria-current={active ? "page" : undefined} className={"flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium " + (active ? "text-foreground" : "text-muted-foreground")}>
+              <Link key={item.to} to={item.to} aria-current={active ? "page" : undefined} className={"flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium " + (active ? "text-foreground" : "text-muted-foreground")}>
                 <item.icon className="size-5" />{item.to === "/search" ? "Find" : item.label}
               </Link>
             );

@@ -40,7 +40,7 @@ function Favorites() {
 
   return (
     <div className="space-y-6">
-      <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Heart className="size-5" /></span>Favorites</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Favorites</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin text-muted-foreground" /> :
         !data || data.length === 0 ? (
           <EmptyState icon={Heart} title="Save the services you love" description="Tap the heart on any service provider and they'll be here, ready to book again." actionLabel="Find a service" actionHref="/search" />
@@ -50,7 +50,7 @@ function Favorites() {
               <Card key={w.user_id} className="shadow-soft">
                 <CardContent className="p-5">
                   <div className="font-display font-semibold">{w.profile?.full_name ?? "Service provider"}</div>
-                  <div className="mt-1 text-sm text-muted-foreground">AED {w.hourly_rate ?? "—"}/hr · ★ {w.rating_avg?.toFixed?.(1) ?? "New"}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">AED {w.hourly_rate ?? "—"}/hr · {w.rating_count ? `★ ${w.rating_avg?.toFixed(1)}` : "New"}</div>
                   <div className="mt-4 flex gap-2">
                     <Button asChild size="sm" className="flex-1"><Link to="/worker/$id" params={{ id: w.user_id }}>View</Link></Button>
                     <Button size="sm" variant="outline" onClick={() => remove(w.user_id)}>Remove</Button>

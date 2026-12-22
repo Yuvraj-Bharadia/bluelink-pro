@@ -92,7 +92,7 @@ function WorkerCalendar() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><CalendarDays className="size-5" /></span>Calendar</h1>
+          <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Calendar</h1>
           <p className="text-sm text-muted-foreground">Green is bookable, red is booked, grey is blocked, amber is a pending request.</p>
         </div>
         <div data-tour="cal-actions" className="flex items-center gap-2">
@@ -101,10 +101,10 @@ function WorkerCalendar() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="icon" onClick={() => setWeekStart((w) => addDays(w, -7))}><ChevronLeft className="size-4" /></Button>
-          <div className="min-w-52 text-center font-display font-semibold">
+          <div className="min-w-44 text-center sm:min-w-52 font-display font-semibold">
             {weekStart.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – {addDays(weekStart, 6).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
           </div>
           <Button variant="outline" size="icon" onClick={() => setWeekStart((w) => addDays(w, 7))}><ChevronRight className="size-4" /></Button>
@@ -133,7 +133,7 @@ function WorkerCalendar() {
                   {blockedDay && <div className="rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">Day off</div>}
 
                   {requests.map((r) => (
-                    <div key={r.id} className="rounded-md border border-warning/40 bg-warning/10 px-2 py-1 text-xs">
+                    <div key={r.id} className="rounded-xl bg-mango px-2 py-1 text-xs">
                       <div className="font-medium">{fmtTime(new Date(r.starts_at))} – {fmtTime(new Date(r.ends_at))}</div>
                       <div className="text-muted-foreground">Pending · {r.service_label ?? "Request"}</div>
                     </div>
@@ -143,7 +143,7 @@ function WorkerCalendar() {
                     <div
                       key={e.id}
                       className={
-                        "group rounded-md border px-2 py-1 text-xs " +
+                        "group rounded-xl px-2 py-1 text-xs " +
                         (e.kind === "block" ? "border-border bg-muted" : "border-destructive/40 bg-destructive/10")
                       }
                     >
@@ -163,7 +163,7 @@ function WorkerCalendar() {
                   ))}
 
                   {free.slice(0, 6).map((s) => (
-                    <div key={s.start.toISOString()} className="rounded-md border border-success/40 bg-success/10 px-2 py-1 text-xs text-success-foreground">
+                    <div key={s.start.toISOString()} className="rounded-xl bg-mint px-2 py-1 text-xs text-foreground">
                       {fmtTime(s.start)} – {fmtTime(s.end)}
                     </div>
                   ))}
@@ -243,7 +243,7 @@ function ExternalJobDialog({ workerId, onDone }: { workerId?: string; onDone: ()
           <div><Label>Notes</Label><Textarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></div>
           <div>
             <Label>Source</Label>
-            <select className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })}>
+            <select className="mt-1 h-12 w-full rounded-2xl bg-surface px-4 text-base" value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })}>
               <option value="whatsapp">WhatsApp</option>
               <option value="external">External / other</option>
             </select>

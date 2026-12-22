@@ -242,7 +242,7 @@ export function BookingRequestDialog({
   return (
     <>
       <span onClick={() => setOpen(true)} className="contents">
-        {trigger ?? <Button className="w-full" size="lg"><CalendarClock className="size-4" />Book this service</Button>}
+        {trigger ?? <Button className="w-full" size="lg">Book this service</Button>}
       </span>
       <ResponsiveSheet
         open={open}
@@ -254,7 +254,7 @@ export function BookingRequestDialog({
         <ol className="mb-5 grid grid-cols-3 gap-2" aria-label="Booking steps">
           {STEPS.map((label, i) => (
             <li key={label} aria-current={i === step ? "step" : undefined}>
-              <div className={"h-1 rounded-full " + (i <= step ? "bg-primary" : "bg-border")} />
+              <div className={"h-2.5 rounded-full " + (i <= step ? "bg-brand" : "bg-secondary")} />
               <div className={"mt-1.5 text-xs " + (i === step ? "font-semibold text-foreground" : "text-muted-foreground")}>
                 {i + 1}. {label}
               </div>
@@ -266,7 +266,7 @@ export function BookingRequestDialog({
           <div className="space-y-5">
             {services.length > 0 ? (
               <fieldset>
-                <legend className="text-sm font-medium">Which service do you need?</legend>
+                <legend className="text-lg font-semibold">Which service do you need?</legend>
                 <div className="mt-2 grid gap-2">
                   {services.map((s) => {
                     const active = s.id === categoryId;
@@ -277,10 +277,10 @@ export function BookingRequestDialog({
                         role="radio"
                         aria-checked={active}
                         onClick={() => setCategoryId(s.id)}
-                        className={"flex min-h-12 items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left text-sm font-medium transition-colors " + (active ? "border-primary bg-primary-soft" : "hover:border-foreground/30")}
+                        className={"flex min-h-14 items-center justify-between gap-3 rounded-2xl px-5 py-3 text-left font-semibold transition-colors " + (active ? "bg-ink text-ink-foreground" : "bg-surface hover:bg-primary-soft")}
                       >
                         {s.name}
-                        <span className={"grid size-5 shrink-0 place-items-center rounded-full border " + (active ? "border-primary bg-primary text-primary-foreground" : "border-input")}>
+                        <span className={"grid size-6 shrink-0 place-items-center rounded-full " + (active ? "bg-mango text-foreground" : "bg-card")}>
                           {active && <Check className="size-3" />}
                         </span>
                       </button>
@@ -289,12 +289,12 @@ export function BookingRequestDialog({
                 </div>
               </fieldset>
             ) : (
-              <p className="rounded-lg border bg-surface p-3 text-sm text-muted-foreground">Tell {workerName} what you need in the note below.</p>
+              <p className="rounded-2xl bg-surface p-3 text-sm text-muted-foreground">Tell {workerName} what you need in the note below.</p>
             )}
 
             {extras.length > 0 && (
               <fieldset>
-                <legend className="text-sm font-medium">Add-ons <span className="font-normal text-muted-foreground">(optional)</span></legend>
+                <legend className="text-lg font-semibold">Add-ons <span className="font-normal text-muted-foreground">(optional)</span></legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {extras.map((x) => {
                     const active = picked.includes(x);
@@ -304,7 +304,7 @@ export function BookingRequestDialog({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setPicked(active ? picked.filter((p) => p !== x) : [...picked, x])}
-                        className={"inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors sm:min-h-9 " + (active ? "border-primary bg-primary-soft font-medium text-primary" : "text-muted-foreground hover:border-foreground/30 hover:text-foreground")}
+                        className={"inline-flex min-h-11 items-center gap-1.5 rounded-2xl px-4 font-medium transition-colors " + (active ? "bg-ink text-ink-foreground" : "bg-surface hover:bg-primary-soft")}
                       >
                         {active && <Check className="size-3.5" />} {x}
                       </button>
@@ -316,18 +316,18 @@ export function BookingRequestDialog({
 
             <div>
               <Label htmlFor="req-note">Anything they should know? <span className="font-normal text-muted-foreground">(optional)</span></Label>
-              <Textarea id="req-note" className="mt-1.5 text-base sm:text-sm" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="For example: 2-bedroom apartment, AC in the living room is leaking" maxLength={800} />
+              <Textarea id="req-note" className="mt-1.5 " rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="For example: 2-bedroom apartment, AC in the living room is leaking" maxLength={800} />
             </div>
           </div>
         )}
 
         {step === 1 && (
           <div className="space-y-4">
-            {confirmNote && <p className="flex items-center gap-1.5 rounded-lg border bg-surface px-3 py-2 text-xs text-muted-foreground">{instant ? <Zap className="size-3.5 shrink-0 text-primary" /> : <Hourglass className="size-3.5 shrink-0" />} {confirmNote}</p>}
+            {confirmNote && <p className="flex items-center gap-1.5 rounded-2xl bg-surface px-3 py-2 text-sm text-muted-foreground">{instant ? <Zap className="size-3.5 shrink-0 text-primary" /> : <Hourglass className="size-3.5 shrink-0" />} {confirmNote}</p>}
             <div className="flex items-center justify-between gap-2">
-              <div className="text-sm font-medium">{useCustom ? "When do you need it?" : "Pick a day"}</div>
+              <div className="text-lg font-semibold">{useCustom ? "When do you need it?" : "Pick a day"}</div>
               {!noSlots && (
-                <button type="button" className="min-h-11 text-sm font-medium text-primary hover:underline sm:min-h-0" onClick={() => { setCustomTime(!customTime); setSlot(null); }}>
+                <button type="button" className="min-h-11 text-[15px] font-semibold underline decoration-2 underline-offset-4 hover:text-brand sm:min-h-0" onClick={() => { setCustomTime(!customTime); setSlot(null); }}>
                   {customTime ? "Show open times" : "Suggest another time"}
                 </button>
               )}
@@ -336,7 +336,7 @@ export function BookingRequestDialog({
               <div className="py-8 text-center"><Loader2 className="mx-auto size-5 animate-spin text-muted-foreground" /></div>
             ) : useCustom ? (
               <div className="space-y-3">
-                {noSlots && <p className="rounded-lg border bg-surface p-3 text-sm text-muted-foreground">{workerName} hasn't published open times yet. Suggest a time and they'll confirm.</p>}
+                {noSlots && <p className="rounded-2xl bg-surface p-3 text-sm text-muted-foreground">{workerName} hasn't published open times yet. Suggest a time and they'll confirm.</p>}
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div>
                     <Label htmlFor="req-date">Date</Label>
@@ -371,10 +371,10 @@ export function BookingRequestDialog({
                         role="tab"
                         aria-selected={active}
                         onClick={() => { setDayKey(key); setSlot(null); }}
-                        className={"flex min-h-16 min-w-16 shrink-0 flex-col items-center justify-center rounded-lg border px-3 transition-colors " + (active ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground/30")}
+                        className={"flex min-h-20 min-w-18 shrink-0 flex-col items-center justify-center rounded-3xl px-3 transition-colors " + (active ? "bg-ink text-ink-foreground" : "bg-surface hover:bg-primary-soft")}
                       >
                         <span className="text-xs">{first.toLocaleDateString(undefined, { weekday: "short" })}</span>
-                        <span className="text-lg font-semibold leading-tight">{first.getDate()}</span>
+                        <span className="font-display text-2xl font-semibold leading-tight">{first.getDate()}</span>
                         <span className="text-[11px] opacity-80">{first.toLocaleDateString(undefined, { month: "short" })}</span>
                       </button>
                     );
@@ -389,7 +389,7 @@ export function BookingRequestDialog({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSlot(s)}
-                        className={"min-h-11 rounded-lg border px-3 text-sm font-medium transition-colors " + (active ? "border-primary bg-primary-soft text-primary" : "hover:border-foreground/30")}
+                        className={"min-h-13 rounded-2xl px-3 font-semibold transition-colors " + (active ? "bg-ink text-ink-foreground" : "bg-surface hover:bg-primary-soft")}
                       >
                         {fmtTime(s.start)}
                       </button>
@@ -403,14 +403,14 @@ export function BookingRequestDialog({
 
         {step === 2 && (
           <div className="space-y-4">
-            <div className="rounded-lg border bg-surface p-3 text-sm">
+            <div className="rounded-2xl bg-surface p-3 text-sm">
               <div className="font-medium">{serviceName ?? "Service request"}{picked.length > 0 && <span className="font-normal text-muted-foreground"> + {picked.length} add-on{picked.length === 1 ? "" : "s"}</span>}</div>
               {interval && <div className="mt-0.5 text-muted-foreground">{fmtDay(interval.start)} · {fmtTime(interval.start)} – {fmtTime(interval.end)}</div>}
-              {confirmNote && <div className="mt-2 flex items-center gap-1.5 border-t pt-2 text-xs text-muted-foreground">{instant ? <Zap className="size-3.5 text-primary" /> : <Hourglass className="size-3.5" />} {confirmNote}</div>}
+              {confirmNote && <div className="mt-2 flex items-center gap-1.5 border-t pt-2 text-sm text-muted-foreground">{instant ? <Zap className="size-3.5 text-primary" /> : <Hourglass className="size-3.5" />} {confirmNote}</div>}
             </div>
 
             {blockedAsProvider && (
-              <div className="rounded-lg border p-3 text-sm">
+              <div className="rounded-2xl bg-surface p-4">
                 You're signed in as a service provider. Switch to your client side to book.
                 <Button asChild variant="outline" size="sm" className="mt-2"><Link to="/dashboard">Open my dashboard</Link></Button>
               </div>
@@ -426,7 +426,7 @@ export function BookingRequestDialog({
             <div>
               <Label htmlFor="client-whatsapp">Mobile / WhatsApp number</Label>
               <Input id="client-whatsapp" className="mt-1.5" type="tel" inputMode="tel" autoComplete="tel" value={whatsappNumber} onChange={(e) => setWhatsappNumber(e.target.value)} placeholder="+971 50 123 4567" maxLength={30} aria-describedby="client-whatsapp-privacy" />
-              <p id="client-whatsapp-privacy" className="mt-1 text-xs text-muted-foreground">Only shared with {workerName}, so they can confirm with you.</p>
+              <p id="client-whatsapp-privacy" className="mt-1 text-sm text-muted-foreground">Only shared with {workerName}, so they can confirm with you.</p>
             </div>
 
             <div>
@@ -450,7 +450,7 @@ export function BookingRequestDialog({
             </div>
 
             {isGuest && (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 You'll get a private link to follow your booking, and you can save it to an account afterwards.{" "}
                 <Link to="/auth" search={{ mode: "login", role: "", ref: "" }} className="font-medium text-primary hover:underline">Already have an account? Sign in</Link>
               </p>

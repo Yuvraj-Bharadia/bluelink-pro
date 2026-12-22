@@ -40,9 +40,9 @@ function ForgotPassword() {
     <div className="flex min-h-screen flex-col bg-background px-4 py-4 sm:px-8">
       <BackHomeBar />
       <div className="flex flex-1 items-center justify-center py-8">
-      <Card className="w-full max-w-md shadow-lifted">
+      <Card className="w-full max-w-md">
         <CardHeader>
-          <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">Reset your BlueLink password</h1>
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em]">Reset your BlueLink password</h1>
           <CardDescription>Enter your email and we'll send a reset link.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -65,7 +65,7 @@ function ForgotPassword() {
                 {loading ? "Sending…" : "Send reset link"}
               </Button>
               <div className="text-center text-sm">
-                <Link to="/auth" search={{ mode: "login" }} className="text-primary hover:underline">Back to sign in</Link>
+                <Link to="/auth" search={{ mode: "login" }} className="font-semibold underline underline-offset-4 hover:text-brand">Back to sign in</Link>
               </div>
             </form>
           )}

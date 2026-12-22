@@ -86,11 +86,11 @@ function Availability() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Clock className="size-5" /></span>Availability</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Availability</h1>
         <p className="text-muted-foreground">Set your recurring hours and block off specific dates.</p>
       </div>
 
-      <div className="flex items-start justify-between gap-4 rounded-xl border bg-card p-5">
+      <div className="flex items-start justify-between gap-4 rounded-3xl bg-card p-5">
         <div>
           <label htmlFor="approve-first" className="font-medium">Approve each request first</label>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -120,10 +120,10 @@ function Availability() {
               ))}
             </ul>
           )}
-          <div className="grid gap-3 rounded-lg border p-4 sm:grid-cols-[1fr_1fr_1fr_auto]">
+          <div className="grid gap-3 rounded-3xl bg-surface p-5 sm:grid-cols-[1fr_1fr_1fr_auto]">
             <div>
               <Label>Day</Label>
-              <select className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={newDay} onChange={(e) => setNewDay(Number(e.target.value))}>
+              <select className="mt-1 h-12 w-full rounded-2xl bg-surface px-4 text-base" value={newDay} onChange={(e) => setNewDay(Number(e.target.value))}>
                 {DAYS.map((d, i) => <option key={i} value={i}>{d}</option>)}
               </select>
             </div>
@@ -152,7 +152,7 @@ function Availability() {
               ))}
             </ul>
           )}
-          <div className="flex items-end gap-3 rounded-lg border p-4">
+          <div className="flex items-end gap-3 rounded-3xl bg-surface p-5">
             <div className="flex-1"><Label>Block a date</Label><Input type="date" value={exDate} onChange={(e) => setExDate(e.target.value)} /></div>
             <Button onClick={addException}><Plus className="me-2 size-4" />Block</Button>
           </div>
