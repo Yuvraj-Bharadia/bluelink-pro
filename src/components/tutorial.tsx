@@ -63,6 +63,9 @@ export function Tutorial() {
   const cardRef = useRef<HTMLDivElement>(null);
   const cardHeightRef = useRef(220);
   const playerRef = useRef<HTMLAudioElement | null>(null);
+  // Once someone has listened, the next caption's clip is fetched as soon as it shows.
+  const listenerRef = useRef(false);
+  const readyRef = useRef<{ url: string; player: HTMLAudioElement } | null>(null);
 
   const step = tour ? steps[index] : undefined;
   const t = (key: keyof typeof TUTORIAL_UI) => TUTORIAL_UI[key][lang];
@@ -186,7 +189,15 @@ export function Tutorial() {
     setCardHeight(cardRef.current.offsetHeight);
   }, [step, lang, box]);
 
-  if (!tour || !step || !box) return null;
+  const clipUrl = step ? `/api/tutorial-audio?${new URLSearchParams({ tour: step.tour, step: step.id, lang }).toString()}` : null;
+  useEffect(() => {
+    if (!clipUrl || !listenerRef.current || readyRef.current?.url === clipUrl) return;
+    const player = new Audio(clipUrl);
+    player.preload = "auto";
+    readyRef.current = { url: clipUrl, player };
+  }, [clipUrl]);
+
+  if (!tour || !step || !box || !clipUrl) return null;
 
   const changeLang = (value: string) => {
     if (!isTutorialLang(value)) return;
@@ -212,8 +223,9 @@ export function Tutorial() {
   const toggleAudio = () => {
     if (audio !== "idle") { stopAudio(); return; }
     const text = step.text[lang];
-    const params = new URLSearchParams({ tour: step.tour, step: step.id, lang });
-    const player = new Audio(`/api/tutorial-audio?${params.toString()}`);
+    listenerRef.current = true;
+    const player = readyRef.current?.url === clipUrl ? readyRef.current.player : new Audio(clipUrl);
+    readyRef.current = null;
     playerRef.current = player;
     setAudio("loading");
     const fail = () => {

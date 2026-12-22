@@ -126,6 +126,19 @@ function TutorialOverlay({ tour, index, onIndex, onLanguage, onClose }: OverlayP
   const [audioProblem, setAudioProblem] = useState(false);
   const stopSound = useRef<(() => void) | null>(null);
   const soundRequest = useRef(0);
+  // Once someone has listened, the next caption's clip link is fetched as soon as it shows.
+  const listener = useRef(false);
+  const clipLinks = useRef(new Map<string, Promise<string>>());
+  const clipLink = useCallback((stepId: string, lang: string) => {
+    const key = `${lang}:${stepId}`;
+    let link = clipLinks.current.get(key);
+    if (!link) {
+      link = getTutorialAudio({ step: stepId, lang }).then((answer) => answer.url);
+      link.catch(() => clipLinks.current.delete(key));
+      clipLinks.current.set(key, link);
+    }
+    return link;
+  }, []);
   const screen = useRef<Screen | null>(null);
   const step = tour.steps[index];
   const last = index === tour.steps.length - 1;
@@ -175,13 +188,19 @@ function TutorialOverlay({ tour, index, onIndex, onLanguage, onClose }: OverlayP
     return silence;
   }, [index, tour.lang, silence]);
 
+  const stepId = step?.id;
+  useEffect(() => {
+    if (stepId && listener.current) void clipLink(stepId, tour.lang).catch(() => {});
+  }, [stepId, tour.lang, clipLink]);
+
   const listen = async () => {
     if (!step) return;
     if (sound !== "idle") return silence();
     const request = ++soundRequest.current;
     setSound("loading");
     try {
-      const { url } = await getTutorialAudio({ step: step.id, lang: tour.lang });
+      listener.current = true;
+      const url = await clipLink(step.id, tour.lang);
       if (request !== soundRequest.current) return;
       setSound("playing");
       stopSound.current = playClip(url, (failed) => {

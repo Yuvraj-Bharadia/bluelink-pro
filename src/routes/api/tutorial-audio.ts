@@ -28,7 +28,8 @@ export const Route = createFileRoute("/api/tutorial-audio")({
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const path = `${lang}/${tour}-${step}-${await textHash(text)}.wav`;
-        const saved = await supabaseAdmin.storage.from(BUCKET).download(path);
+        // Passed on as it arrives, so the browser starts playing before the whole clip is here.
+        const saved = await supabaseAdmin.storage.from(BUCKET).download(path).asStream();
         if (saved.data) return new Response(saved.data, { headers: audioHeaders });
 
         try {
