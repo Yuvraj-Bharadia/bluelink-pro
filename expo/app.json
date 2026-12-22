@@ -32,7 +32,11 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.bluelinkpro.hjz92w"
+      "package": "app.bluelinkpro.hjz92w",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
     }
   }
 }
