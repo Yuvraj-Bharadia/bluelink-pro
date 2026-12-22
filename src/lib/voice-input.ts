@@ -6,6 +6,19 @@ export const VOICE_MIN_BYTES = 1024;
 /** 30 seconds of 16 kHz mono 16-bit audio is just under 1 MB. */
 export const VOICE_MAX_BYTES = 1_200_000;
 
+/** A clip whose loudest moment stays below this (about -54 dB) holds no sound a microphone picked up. */
+export const VOICE_SILENCE_PEAK = 0.002;
+
+/** The loudest moment in the samples, 0 (silence) to 1. */
+export function peakLevel(samples: Float32Array): number {
+  let peak = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const v = Math.abs(samples[i] ?? 0);
+    if (v > peak) peak = v;
+  }
+  return peak;
+}
+
 /** Why a recording can't be sent, or null when it can. */
 export function voiceClipError(size: number, type: string): string | null {
   if (type !== "audio/wav") return "That recording format isn't supported.";
@@ -30,7 +43,7 @@ export function encodeWav(samples: Float32Array, sampleRate: number): Blob {
 }
 
 /** Browser only: turns whatever the microphone recorded into a small mono WAV every speech model reads. */
-export async function recordingToWav(recording: Blob): Promise<Blob> {
+export async function recordingToWav(recording: Blob): Promise<{ wav: Blob; peak: number }> {
   const context = new AudioContext();
   try {
     const decoded = await context.decodeAudioData(await recording.arrayBuffer());
@@ -41,9 +54,27 @@ export async function recordingToWav(recording: Blob): Promise<Blob> {
     source.connect(offline.destination);
     source.start();
     const rendered = await offline.startRendering();
-    return encodeWav(rendered.getChannelData(0), VOICE_SAMPLE_RATE);
+    const samples = rendered.getChannelData(0);
+    return { wav: encodeWav(samples, VOICE_SAMPLE_RATE), peak: peakLevel(samples) };
   } finally {
     void context.close();
+  }
+}
+
+/** Browser only: reports how loud the microphone is ten times a second, until the returned function is called. */
+export function watchLevel(stream: MediaStream, onLevel: (peak: number) => void): () => void {
+  try {
+    const context = new AudioContext();
+    void context.resume();
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 1024;
+    context.createMediaStreamSource(stream).connect(analyser);
+    const data = new Float32Array(analyser.fftSize);
+    const timer = setInterval(() => { analyser.getFloatTimeDomainData(data); onLevel(peakLevel(data)); }, 100);
+    return () => { clearInterval(timer); void context.close(); };
+  } catch {
+    // No meter in this browser; recording still works.
+    return () => {};
   }
 }
 

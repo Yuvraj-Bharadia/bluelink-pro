@@ -7,7 +7,7 @@ import { suggestServices, transcribeSpokenNeed } from "@/lib/ai-search.functions
 import { AI_QUERY_MAX, type ServiceSuggestion } from "@/lib/ai-search";
 import { findArea } from "@/lib/uae-areas";
 import { providerTypeLabel } from "@/lib/provider-type";
-import { VOICE_MAX_SECONDS, languageName, recordingToWav, voiceClipError } from "@/lib/voice-input";
+import { VOICE_MAX_SECONDS, VOICE_SILENCE_PEAK, languageName, recordingToWav, voiceClipError, watchLevel } from "@/lib/voice-input";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Languages, Loader2, MapPin, Mic, Sparkles, Square } from "lucide-react";
@@ -53,10 +53,16 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
   const starting = useRef(false);
   const stopGuard = useRef<number | null>(null);
   const discard = useRef(false);
+  // How loud the microphone is right now, and whether it has picked up anything in this recording.
+  const [level, setLevel] = useState(0);
+  const [heardSound, setHeardSound] = useState(false);
+  const stopMeter = useRef<(() => void) | null>(null);
 
   const releaseMicrophone = () => {
     microphone.current?.getTracks().forEach((track) => track.stop());
     microphone.current = null;
+    stopMeter.current?.();
+    stopMeter.current = null;
     if (stopGuard.current !== null) { window.clearTimeout(stopGuard.current); stopGuard.current = null; }
   };
 
@@ -105,14 +111,20 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
   const sendRecording = async (recording: Blob) => {
     setVoice("working");
     try {
-      const wav = await recordingToWav(recording);
+      const { wav, peak } = await recordingToWav(recording);
+      console.info("Voice request recorded", { type: recording.type, bytes: recording.size, seconds: Math.round(wav.size / 3200) / 10, peak: Number(peak.toFixed(4)) });
+      // A muted or wrong microphone records pure silence: say so instead of sending it.
+      if (peak < VOICE_SILENCE_PEAK) {
+        toast.error("Your microphone didn't pick up any sound. Check it isn't muted, or choose another microphone in your browser's settings, then try again.", { duration: 9000 });
+        return;
+      }
       const problem = voiceClipError(wav.size, wav.type);
       if (problem) { toast.error(problem); return; }
       const form = new FormData();
       form.append("audio", wav, "request.wav");
       const heard = await transcribe({ data: form });
       if (heard.error || heard.text.trim().length < 3) {
-        toast.error(heard.error ?? "We couldn't make out any words. Please try again or type it instead.");
+        toast.error(heard.error ?? "We heard sound but couldn't make out any words. Speak a little closer to the microphone, or type it instead.");
         return;
       }
       setText(heard.text);
@@ -146,6 +158,12 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
     // The page was left while the browser was asking for permission.
     if (discard.current) { stream.getTracks().forEach((track) => track.stop()); return; }
     microphone.current = stream;
+    setLevel(0);
+    setHeardSound(false);
+    stopMeter.current = watchLevel(stream, (peak) => {
+      setLevel(peak);
+      if (peak >= VOICE_SILENCE_PEAK) setHeardSound(true);
+    });
     const chunks: Blob[] = [];
     try {
       const next = new MediaRecorder(stream);
@@ -232,11 +250,20 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
           </div>
         </div>
         {voice !== "idle" && (
-          <p className="px-3 pb-1 pt-2 text-xs text-muted-foreground" role="status" aria-live="polite">
-            {voice === "recording"
-              ? `Listening… speak in any language, then tap stop. Up to ${VOICE_MAX_SECONDS} seconds.`
-              : "Writing down what you said…"}
-          </p>
+          <div className="px-3 pb-1 pt-2">
+            {voice === "recording" && (
+              <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true" data-testid="voice-level">
+                <div className="h-full rounded-full bg-primary transition-[width] duration-100" style={{ width: `${Math.min(100, Math.round(Math.sqrt(level) * 100))}%` }} />
+              </div>
+            )}
+            <p className={"text-xs " + (voice === "recording" && !heardSound && seconds >= 2 ? "font-medium text-destructive" : "text-muted-foreground")} role="status" aria-live="polite">
+              {voice !== "recording"
+                ? "Writing down what you said…"
+                : !heardSound && seconds >= 2
+                  ? "We can't hear anything yet. Check your microphone isn't muted, or choose another one in your browser's settings."
+                  : `Listening… speak in any language, then tap stop. Up to ${VOICE_MAX_SECONDS} seconds.`}
+            </p>
+          </div>
         )}
       </form>
 
