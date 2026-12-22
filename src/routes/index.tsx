@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { AiSearch } from "@/components/ai-search";
+import { PlainSearch } from "@/components/plain-search";
 import { ProviderCard } from "@/components/provider-card";
 import { ServiceArt, type ServicePicture } from "@/components/brand/service-art";
 import { SiteHeader } from "@/components/site-header";
@@ -128,7 +128,7 @@ function Landing() {
               <img src={electricianImg} alt="An electrician at work" width={520} height={480} className="absolute -bottom-3 -right-3 box-content h-[20.6rem] w-[17rem] rounded-[6.25rem] border-[12px] border-sky object-cover object-[38%_50%]" />
             </div>
           </div>
-          <AiSearch className="relative z-10" />
+          <PlainSearch className="relative z-10" />
           <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-1 px-2">
             <li className="font-semibold">We are launching soon</li>
             <li>Verified badges after document checks</li>

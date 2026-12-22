@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { EmptyState } from "@/components/empty-state";
 import { AiSearch } from "@/components/ai-search";
+import { SearchAnswer } from "@/components/search-answer";
 import { ResponsiveSheet } from "@/components/responsive-sheet";
 import { ProviderCard, RatingText } from "@/components/provider-card";
 import { Search as SearchIcon, MapPin, Star, Crosshair, X, Map as MapIcon, List, SlidersHorizontal, BadgeCheck } from "lucide-react";
@@ -16,10 +17,13 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { detectLocation, formatKm, loadLocation, saveLocation, type Point } from "@/lib/geo";
+import { useAskedServices } from "@/lib/asked-services";
 import { UAE_AREAS, findArea } from "@/lib/uae-areas";
 import { PROVIDER_TYPES, isProviderType } from "@/lib/provider-type";
 
 const searchSchema = z.object({
+  // Plain words from a search box; the assistant turns them into the filters below.
+  ask: fallback(z.string().optional(), undefined).optional(),
   q: fallback(z.string(), "").default(""),
   category: fallback(z.string().optional(), undefined).optional(),
   verified: fallback(z.boolean(), false).default(false),
@@ -72,7 +76,7 @@ const SORTS = [
 ] as const;
 
 function SearchPage() {
-  const { q, category, verified, sort, near, type } = Route.useSearch();
+  const { ask: asked, q, category, verified, sort, near, type } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
   const [myLoc, setMyLoc] = useState<Point | null>(null);
   const [locating, setLocating] = useState(false);
@@ -126,11 +130,32 @@ function SearchPage() {
     return (categories ?? []).filter((c) => c.parent_category_id === parentId);
   }, [categories, activeCat]);
 
+  // Words were asked and no filter chosen from them yet: let the assistant choose, then fill in the filters.
+  const ask = (asked ?? "").trim();
+  const reading = !!ask && !category && !q;
+  const slugs = useMemo(() => categories?.map((c) => c.slug), [categories]);
+  const { suggestion, settled } = useAskedServices(ask, reading, slugs);
+  useEffect(() => {
+    if (!reading || !settled) return;
+    const best = suggestion?.categories[0];
+    const area = findArea(suggestion?.area ?? undefined)?.slug;
+    void navigate({
+      replace: true,
+      search: (prev: SearchParams) => ({
+        ...prev,
+        ...(best ? { category: best } : { q: ask }),
+        ...(area ? { near: area, sort: "distance" as const } : {}),
+        ...(suggestion?.providerType ? { type: suggestion.providerType } : {}),
+        ...(suggestion?.verifiedOnly ? { verified: true } : {}),
+      }),
+    });
+  }, [ask, navigate, reading, settled, suggestion]);
+
   const {
-    data: pages, isLoading, isError, hasNextPage, fetchNextPage, isFetchingNextPage,
+    data: pages, isLoading: loadingWorkers, isError, hasNextPage, fetchNextPage, isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ["workers-search", q, category, verified, sort, providerType, loc?.lat, loc?.lng, categories?.length],
-    enabled: !category || !!categories,
+    enabled: !reading && (!category || !!categories),
     initialPageParam: 0,
     queryFn: async ({ pageParam }): Promise<WorkerRow[]> => {
       let categoryIds: string[] | null = null;
@@ -157,6 +182,7 @@ function SearchPage() {
     getNextPageParam: (lastPage, allPages) =>
       lastPage.length < PAGE_SIZE ? undefined : allPages.reduce((n, p) => n + p.length, 0),
   });
+  const isLoading = reading || loadingWorkers;
   const workers = useMemo(() => {
     if (!pages) return undefined;
     const seen = new Set<string>();
@@ -223,26 +249,41 @@ function SearchPage() {
       <div className="bg-sky pb-8">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">Find a service</h1>
-          <p className="mt-3 max-w-2xl text-lg">Describe the job, or browse services below. Companies and independent service providers across the UAE.</p>
-          <AiSearch className="relative z-10 mt-6" tour="search-box" />
+          {!ask && <p className="mt-3 max-w-2xl text-lg">Describe the job, or browse services below. Companies and independent service providers across the UAE.</p>}
+          <AiSearch className="relative z-10 mt-6" tour="search-box" ask={ask} near={near} busy={reading} />
+          {ask && (
+            <SearchAnswer
+              ask={ask}
+              reading={reading}
+              suggestion={suggestion}
+              category={category}
+              nameOf={(slug) => categories?.find((c) => c.slug === slug)?.name ?? slug}
+              onPick={(slug) => setParam({ category: slug, q: "" })}
+              onWords={() => setParam({ category: undefined, q: ask })}
+              onBrowse={() => setParam({ category: undefined, ask: undefined })}
+            />
+          )}
         </div>
       </div>
       <div className="mx-auto max-w-7xl px-4 pb-20 pt-2 text-[17px] sm:px-6 lg:px-8">
         <div data-tour="search-filters" className="mt-8">
+          {/* The assistant's answer already lists the services that fit, so the full list steps aside. */}
+          {!(ask && !q) && (
           <div className="scroll-row -mx-4 gap-2 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:px-0" aria-label="Services">
-            <Chip active={!category} onClick={() => setParam({ category: undefined })}>All services</Chip>
+            <Chip active={!category} onClick={() => setParam({ category: undefined, ask: undefined, ...(q === ask ? { q: "" } : {}) })}>All services</Chip>
             {parents.map((c) => (
               <Chip
                 key={c.id}
                 active={activeCat?.id === c.id || activeCat?.parent_category_id === c.id}
-                onClick={() => setParam({ category: c.slug })}
+                onClick={() => setParam({ category: c.slug, ask: undefined, ...(q === ask ? { q: "" } : {}) })}
               >
                 {c.name}
               </Chip>
             ))}
           </div>
+          )}
 
-          {children.length > 0 && (
+          {children.length > 0 && !(ask && !q) && (
             <div className="scroll-row -mx-4 mt-2 gap-2 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:px-0" aria-label="More specific services">
               {children.map((c) => (
                 <Chip key={c.id} subtle active={category === c.slug} onClick={() => setParam({ category: c.slug })}>{c.name}</Chip>
@@ -278,7 +319,7 @@ function SearchPage() {
               </div>
             </div>
             {q && (
-              <Chip active onClick={() => setParam({ q: "" })}><X className="size-3.5" /> “{q.length > 28 ? q.slice(0, 28) + "…" : q}”</Chip>
+              <Chip active onClick={() => setParam({ q: "", ask: undefined })}><X className="size-3.5" /> “{q.length > 28 ? q.slice(0, 28) + "…" : q}”</Chip>
             )}
             <div className="ms-auto flex rounded-2xl bg-surface p-1" role="group" aria-label="View">
               <button

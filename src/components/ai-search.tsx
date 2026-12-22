@@ -1,63 +1,44 @@
 import { useEffect, useRef, useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { supabase } from "@/integrations/supabase/client";
-import { suggestServices, transcribeSpokenNeed } from "@/lib/ai-search.functions";
-import { AI_QUERY_MAX, type ServiceSuggestion } from "@/lib/ai-search";
-import { matchServices } from "@/lib/service-match";
+import { transcribeSpokenNeed } from "@/lib/ai-search.functions";
+import { AI_QUERY_MAX } from "@/lib/ai-search";
 import { UAE_AREAS, findArea } from "@/lib/uae-areas";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { providerTypeLabel } from "@/lib/provider-type";
 import { VOICE_MAX_SECONDS, VOICE_SILENCE_PEAK, languageName, recordingToWav, voiceClipError, watchLevel } from "@/lib/voice-input";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Languages, Loader2, MapPin, Mic, Square } from "lucide-react";
+import { Languages, Loader2, Mic, Square } from "lucide-react";
 
 const EMIRATES = Array.from(new Set(UAE_AREAS.map((a) => a.emirate)));
 const EXAMPLES = ["AC leaking in Marina", "Need a math tutor twice a week", "Deep clean 2BR apartment"];
 
+// The last spoken request, kept while moving from another page to the search page.
+let lastSpoken: { text: string; language: string | null } | null = null;
+
 /**
- * "What do you need help with today?" Turns a plain sentence into suggested
- * services and filters, then opens the search with them filled in.
+ * "What do you need help with today?" Takes typed or spoken words and an area, then
+ * opens the search page, where the assistant picks the services (see `asked-services`).
  */
-export function AiSearch({ className = "", tour = "home-search" }: { className?: string; tour?: string }) {
+export function AiSearch({ className = "", tour, ask = "", near, busy = false }: {
+  className?: string;
+  tour: string;
+  /** What was asked already, when this box sits on the search page. */
+  ask?: string;
+  near?: string | undefined;
+  /** The assistant is still reading the last request. */
+  busy?: boolean;
+}) {
   const navigate = useNavigate();
-  const suggest = useServerFn(suggestServices);
-  const [text, setText] = useState("");
-  const [asked, setAsked] = useState("");
-  const [where, setWhere] = useState("");
-  const [matched, setMatched] = useState<ServiceSuggestion | null>(null);
-
-  const { data: categories } = useQuery({
-    queryKey: ["categories"],
-    staleTime: 10 * 60_000,
-    queryFn: async () =>
-      (await supabase.from("categories").select("id, name, slug, parent_category_id, sort_order").eq("is_active", true).order("sort_order")).data ?? [],
-  });
-
-  const keywordSearch = (q: string) => navigate({ to: "/search", search: { q, ...(where ? { near: where, sort: "distance" as const } : {}) } });
-
-  // The assistant found nothing or can't be reached: match everyday words, then try a plain keyword search.
-  const fallBack = (query: string) => {
-    const found = matchServices(query, (categories ?? []).map((c) => c.slug));
-    if (found) setMatched(found); else void keywordSearch(query);
-  };
-
-  const mutation = useMutation({
-    mutationFn: (query: string) => suggest({ data: { query } }),
-    onSuccess: (result, query) => {
-      if (!result.suggestion || result.suggestion.categories.length === 0) fallBack(query);
-    },
-    onError: (_error, query) => fallBack(query),
-  });
+  const [text, setText] = useState(ask);
+  const [where, setWhere] = useState(findArea(near)?.slug ?? "");
+  useEffect(() => { setText(ask); }, [ask]);
+  useEffect(() => { setWhere(findArea(near)?.slug ?? ""); }, [near]);
 
   // Speaking instead of typing: record up to 30 seconds, write it down, then match it like typed text.
   const transcribe = useServerFn(transcribeSpokenNeed);
   const [voice, setVoice] = useState<"idle" | "recording" | "working">("idle");
   const [seconds, setSeconds] = useState(0);
-  const [spoken, setSpoken] = useState<string | null>(null);
-  const [heardLanguage, setHeardLanguage] = useState<string | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const microphone = useRef<MediaStream | null>(null);
   const starting = useRef(false);
@@ -138,8 +119,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
         return;
       }
       setText(heard.text);
-      setSpoken(heard.text);
-      setHeardLanguage(heard.language);
+      lastSpoken = { text: heard.text.trim(), language: heard.language };
       run(heard.text);
     } catch {
       toast.error("We couldn't hear that. Please try again or type it instead.");
@@ -150,7 +130,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
 
   const startRecording = async () => {
     // One recording at a time: a second tap while the browser asks for permission must not open a second microphone.
-    if (voice !== "idle" || mutation.isPending || starting.current || recorder.current) return;
+    if (voice !== "idle" || busy || starting.current || recorder.current) return;
     if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       toast.error("This browser can't record your voice. Please type your request instead.");
       return;
@@ -199,26 +179,16 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
   };
 
   const run = (value: string) => {
-    const query = value.trim().slice(0, AI_QUERY_MAX);
-    if (mutation.isPending) return;
-    if (query.length < 3) { if (where) void keywordSearch(""); else document.getElementById(`${tour}-need`)?.focus(); return; }
-    setAsked(query);
-    setMatched(null);
-    mutation.mutate(query);
+    const words = value.trim().slice(0, AI_QUERY_MAX);
+    if (busy) return;
+    if (!words && !where) { document.getElementById(`${tour}-need`)?.focus(); return; }
+    void navigate({
+      to: "/search",
+      search: { ...(words ? { ask: words } : {}), ...(where ? { near: where, sort: "distance" as const } : {}) },
+    });
   };
 
-  const suggestion: ServiceSuggestion | null =
-    mutation.data?.suggestion && mutation.data.suggestion.categories.length > 0 ? mutation.data.suggestion : matched;
-  const nameOf = (slug: string) => categories?.find((c) => c.slug === slug)?.name ?? slug;
-  const area = findArea(where || suggestion?.area);
-  const heardIn = spoken !== null && spoken === asked ? languageName(heardLanguage ?? suggestion?.language) : null;
-  const filters = (category: string) => ({
-    category,
-    ...(area ? { near: area.slug, sort: "distance" as const } : {}),
-    ...(suggestion?.providerType ? { type: suggestion.providerType } : {}),
-    ...(suggestion?.verifiedOnly ? { verified: true } : {}),
-  });
-
+  const heardIn = ask && lastSpoken?.text === ask ? languageName(lastSpoken.language) : null;
   const listening = voice === "recording";
   return (
     <div className={className}>
@@ -259,7 +229,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
           <button
             type="button"
             className={"flex h-15 min-w-15 items-center justify-center gap-2 rounded-[1.4rem] px-4 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 " + (listening ? "bg-destructive text-destructive-foreground" : "bg-sky text-foreground hover:bg-mango")}
-            disabled={voice === "working" || mutation.isPending}
+            disabled={voice === "working" || busy}
             aria-pressed={listening}
             aria-label={listening ? "Stop and send" : "Speak your request"}
             title={listening ? "Stop and send" : "Speak your request in any language"}
@@ -268,9 +238,9 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
             {voice === "working" ? <Loader2 className="size-6 animate-spin" /> : listening ? <Square className="size-5 fill-current" /> : <Mic className="size-6" />}
             {listening && <span className="tabular-nums">0:{String(seconds).padStart(2, "0")}</span>}
           </button>
-          <Button type="submit" size="lg" className="h-15 flex-1 rounded-[1.4rem] sm:h-15 md:flex-none" disabled={mutation.isPending || voice !== "idle"}>
-            {mutation.isPending && <Loader2 className="size-5 animate-spin" />}
-            {mutation.isPending ? "Matching…" : "Find services"}
+          <Button type="submit" size="lg" className="h-15 flex-1 rounded-[1.4rem] sm:h-15 md:flex-none" disabled={busy || voice !== "idle"}>
+            {busy && <Loader2 className="size-5 animate-spin" />}
+            {busy ? "Searching…" : "Find services"}
           </Button>
         </div>
       </form>
@@ -292,7 +262,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
         </div>
       )}
 
-      {!suggestion && !mutation.isPending && voice === "idle" && (
+      {!ask && voice === "idle" && (
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 px-2">
           <span>Try</span>
           {EXAMPLES.map((example) => (
@@ -303,40 +273,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
         </div>
       )}
 
-      {mutation.isPending && <p className="mt-4 px-2" role="status">Finding the right services for “{asked}”…</p>}
-
-      {suggestion && (
-        <div className="mt-3 rounded-[2rem] bg-card p-6 text-card-foreground shadow-lifted" role="status" aria-live="polite">
-          {heardIn && <p className="mb-2 inline-flex items-center gap-1.5 text-muted-foreground"><Languages className="size-4" /> Heard in {heardIn}</p>}
-          <p className="font-display text-2xl font-semibold">{suggestion.summary || `Here's what fits “${asked}”.`}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {suggestion.categories.map((slug, i) => (
-              <Link
-                key={slug}
-                to="/search"
-                search={filters(slug)}
-                className={"inline-flex min-h-12 items-center rounded-2xl px-5 font-semibold transition-colors hover:bg-mango " + (i === 0 ? "bg-sky" : "bg-surface")}
-              >
-                {nameOf(slug)}
-              </Link>
-            ))}
-          </div>
-          {(area || suggestion.providerType || suggestion.verifiedOnly) && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
-              <span>Filters filled in:</span>
-              {area && <span className="inline-flex items-center gap-1"><MapPin className="size-4" /> Near {area.name}</span>}
-              {suggestion.providerType && <span>{providerTypeLabel(suggestion.providerType, "label")}</span>}
-              {suggestion.verifiedOnly && <span>Verified only</span>}
-            </div>
-          )}
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Button asChild size="lg">
-              <Link to="/search" search={filters(suggestion.categories[0] ?? "")}>Show matching services <ArrowRight className="size-4" /></Link>
-            </Button>
-            <Button variant="ghost" size="lg" onClick={() => keywordSearch(asked)}>Search “{asked.length > 24 ? asked.slice(0, 24) + "…" : asked}” instead</Button>
-          </div>
-        </div>
-      )}
+      {heardIn && <p className="mt-4 inline-flex items-center gap-1.5 px-2"><Languages className="size-4" /> Heard in {heardIn}</p>}
     </div>
   );
 }
