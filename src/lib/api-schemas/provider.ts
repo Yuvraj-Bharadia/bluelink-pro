@@ -31,6 +31,8 @@ export const ProviderDetail = ProviderSummary.omit({ areaName: true }).extend({
   languages: z.array(z.string()),
   requiresApproval: z.boolean(),
   services: z.array(z.string()),
+  // Services that can be chosen when asking for a booking.
+  bookable: z.array(z.object({ id: z.uuid(), name: z.string() })),
   areas: z.array(z.string()),
   reviews: z.array(ProviderReview),
 });

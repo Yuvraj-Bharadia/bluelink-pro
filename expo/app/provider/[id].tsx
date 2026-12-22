@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LoadProblem } from "@/components/bluelink/LoadProblem";
 import { ProviderAvatar } from "@/components/bluelink/ProviderAvatar";
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { ApiError, getProvider, type GetProviderOutput } from "@/lib/api.gen";
 import { providerKind, ratingLabel, reviewDate } from "@/lib/format";
@@ -60,6 +61,7 @@ export default function ProviderScreen() {
     void load();
   }, [load]);
 
+  const ready = state.status === "ready" ? state.provider : null;
   let body: React.ReactNode;
   if (state.status === "loading") {
     body = (
@@ -188,10 +190,23 @@ export default function ProviderScreen() {
       <ScrollView
         className="flex-1 bg-background"
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ ...readable, paddingHorizontal: 20, paddingBottom: insets.bottom + 32 }}
+        contentContainerStyle={{ ...readable, paddingHorizontal: 20, paddingBottom: 32 + (ready ? 0 : insets.bottom) }}
       >
         {body}
       </ScrollView>
+      {ready ? (
+        <View
+          className="gap-stack border-t-hairline border-border bg-background px-margin pt-item"
+          style={{ paddingBottom: insets.bottom + 12 }}
+        >
+          <Text className="text-center text-[13px] text-muted-foreground">
+            {ready.requiresApproval
+              ? "They confirm each request before it's booked."
+              : "Open times are confirmed straight away."}
+          </Text>
+          <Button onPress={() => router.push({ pathname: "/book/[id]", params: { id: ready.id } })}>Request a booking</Button>
+        </View>
+      ) : null}
     </>
   );
 }

@@ -43,8 +43,8 @@ export const Route = createFileRoute("/api/public/providers/$id")({
           const skillIds = (skillLinks.data ?? []).map((s) => s.skill_id);
           const [categories, skills] = await Promise.all([
             categoryIds.length
-              ? supabase.from("categories").select("name").in("id", categoryIds)
-              : Promise.resolve({ data: [] as { name: string }[] }),
+              ? supabase.from("categories").select("id, name").in("id", categoryIds).order("name")
+              : Promise.resolve({ data: [] as { id: string; name: string }[] }),
             skillIds.length
               ? supabase.from("skills").select("name").in("id", skillIds)
               : Promise.resolve({ data: [] as { name: string }[] }),
@@ -71,6 +71,7 @@ export const Route = createFileRoute("/api/public/providers/$id")({
             languages: worker.languages ?? [],
             requiresApproval: worker.requires_approval,
             services: [...new Set(services)],
+            bookable: (categories.data ?? []).map((c) => ({ id: c.id, name: c.name })),
             areas: [...new Set((areas.data ?? []).map((a) => a.name).filter((n): n is string => Boolean(n)))],
             reviews: (reviews.data ?? []).map((r) => ({
               id: r.id,

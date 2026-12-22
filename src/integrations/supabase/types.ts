@@ -82,6 +82,25 @@ export type Database = {
         }
         Relationships: []
       }
+      api_rate_limits: {
+        Row: {
+          hits: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          hits?: number
+          key: string
+          window_start: string
+        }
+        Update: {
+          hits?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       availability_exceptions: {
         Row: {
           date: string
@@ -1593,6 +1612,10 @@ export type Database = {
       }
     }
     Functions: {
+      api_rate_hit: {
+        Args: { _key: string; _limit: number; _window_seconds: number }
+        Returns: boolean
+      }
       can_view_worker: { Args: { _wid: string }; Returns: boolean }
       cancel_guest_request: { Args: { _token: string }; Returns: boolean }
       claim_guest_requests: { Args: { _tokens: string[] }; Returns: number }

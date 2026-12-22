@@ -1,7 +1,6 @@
 import { SymbolView } from "expo-symbols";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LoadProblem } from "@/components/bluelink/LoadProblem";
 import { ProviderRow, type ProviderSummary } from "@/components/bluelink/ProviderRow";
@@ -12,6 +11,7 @@ import { readable } from "@/lib/layout";
 import { isBackendAvailable } from "@/lib/lovable-api";
 import { serviceIcon } from "@/lib/services";
 import { symbolProps } from "@/lib/symbols";
+import { useTabScreenPadding } from "@/lib/tab-insets";
 import { useThemeColors } from "@/lib/theme";
 
 type Service = ListServicesOutput["services"][number];
@@ -36,7 +36,7 @@ function SkeletonRows() {
 }
 
 export default function ExploreScreen() {
-  const insets = useSafeAreaInsets();
+  const padding = useTabScreenPadding();
   const c = useThemeColors();
   const [services, setServices] = useState<Service[]>([]);
   const [serviceId, setServiceId] = useState<string | null>(null);
@@ -245,7 +245,7 @@ export default function ExploreScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={c.primary} />}
-        contentContainerStyle={{ ...readable, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 32 }}
+        contentContainerStyle={{ ...readable, ...padding }}
       />
     </KeyboardAvoidingView>
   );

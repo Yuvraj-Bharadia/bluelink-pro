@@ -44,7 +44,8 @@
 - [x] Microphone on the assistant box: speak in any language, written down with Gemini 3.5 Transcribe
 
 # Native phone app
-- [x] Phone app added beside the website with BlueLink's look: browse services, search providers, provider page with hiring prices and reviews
-- [ ] Connect phone sign-in (waits for the phone's account link, which Lovable creates at the start of the next message); until then the phone shows "couldn't load"
-- [ ] Phone booking requests (guest and signed-in), My bookings, account screen with sign-out and account deletion, bottom tabs
-- [ ] Check the phone app with real providers in Quick view and test account permissions
+- [x] Phone app beside the website: browse services, search providers, provider page with hiring prices and reviews
+- [x] Phone sign-in and sign-up with the website's accounts, account screen with sign-out and account deletion, privacy screen
+- [x] Phone booking requests (guest and signed-in), Bookings tab with cancel, guest bookings move to the account on sign-in, bottom tabs
+- [ ] Check the phone app on a real iPhone and Android phone (only Quick view was tested)
+- [ ] Before the stores: public privacy policy page and account-deletion page on the website, app icon from the BlueLink logo; Google sign-in and password reset are website-only for now

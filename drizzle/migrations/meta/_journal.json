@@ -127,6 +127,13 @@
       "when": 1797929633356,
       "tag": "0017_provider_approval_by_default",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797936434464,
+      "tag": "0018_phone_api_rate_limits",
+      "breakpoints": true
     }
   ]
 }
