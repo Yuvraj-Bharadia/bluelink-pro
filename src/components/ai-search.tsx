@@ -49,16 +49,58 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
   const [spoken, setSpoken] = useState<string | null>(null);
   const [heardLanguage, setHeardLanguage] = useState<string | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
+  const microphone = useRef<MediaStream | null>(null);
+  const starting = useRef(false);
+  const stopGuard = useRef<number | null>(null);
   const discard = useRef(false);
+
+  const releaseMicrophone = () => {
+    microphone.current?.getTracks().forEach((track) => track.stop());
+    microphone.current = null;
+    if (stopGuard.current !== null) { window.clearTimeout(stopGuard.current); stopGuard.current = null; }
+  };
+
+  // Stopping always ends the listening state at once, even if the browser's recorder misbehaves.
+  const stopRecording = () => {
+    const current = recorder.current;
+    if (!current) { releaseMicrophone(); setVoice((state) => (state === "recording" ? "idle" : state)); return; }
+    setVoice("working");
+    try {
+      if (current.state !== "inactive") current.stop();
+    } catch {
+      // Already stopped; the fallback below tidies up.
+    }
+    // If the browser never reports the recording as finished, give up rather than listen forever.
+    if (stopGuard.current === null) {
+      stopGuard.current = window.setTimeout(() => {
+        stopGuard.current = null;
+        if (recorder.current !== current) return;
+        recorder.current = null;
+        releaseMicrophone();
+        setVoice("idle");
+        if (!discard.current) toast.error("We couldn't hear that. Please try again or type it instead.");
+      }, 4000);
+    }
+  };
 
   useEffect(() => {
     if (voice !== "recording") return;
     const timer = window.setInterval(() => setSeconds((n) => n + 1), 1000);
     return () => window.clearInterval(timer);
   }, [voice]);
-  useEffect(() => { if (voice === "recording" && seconds >= VOICE_MAX_SECONDS) recorder.current?.stop(); }, [voice, seconds]);
+  // `stopRecording` reads only refs and stable setters.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (voice === "recording" && seconds >= VOICE_MAX_SECONDS) stopRecording(); }, [voice, seconds]);
   // Leaving the page mid-recording switches the microphone off without sending anything.
-  useEffect(() => () => { discard.current = true; if (recorder.current?.state === "recording") recorder.current.stop(); }, []);
+  useEffect(() => {
+    discard.current = false;
+    return () => {
+      discard.current = true;
+      try { if (recorder.current && recorder.current.state !== "inactive") recorder.current.stop(); } catch { /* already stopped */ }
+      recorder.current = null;
+      releaseMicrophone();
+    };
+  }, []);
 
   const sendRecording = async (recording: Blob) => {
     setVoice("working");
@@ -85,31 +127,47 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
   };
 
   const startRecording = async () => {
-    if (voice !== "idle" || mutation.isPending) return;
+    // One recording at a time: a second tap while the browser asks for permission must not open a second microphone.
+    if (voice !== "idle" || mutation.isPending || starting.current || recorder.current) return;
     if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       toast.error("This browser can't record your voice. Please type your request instead.");
       return;
     }
     let stream: MediaStream;
+    starting.current = true;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
       toast.error("Allow microphone access in your browser to speak your request.");
       return;
+    } finally {
+      starting.current = false;
     }
+    // The page was left while the browser was asking for permission.
+    if (discard.current) { stream.getTracks().forEach((track) => track.stop()); return; }
+    microphone.current = stream;
     const chunks: Blob[] = [];
-    const next = new MediaRecorder(stream);
-    next.ondataavailable = (event) => { if (event.data.size > 0) chunks.push(event.data); };
-    next.onstop = () => {
-      stream.getTracks().forEach((track) => track.stop());
+    try {
+      const next = new MediaRecorder(stream);
+      next.ondataavailable = (event) => { if (event.data.size > 0) chunks.push(event.data); };
+      next.onstop = () => {
+        if (recorder.current !== next) return;
+        recorder.current = null;
+        releaseMicrophone();
+        if (discard.current) { setVoice("idle"); return; }
+        void sendRecording(new Blob(chunks, { type: next.mimeType }));
+      };
+      next.onerror = () => stopRecording();
+      recorder.current = next;
+      next.start();
+      setSeconds(0);
+      setVoice("recording");
+    } catch {
       recorder.current = null;
-      if (discard.current) return;
-      void sendRecording(new Blob(chunks, { type: next.mimeType }));
-    };
-    recorder.current = next;
-    setSeconds(0);
-    setVoice("recording");
-    next.start();
+      releaseMicrophone();
+      setVoice("idle");
+      toast.error("This browser can't record your voice. Please type your request instead.");
+    }
   };
 
   const run = (value: string) => {
@@ -162,7 +220,7 @@ export function AiSearch({ className = "", tour = "home-search" }: { className?:
               aria-pressed={voice === "recording"}
               aria-label={voice === "recording" ? "Stop and send" : "Speak your request"}
               title={voice === "recording" ? "Stop and send" : "Speak your request in any language"}
-              onClick={() => { if (voice === "recording") recorder.current?.stop(); else void startRecording(); }}
+              onClick={() => { if (voice === "recording") stopRecording(); else void startRecording(); }}
             >
               {voice === "working" ? <Loader2 className="size-4 animate-spin" /> : voice === "recording" ? <Square className="size-4 fill-current" /> : <Mic className="size-4" />}
               {voice === "recording" && <span className="tabular-nums">0:{String(seconds).padStart(2, "0")}</span>}

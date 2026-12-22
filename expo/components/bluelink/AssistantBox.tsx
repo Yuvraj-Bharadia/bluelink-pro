@@ -30,6 +30,7 @@ export function AssistantBox({ value, onChangeText, onAsk, onClear, thinking }: 
   const [voice, setVoice] = useState<"idle" | "recording" | "writing">("idle");
   const [seconds, setSeconds] = useState(0);
   const finishing = useRef(false);
+  const starting = useRef(false);
 
   const finish = async () => {
     if (finishing.current) return;
@@ -75,8 +76,13 @@ export function AssistantBox({ value, onChangeText, onAsk, onClear, thinking }: 
   useEffect(() => () => void stopVoice(), []);
 
   const speak = async () => {
+    // One recording at a time: a second tap while the phone asks for permission must not start another.
+    if (starting.current || voice !== "idle") return;
+    starting.current = true;
     impact();
-    const started = await startVoice();
+    const started = await startVoice().finally(() => {
+      starting.current = false;
+    });
     if (started === "recording") return setVoice("recording");
     toast.show({
       message:

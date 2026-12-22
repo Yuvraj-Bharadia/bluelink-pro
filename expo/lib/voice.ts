@@ -20,6 +20,8 @@ let recorder: AudioRecorder | null = null;
 /** Asks for the microphone if needed and starts recording a short spoken request. */
 export async function startVoice(): Promise<VoiceStart> {
   if (!soundAvailable) return "unavailable";
+  // A recording that was never stopped would keep the microphone on: end it before starting another.
+  if (recorder) await stopVoice();
   try {
     const a = audio();
     const permission = await a.requestRecordingPermissionsAsync();
