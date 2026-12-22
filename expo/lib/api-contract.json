@@ -2044,7 +2044,7 @@
     "src/lib/tutorial-audio.server.ts": "sha256:18304ba37c5b2885fe50211f5c2caca3b0016a8d93126e024b24ad9e4df5ea00",
     "src/lib/tutorial-content.ts": "sha256:b8977cd49d0b38821a6b67677190e78a96475651d0ef7fc735f83b2333c41bd9",
     "src/lib/uae-areas.ts": "sha256:32f0ab03c975a37fec17aca598be2139112112903179878fecaf38b8e0cf7fa0",
-    "src/lib/voice-input.ts": "sha256:346f7827fae74385af466d3919dcb09f8102751c9d2b340771eddceba6e1234b",
+    "src/lib/voice-input.ts": "sha256:29cd0bc87414b1b5c48b297fd2ea74ce983b46546a97fc4bb9d8dd1eae8a6188",
     "src/lib/whatsapp-contact.ts": "sha256:0258bd51854e9d6e430123bea3fa6664e0e0b3dd959686f417970aaead943f5e",
     "src/routes/api/public/account.ts": "sha256:f38a68847eef7af7ffd50caf235aadf89195179cdda2e1fd5bcd7d848a954e2e",
     "src/routes/api/public/areas.ts": "sha256:560edf70cf2963714a163372630de5640b2094e3806b59296c358845cde86e83",
