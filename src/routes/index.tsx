@@ -280,7 +280,7 @@ function Landing() {
               {[
                 { i: Shield, t: "Identity and document checks", d: "Service providers upload ID and certificates. Our team reviews them before a verified badge appears." },
                 { i: Star, t: "Clients rate services, services rate clients", d: "After a completed booking both sides leave a rating, so good clients and good service providers find each other." },
-                { i: CalendarCheck, t: "Confirmed times", d: "Your service provider confirms the time before the job. You agree payment with them directly." },
+                { i: CalendarCheck, t: "Confirmed times", d: "Your service provider confirms the time before the job, so you both know when to expect it." },
                 { i: Headset, t: "Problems handled by people", d: "Report an issue from any booking and our team steps in." },
               ].map(({ i: I, t, d }) => (
                 <li key={t} className="flex gap-4 py-4">

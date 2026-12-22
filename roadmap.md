@@ -11,7 +11,7 @@
 - [x] Test account routing, switching, sign-out and mobile navigation.
 - [x] Add back-to-home navigation on sign-in, password, dashboard and admin pages.
 - [x] Simplify requests (suggest any time, remembered WhatsApp number) and one-tap accept + WhatsApp greeting.
-- [ ] Activate online payments and payouts — requires payment-provider setup; no simulated transactions remain.
+- [x] Remove payment and earnings screens, navigation, tutorial steps and public claims for launch.
 - [ ] Verify new-user confirmation delivery and a real Google signup — requires hosted auth settings access and an interactive Google account.
 - [ ] Publish these changes to the live domain — requires explicit publishing approval.
 - [ ] Phone sign-up texts: connect Twilio to sign-in phone settings (waiting on user Twilio account)

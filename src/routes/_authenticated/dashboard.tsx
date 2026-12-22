@@ -6,7 +6,7 @@ import { fetchUserRole, useAuth, selectAccountType } from "@/lib/auth";
 import { dashboardForRole } from '@/lib/account-role';
 import { toast } from 'sonner';
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Home, Calendar, MessageSquare, Heart, Wallet, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
+import { ArrowLeft, Home, Calendar, MessageSquare, Heart, User, Star, BarChart3, Briefcase, Loader2, LogOut, Clock, CalendarDays, ShieldCheck, Gift, Search, HardHat, UserRound } from "lucide-react";
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TutorialButton } from "@/components/tutorial";
@@ -25,7 +25,6 @@ const CLIENT_NAV = [
   { to: "/dashboard/client/bookings", label: "Bookings", icon: Calendar },
   { to: "/dashboard/client/messages", label: "Messages", icon: MessageSquare },
   { to: "/dashboard/client/favorites", label: "Favorites", icon: Heart },
-  { to: "/dashboard/client/payments", label: "Payments", icon: Wallet },
   { to: "/dashboard/client/referrals", label: "Refer & win", icon: Gift },
   { to: "/dashboard/client/settings", label: "Settings", icon: User },
 ] as const;
@@ -37,7 +36,6 @@ const WORKER_NAV = [
   { to: "/dashboard/worker/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/dashboard/worker/availability", label: "Availability", icon: Clock },
   { to: "/dashboard/worker/messages", label: "Messages", icon: MessageSquare },
-  { to: "/dashboard/worker/earnings", label: "Earnings", icon: Wallet },
   { to: "/dashboard/worker/reviews", label: "Reviews", icon: Star },
   { to: "/dashboard/worker/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/dashboard/worker/documents", label: "Verification", icon: ShieldCheck },
@@ -201,8 +199,8 @@ function DashboardLayout() {
       <nav aria-label="Quick navigation" className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-safe md:hidden">
         <div className="mx-auto flex max-w-md px-2">
           {(role === "worker"
-            ? [WORKER_NAV[0], WORKER_NAV[1], WORKER_NAV[2], WORKER_NAV[3], WORKER_NAV[11]]
-            : [CLIENT_NAV[0], CLIENT_NAV[1], CLIENT_NAV[2], CLIENT_NAV[3], CLIENT_NAV[7]]
+            ? [WORKER_NAV[0], WORKER_NAV[1], WORKER_NAV[2], WORKER_NAV[3], WORKER_NAV[10]]
+            : [CLIENT_NAV[0], CLIENT_NAV[1], CLIENT_NAV[2], CLIENT_NAV[3], CLIENT_NAV[6]]
           ).map((item) => {
             const active = pathname.startsWith(item.to);
             return (

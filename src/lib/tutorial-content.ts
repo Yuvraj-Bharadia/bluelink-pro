@@ -13,8 +13,8 @@ export type TutorialText = Record<TutorialLang, string>;
 export type TutorialPath =
   | "/"
   | "/search"
-  | `/dashboard/client/${"overview" | "bookings" | "messages" | "favorites" | "payments" | "referrals" | "settings"}`
-  | `/dashboard/worker/${"overview" | "profile" | "availability" | "requests" | "jobs" | "calendar" | "messages" | "earnings" | "reviews" | "documents" | "referrals"}`;
+  | `/dashboard/client/${"overview" | "bookings" | "messages" | "favorites" | "referrals" | "settings"}`
+  | `/dashboard/worker/${"overview" | "profile" | "availability" | "requests" | "jobs" | "calendar" | "messages" | "reviews" | "documents" | "referrals"}`;
 // `path` is the page the step lives on; the tutorial opens it by itself. `minWidth` hides a step on narrower screens.
 export type TutorialStep = { id: string; target: string; text: TutorialText; path?: TutorialPath; minWidth?: number };
 export type TutorialTourId = "site" | "client" | "provider";
@@ -49,8 +49,8 @@ type Extra = { path?: TutorialPath; minWidth?: number };
 const s = (id: string, target: string, text: TutorialText, extra: Extra = {}): TutorialStep => ({ id, target, text, ...extra });
 const home: Extra = { path: "/" };
 const find: Extra = { path: "/search" };
-const c = (page: "overview" | "bookings" | "messages" | "favorites" | "payments" | "referrals" | "settings"): Extra => ({ path: `/dashboard/client/${page}` });
-const w = (page: "overview" | "profile" | "availability" | "requests" | "jobs" | "calendar" | "messages" | "earnings" | "reviews" | "documents" | "referrals"): Extra => ({ path: `/dashboard/worker/${page}` });
+const c = (page: "overview" | "bookings" | "messages" | "favorites" | "referrals" | "settings"): Extra => ({ path: `/dashboard/client/${page}` });
+const w = (page: "overview" | "profile" | "availability" | "requests" | "jobs" | "calendar" | "messages" | "reviews" | "documents" | "referrals"): Extra => ({ path: `/dashboard/worker/${page}` });
 
 const switchStep = (extra: Extra) => s("switch", "dash-switch", {
   en: "Use this button to switch between booking as a client and offering services.",
@@ -241,14 +241,6 @@ export const TUTORIAL_TOURS: Record<TutorialTourId, TutorialStep[]> = {
       tl: "Nasa “Favorites” ang mga provider na sinave mo para sa susunod.",
       bn: "“Favorites”-এ পরে দেখার জন্য সংরক্ষণ করা সেবাদাতারা থাকেন।",
     }, c("favorites")),
-    s("payments", "nav-payments", {
-      en: "“Payments” keeps a record of the payments for your bookings.",
-      ar: "“Payments” تحفظ سجلًا بمدفوعات حجوزاتك.",
-      hi: "“Payments” में आपकी बुकिंग के भुगतानों का रिकॉर्ड रहता है।",
-      ur: "“Payments” میں آپ کی بکنگ کی ادائیگیوں کا ریکارڈ رہتا ہے۔",
-      tl: "Nasa “Payments” ang talaan ng mga bayad para sa mga booking mo.",
-      bn: "“Payments”-এ আপনার বুকিংয়ের পেমেন্টের হিসাব থাকে।",
-    }, c("payments")),
     s("referrals", "nav-referrals", {
       en: "“Refer & win” gives you your own link to invite friends into the AED 500 draw.",
       ar: "“Refer & win” يعطيك رابطك الخاص لدعوة أصدقائك إلى سحب 500 درهم.",
@@ -420,14 +412,6 @@ export const TUTORIAL_TOURS: Record<TutorialTourId, TutorialStep[]> = {
       tl: "Sa “Messages” ka nakikipag-chat sa mga kliyente mo.",
       bn: "“Messages”-এ আপনি আপনার ক্লায়েন্টদের সঙ্গে চ্যাট করেন।",
     }, w("messages")),
-    s("earnings", "nav-earnings", {
-      en: "“Earnings” shows what you have earned from completed jobs.",
-      ar: "“Earnings” تعرض ما كسبته من الأعمال المكتملة.",
-      hi: "“Earnings” में पूरे किए गए कामों से आपकी कमाई दिखती है।",
-      ur: "“Earnings” میں مکمل کیے گئے کاموں سے آپ کی کمائی دکھائی دیتی ہے۔",
-      tl: "Ipinapakita ng “Earnings” ang kinita mo mula sa mga natapos na trabaho.",
-      bn: "“Earnings”-এ সম্পন্ন কাজ থেকে আপনার আয় দেখা যায়।",
-    }, w("earnings")),
     s("reviews", "nav-reviews", {
       en: "“Reviews” shows the ratings and comments your clients gave you.",
       ar: "“Reviews” تعرض التقييمات والتعليقات التي كتبها عملاؤك.",

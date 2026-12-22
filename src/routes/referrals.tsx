@@ -77,7 +77,7 @@ function ReferralsPage() {
             <h2 className="font-display text-2xl font-bold">The AED 500 raffle draw</h2>
           </div>
           <ul className="mt-4 space-y-2 text-muted-foreground">
-            <li>• One winner takes AED 500, paid into their BlueLink wallet.</li>
+            <li>• One winner receives the AED 500 raffle prize.</li>
             <li>• Unlimited entries — every service provider you refer is another ticket.</li>
             <li>• Referred service providers get one entry too, just for joining.</li>
             <li>• Referrals only count when the new service provider signs up with your link and creates a service provider account.</li>

@@ -26,8 +26,8 @@ const TRACKS = [
   {
     icon: Building2,
     t: "Businesses hiring at scale",
-    d: "Facilities, hospitality, construction, retail and events teams — source verified service providers on demand, with transparent hourly rates and no agency commission.",
-    points: ["Bulk and recurring bookings", "Verified IDs and trade certifications", "Consolidated monthly invoicing"],
+    d: "Facilities, hospitality, construction, retail and events teams — source verified service providers on demand, with clear hourly rates and direct contact.",
+    points: ["Bulk and recurring bookings", "Verified IDs and trade certifications", "Direct coordination with service providers"],
   },
   {
     icon: Handshake,
@@ -39,7 +39,7 @@ const TRACKS = [
     icon: TrendingUp,
     t: "Investors & sponsors",
     d: "Back a platform tackling recruitment-fee exploitation in one of the world's largest migrant labour markets.",
-    points: ["Marketplace with real transaction volume", "Mission-aligned unit economics", "UAE-first, GCC-scalable"],
+    points: ["Marketplace connecting clients and service providers", "Mission-aligned unit economics", "UAE-first, GCC-scalable"],
   },
 ];
 
