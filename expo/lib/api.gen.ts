@@ -6,6 +6,59 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface AddDayOffInput {
+  date: string;
+}
+export interface AddDayOffOutput {
+  hours: {
+    id: string;
+    day: number;
+    start: string;
+    end: string;
+  }[];
+  daysOff: {
+    id: string;
+    date: string;
+  }[];
+}
+export function addDayOff(input: AddDayOffInput): Promise<AddDayOffOutput> {
+  return api.post<AddDayOffOutput>(`/api/public/work/days-off`, input);
+}
+
+export interface AddWorkingHoursInput {
+  day: number;
+  start: string;
+  end: string;
+}
+export interface AddWorkingHoursOutput {
+  hours: {
+    id: string;
+    day: number;
+    start: string;
+    end: string;
+  }[];
+  daysOff: {
+    id: string;
+    date: string;
+  }[];
+}
+export function addWorkingHours(input: AddWorkingHoursInput): Promise<AddWorkingHoursOutput> {
+  return api.post<AddWorkingHoursOutput>(`/api/public/work/hours`, input);
+}
+
+export interface AdvanceJobInput {
+  id: string;
+}
+export interface AdvanceJobOutput {
+  status: string;
+  statusLabel: string;
+  nextAction: string | null;
+}
+export function advanceJob(input: AdvanceJobInput): Promise<AdvanceJobOutput> {
+  const { id, ...rest } = input;
+  return api.post<AdvanceJobOutput>(`/api/public/work/jobs/${encodeURIComponent(String(id))}/advance`, rest);
+}
+
 export interface AskAssistantInput {
   query: string;
 }
@@ -174,6 +227,19 @@ export function getProvider(input: GetProviderInput): Promise<GetProviderOutput>
   return api.get<GetProviderOutput>(`/api/public/providers/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetProviderProfileOutput {
+  description: string;
+  hourlyRate: number | null;
+  yearsExperience: number;
+  requiresApproval: boolean;
+  listed: boolean;
+  pendingRequests: number;
+  activeJobs: number;
+}
+export function getProviderProfile(): Promise<GetProviderProfileOutput> {
+  return api.get<GetProviderProfileOutput>(`/api/public/work/profile`);
+}
+
 export interface GetTutorialInput {
   lang: string;
 }
@@ -217,6 +283,22 @@ export function getTutorialAudio(input: GetTutorialAudioInput): Promise<GetTutor
   return api.get<GetTutorialAudioOutput>(`/api/public/tutorial/audio` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface GetWorkingHoursOutput {
+  hours: {
+    id: string;
+    day: number;
+    start: string;
+    end: string;
+  }[];
+  daysOff: {
+    id: string;
+    date: string;
+  }[];
+}
+export function getWorkingHours(): Promise<GetWorkingHoursOutput> {
+  return api.get<GetWorkingHoursOutput>(`/api/public/work/hours`);
+}
+
 export interface ListAreasOutput {
   areas: {
     name: string;
@@ -225,6 +307,23 @@ export interface ListAreasOutput {
 }
 export function listAreas(): Promise<ListAreasOutput> {
   return api.get<ListAreasOutput>(`/api/public/areas`);
+}
+
+export interface ListIncomingRequestsOutput {
+  requests: {
+    id: string;
+    clientName: string;
+    clientNote: string;
+    serviceLabel: string | null;
+    startsAt: string;
+    endsAt: string;
+    location: string | null;
+    message: string | null;
+    chatUrl: string | null;
+  }[];
+}
+export function listIncomingRequests(): Promise<ListIncomingRequestsOutput> {
+  return api.get<ListIncomingRequestsOutput>(`/api/public/work/requests`);
 }
 
 export interface ListMyRequestsInput {
@@ -248,6 +347,36 @@ export function listMyRequests(input: ListMyRequestsInput = {}): Promise<ListMyR
   return api.get<ListMyRequestsOutput>(`/api/public/requests` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ListProviderJobsOutput {
+  upcoming: {
+    id: string;
+    clientName: string;
+    serviceLabel: string | null;
+    startsAt: string;
+    endsAt: string;
+    location: string | null;
+    status: string;
+    statusLabel: string;
+    nextAction: string | null;
+    chatUrl: string | null;
+  }[];
+  finished: {
+    id: string;
+    clientName: string;
+    serviceLabel: string | null;
+    startsAt: string;
+    endsAt: string;
+    location: string | null;
+    status: string;
+    statusLabel: string;
+    nextAction: string | null;
+    chatUrl: string | null;
+  }[];
+}
+export function listProviderJobs(): Promise<ListProviderJobsOutput> {
+  return api.get<ListProviderJobsOutput>(`/api/public/work/jobs`);
+}
+
 export interface ListServicesOutput {
   services: {
     id: string;
@@ -257,6 +386,40 @@ export interface ListServicesOutput {
 }
 export function listServices(): Promise<ListServicesOutput> {
   return api.get<ListServicesOutput>(`/api/public/services`);
+}
+
+export interface RemoveDayOffInput {
+  id: string;
+}
+export interface RemoveDayOffOutput {
+  removed: boolean;
+}
+export function removeDayOff(input: RemoveDayOffInput): Promise<RemoveDayOffOutput> {
+  const { id, ...rest } = input;
+  return api.delete<RemoveDayOffOutput>(`/api/public/work/days-off/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface RemoveWorkingHoursInput {
+  id: string;
+}
+export interface RemoveWorkingHoursOutput {
+  removed: boolean;
+}
+export function removeWorkingHours(input: RemoveWorkingHoursInput): Promise<RemoveWorkingHoursOutput> {
+  const { id, ...rest } = input;
+  return api.delete<RemoveWorkingHoursOutput>(`/api/public/work/hours/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface RespondToRequestInput {
+  id: string;
+  accept: boolean;
+}
+export interface RespondToRequestOutput {
+  status: string;
+}
+export function respondToRequest(input: RespondToRequestInput): Promise<RespondToRequestOutput> {
+  const { id, ...rest } = input;
+  return api.post<RespondToRequestOutput>(`/api/public/work/requests/${encodeURIComponent(String(id))}/respond`, rest);
 }
 
 export interface SearchProvidersInput {
@@ -307,4 +470,23 @@ export interface TranscribeVoiceOutput {
 }
 export function transcribeVoice(input: TranscribeVoiceInput): Promise<TranscribeVoiceOutput> {
   return api.post<TranscribeVoiceOutput>(`/api/public/assistant/voice`, input);
+}
+
+export interface UpdateProviderProfileInput {
+  description?: string;
+  hourlyRate?: number | null;
+  yearsExperience?: number;
+  requiresApproval?: boolean;
+}
+export interface UpdateProviderProfileOutput {
+  description: string;
+  hourlyRate: number | null;
+  yearsExperience: number;
+  requiresApproval: boolean;
+  listed: boolean;
+  pendingRequests: number;
+  activeJobs: number;
+}
+export function updateProviderProfile(input: UpdateProviderProfileInput = {}): Promise<UpdateProviderProfileOutput> {
+  return api.patch<UpdateProviderProfileOutput>(`/api/public/work/profile`, input);
 }

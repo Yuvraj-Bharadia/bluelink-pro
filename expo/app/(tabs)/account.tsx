@@ -10,7 +10,7 @@ import { ProviderAvatar } from "@/components/bluelink/ProviderAvatar";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { deleteAccount, getAccount, type GetAccountOutput } from "@/lib/api.gen";
+import { deleteAccount, getAccount, getProviderProfile, type GetAccountOutput, type GetProviderProfileOutput } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { signOut, useSession } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
@@ -32,7 +32,19 @@ function Group({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Row({ icon, label, onPress, opens = true }: { icon: SFSymbol; label: string; onPress: () => void; opens?: boolean }) {
+function Row({
+  icon,
+  label,
+  onPress,
+  opens = true,
+  note,
+}: {
+  icon: SFSymbol;
+  label: string;
+  onPress: () => void;
+  opens?: boolean;
+  note?: string | undefined;
+}) {
   const c = useThemeColors();
   return (
     <Pressable
@@ -42,6 +54,7 @@ function Row({ icon, label, onPress, opens = true }: { icon: SFSymbol; label: st
     >
       <SymbolView {...symbolProps(icon)} size={22} tintColor={c.foreground} />
       <Text className="flex-1 text-[17px] text-foreground">{label}</Text>
+      {note ? <Text className="text-[15px] font-semibold text-primary">{note}</Text> : null}
       {!opens ? null : <SymbolView {...symbolProps("chevron.right")} size={14} tintColor={c.mutedForeground} />}
     </Pressable>
   );
@@ -54,13 +67,17 @@ export default function AccountScreen() {
   const { session, loading } = useSession();
   const [account, setAccount] = useState<GetAccountOutput | null>(null);
   const [failed, setFailed] = useState(false);
+  const [work, setWork] = useState<GetProviderProfileOutput | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     setFailed(false);
     try {
-      setAccount(await getAccount());
+      const next = await getAccount();
+      setAccount(next);
+      // Service providers get their own menu, with what is waiting for them.
+      setWork(next.accountType === "worker" ? await getProviderProfile().catch(() => null) : null);
     } catch {
       setFailed(true);
     }
@@ -70,7 +87,10 @@ export default function AccountScreen() {
     useCallback(() => {
       setConfirmingDelete(false);
       if (session) void load();
-      else setAccount(null);
+      else {
+        setAccount(null);
+        setWork(null);
+      }
     }, [session, load]),
   );
 
@@ -121,12 +141,30 @@ export default function AccountScreen() {
             </View>
           )}
           {account?.accountType === "worker" ? (
-            <Text className="pb-inset text-[15px] leading-[21px] text-muted-foreground">
-              This is a service provider account. Manage your services, hours and incoming requests on the BlueLink website.
-            </Text>
+            <View className="gap-stack pb-group">
+              <Text className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">Your services</Text>
+              <Group>
+                <Row
+                  icon="tray"
+                  label="Booking requests"
+                  note={work?.pendingRequests ? `${work.pendingRequests} new` : undefined}
+                  onPress={() => router.push("/work/requests")}
+                />
+                <Row
+                  icon="briefcase"
+                  label="Jobs"
+                  note={work?.activeJobs ? `${work.activeJobs} coming up` : undefined}
+                  onPress={() => router.push("/work/jobs")}
+                />
+                <Row icon="clock" label="Working hours" onPress={() => router.push("/work/hours")} />
+                <Row icon="person.circle" label="Profile and price" onPress={() => router.push("/work/profile")} />
+              </Group>
+            </View>
           ) : null}
           <Group>
-            <Row icon="calendar" label="My bookings" onPress={() => router.navigate("/bookings")} />
+            {account?.accountType === "worker" ? null : (
+              <Row icon="calendar" label="My bookings" onPress={() => router.navigate("/bookings")} />
+            )}
             <Row icon="questionmark.circle" label="Tutorial" opens={false} onPress={tutorial.start} />
             <Row icon="lock" label="Privacy" onPress={() => router.push("/privacy")} />
             <Row

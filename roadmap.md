@@ -51,3 +51,13 @@
 - [x] Phone app icon from the BlueLink logo
 - [ ] Check the phone app on a real iPhone and Android phone (only Quick view was tested); the microphone and read-aloud need a rebuilt app there
 - [ ] Before the stores: public privacy policy page and account-deletion page on the website, Google sign-in and password reset are website-only for now
+
+# Phone app: service provider menu (everything providers can do on the website)
+- [x] Provider menu in Account: booking requests (accept, decline, WhatsApp)
+- [x] Jobs with progress steps
+- [x] Profile: description, hourly price, years of experience, approval switch
+- [x] Working hours and days off
+- [ ] Services offered and areas covered
+- [ ] Rating the client after a job; company or independent, daily price, WhatsApp number
+- [ ] Reviews with replies, calendar, messages, verification documents, referrals
+- [ ] Sign up as a service provider from the phone app (today only client sign-up)

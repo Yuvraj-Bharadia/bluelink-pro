@@ -3,6 +3,223 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "addDayOff",
+      "method": "POST",
+      "path": "/api/public/work/days-off",
+      "file": "src/routes/api/public/work.days-off.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": [
+          "date"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "day": {
+                  "type": "number"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "day",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "daysOff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "date"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "hours",
+          "daysOff"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "addWorkingHours",
+      "method": "POST",
+      "path": "/api/public/work/hours",
+      "file": "src/routes/api/public/work.hours.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "start",
+          "end"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "day": {
+                  "type": "number"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "day",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "daysOff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "date"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "hours",
+          "daysOff"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "advanceJob",
+      "method": "POST",
+      "path": "/api/public/work/jobs/$id/advance",
+      "file": "src/routes/api/public/work.jobs.$id.advance.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "statusLabel": {
+            "type": "string"
+          },
+          "nextAction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "statusLabel",
+          "nextAction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "askAssistant",
       "method": "POST",
       "path": "/api/public/assistant",
@@ -709,6 +926,54 @@
       }
     },
     {
+      "name": "getProviderProfile",
+      "method": "GET",
+      "path": "/api/public/work/profile",
+      "file": "src/routes/api/public/work.profile.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "hourlyRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "yearsExperience": {
+            "type": "number"
+          },
+          "requiresApproval": {
+            "type": "boolean"
+          },
+          "listed": {
+            "type": "boolean"
+          },
+          "pendingRequests": {
+            "type": "number"
+          },
+          "activeJobs": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "description",
+          "hourlyRate",
+          "yearsExperience",
+          "requiresApproval",
+          "listed",
+          "pendingRequests",
+          "activeJobs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getTutorial",
       "method": "GET",
       "path": "/api/public/tutorial",
@@ -877,6 +1142,75 @@
       }
     },
     {
+      "name": "getWorkingHours",
+      "method": "GET",
+      "path": "/api/public/work/hours",
+      "file": "src/routes/api/public/work.hours.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "day": {
+                  "type": "number"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "day",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "daysOff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "date"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "hours",
+          "daysOff"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listAreas",
       "method": "GET",
       "path": "/api/public/areas",
@@ -909,6 +1243,89 @@
         },
         "required": [
           "areas"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listIncomingRequests",
+      "method": "GET",
+      "path": "/api/public/work/requests",
+      "file": "src/routes/api/public/work.requests.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "clientName": {
+                  "type": "string"
+                },
+                "clientNote": {
+                  "type": "string"
+                },
+                "serviceLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "message": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "chatUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "clientName",
+                "clientNote",
+                "serviceLabel",
+                "startsAt",
+                "endsAt",
+                "location",
+                "message",
+                "chatUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "requests"
         ],
         "additionalProperties": false
       }
@@ -1011,6 +1428,163 @@
       }
     },
     {
+      "name": "listProviderJobs",
+      "method": "GET",
+      "path": "/api/public/work/jobs",
+      "file": "src/routes/api/public/work.jobs.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "clientName": {
+                  "type": "string"
+                },
+                "serviceLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "statusLabel": {
+                  "type": "string"
+                },
+                "nextAction": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "chatUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "clientName",
+                "serviceLabel",
+                "startsAt",
+                "endsAt",
+                "location",
+                "status",
+                "statusLabel",
+                "nextAction",
+                "chatUrl"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "finished": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "clientName": {
+                  "type": "string"
+                },
+                "serviceLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "statusLabel": {
+                  "type": "string"
+                },
+                "nextAction": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "chatUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "clientName",
+                "serviceLabel",
+                "startsAt",
+                "endsAt",
+                "location",
+                "status",
+                "statusLabel",
+                "nextAction",
+                "chatUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "upcoming",
+          "finished"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listServices",
       "method": "GET",
       "path": "/api/public/services",
@@ -1049,6 +1623,112 @@
         },
         "required": [
           "services"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeDayOff",
+      "method": "DELETE",
+      "path": "/api/public/work/days-off/$id",
+      "file": "src/routes/api/public/work.days-off.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeWorkingHours",
+      "method": "DELETE",
+      "path": "/api/public/work/hours/$id",
+      "file": "src/routes/api/public/work.hours.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "respondToRequest",
+      "method": "POST",
+      "path": "/api/public/work/requests/$id/respond",
+      "file": "src/routes/api/public/work.requests.$id.respond.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "accept": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "accept"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
         ],
         "additionalProperties": false
       }
@@ -1266,6 +1946,83 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "updateProviderProfile",
+      "method": "PATCH",
+      "path": "/api/public/work/profile",
+      "file": "src/routes/api/public/work.profile.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "hourlyRate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "yearsExperience": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 70
+          },
+          "requiresApproval": {
+            "type": "boolean"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "hourlyRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "yearsExperience": {
+            "type": "number"
+          },
+          "requiresApproval": {
+            "type": "boolean"
+          },
+          "listed": {
+            "type": "boolean"
+          },
+          "pendingRequests": {
+            "type": "number"
+          },
+          "activeJobs": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "description",
+          "hourlyRate",
+          "yearsExperience",
+          "requiresApproval",
+          "listed",
+          "pendingRequests",
+          "activeJobs"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -1274,11 +2031,15 @@
     "src/lib/ai-search.server.ts": "sha256:408f360ae1ed82930b61df670ee386d516e9222b7a3bf436e93026bbd4ea5c39",
     "src/lib/ai-search.ts": "sha256:4d2544f488b23e8358b828a9d2bddeaa580187fd8f3ff238790e27cd7f995442",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-provider-work.server.ts": "sha256:b55de36333bc1088495b2cd0f4a9de7b85c153c99ca67f4ee6e131cbee46b277",
     "src/lib/api-requests.server.ts": "sha256:3035012031698d22d600bd151ff94dbf6b740f7127bcc9685dcc6b78dfd5ece2",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/assistant.ts": "sha256:c2d6ea9149c1a7dc309fd1749b0717b7024dc4b5b3b212da170027645d1e4356",
+    "src/lib/api-schemas/provider-work.ts": "sha256:ac8978e3725ad7c10d970b9749f276e5928498084087c0c1378bca72c382aafc",
     "src/lib/api-schemas/provider.ts": "sha256:a186d3625563f37865f93da4f5042e61133cf3c56c8044e8a12b6a412b246364",
     "src/lib/api-schemas/request.ts": "sha256:c3497a966438addb83c2675898ff304d92b1e0f3a6e84956039399a7226ce433",
+    "src/lib/client-trust.ts": "sha256:8977b8e66ff4736dcee181a7d01791dd26d2c367b07d0302c11f81be4d9c7de2",
+    "src/lib/provider-work.ts": "sha256:5e781e956c4824267413338a0d2eab0ecf66967f10bee5ccffa3f6f0874b8356",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/tutorial-audio.server.ts": "sha256:18304ba37c5b2885fe50211f5c2caca3b0016a8d93126e024b24ad9e4df5ea00",
     "src/lib/tutorial-content.ts": "sha256:b8977cd49d0b38821a6b67677190e78a96475651d0ef7fc735f83b2333c41bd9",
@@ -1299,6 +2060,15 @@
     "src/routes/api/public/services.ts": "sha256:78943b6cb242d09ecf66e5b1ec3ccef93cd036c5cf11b384ac134e0058e1868f",
     "src/routes/api/public/tutorial.audio.ts": "sha256:b17f5521c0867af7a27902913e9f3297db6923d4f593e2dd94b012f27bd610e8",
     "src/routes/api/public/tutorial.ts": "sha256:4029716e1b855d3b8a86444a8b8e85d180dc7ffb787485ed867b2f2da2959fbb",
-    "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e"
+    "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e",
+    "src/routes/api/public/work.days-off.$id.ts": "sha256:fe3c75a0fe8819ed8fd71de035c6c5492bcbf60355214423e3933e564b8bf4ff",
+    "src/routes/api/public/work.days-off.ts": "sha256:d64b4ce65709ffba8a5dcdfb2f6ed7606dd7c764a83f97f03a274b9447982ecd",
+    "src/routes/api/public/work.hours.$id.ts": "sha256:8a8a950f1bcafe70b80df12b367106e6aec3e50f966f61cc8dd74de2e20a98d4",
+    "src/routes/api/public/work.hours.ts": "sha256:5b7930ac524de2f6743e7ae37c29d8b89f8584807661a6a1371cb2a446fcce2a",
+    "src/routes/api/public/work.jobs.$id.advance.ts": "sha256:60541b4eb5787661391f6f3eaeb88576b14395f0c3497b0c8e88792eb03bdafb",
+    "src/routes/api/public/work.jobs.ts": "sha256:e3938a6bd5c3f979b996d058db2ebfda125ed6543fe1a616ced2c7c07c358396",
+    "src/routes/api/public/work.profile.ts": "sha256:2a038b1710299ad29d29924399465919374af226c1deb4c065f0bf0f4d609797",
+    "src/routes/api/public/work.requests.$id.respond.ts": "sha256:4ed52356f1b08cd7000278045743248e6fb416ab1a084b586d245520671f5e3c",
+    "src/routes/api/public/work.requests.ts": "sha256:143d494fb1d505cab9c27503906f9aec59ceed3289cce33d6decbb97888a02a5"
   }
 }
