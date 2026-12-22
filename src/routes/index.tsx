@@ -116,6 +116,10 @@ function Landing() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
+      <aside aria-label="Launch announcement" className="border-b border-primary/20 bg-primary/10 px-4 py-4 text-center text-primary">
+        <p className="text-base font-semibold sm:text-lg">We are launching soon</p>
+      </aside>
+
       <section className="border-b">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-16">
           <div>
