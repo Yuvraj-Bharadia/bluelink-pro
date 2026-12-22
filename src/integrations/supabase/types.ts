@@ -1462,6 +1462,7 @@ export type Database = {
           provider_type: string | null
           rating_avg: number
           rating_count: number
+          requires_approval: boolean
           response_time_minutes_avg: number | null
           service_radius_km: number
           trust_score: number
@@ -1490,6 +1491,7 @@ export type Database = {
           provider_type?: string | null
           rating_avg?: number
           rating_count?: number
+          requires_approval?: boolean
           response_time_minutes_avg?: number | null
           service_radius_km?: number
           trust_score?: number
@@ -1517,6 +1519,7 @@ export type Database = {
           provider_type?: string | null
           rating_avg?: number
           rating_count?: number
+          requires_approval?: boolean
           response_time_minutes_avg?: number | null
           service_radius_km?: number
           trust_score?: number
@@ -1704,6 +1707,7 @@ export type Database = {
           provider_type: string | null
           rating_avg: number
           rating_count: number
+          requires_approval: boolean
           response_time_minutes_avg: number | null
           service_radius_km: number
           trust_score: number

@@ -43,7 +43,7 @@ function Favorites() {
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Heart className="size-5" /></span>Favorites</h1>
       {isLoading ? <Loader2 className="mx-auto size-5 animate-spin text-muted-foreground" /> :
         !data || data.length === 0 ? (
-          <EmptyState icon={Heart} title="No favorites yet" description="Save service providers you love to book again." actionLabel="Browse" actionHref="/search" />
+          <EmptyState icon={Heart} title="Save the services you love" description="Tap the heart on any service provider and they'll be here, ready to book again." actionLabel="Find a service" actionHref="/search" />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((w) => (

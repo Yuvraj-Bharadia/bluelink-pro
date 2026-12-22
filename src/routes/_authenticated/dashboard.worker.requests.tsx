@@ -10,6 +10,8 @@ import { Briefcase, Loader2, CalendarClock, MessageCircle, Check, X } from "luci
 import { toast } from "sonner";
 import { fmtDay, fmtTime } from "@/lib/availability";
 import { whatsAppContactHref, providerGreeting } from "@/lib/whatsapp-contact";
+import { clientTrustBadge, type ClientTrust } from "@/lib/client-trust";
+import { Star } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/requests")({
   staticData: { sitemap: false },
@@ -31,10 +33,21 @@ function Requests() {
         .eq("worker_id", user!.id).eq("status", "pending")
         .gt("starts_at", new Date().toISOString()) // past requests can no longer be served
         .order("starts_at");
-      const ids = Array.from(new Set((reqs ?? []).map((r) => r.client_id)));
-      const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
+      const ids = Array.from(new Set((reqs ?? []).map((r) => r.client_id).filter((id): id is string => !!id)));
+      const [{ data: profs }, { data: trust }] = ids.length
+        ? await Promise.all([
+            supabase.from("display_profiles").select("id, full_name").in("id", ids),
+            supabase.rpc("client_trust", { _client_ids: ids }),
+          ])
+        : [{ data: [] }, { data: [] }];
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
-      return (reqs ?? []).map((r) => ({ ...r, client: map.get(r.client_id) }));
+      const trustMap = new Map((trust ?? []).map((t): [string, ClientTrust] => [t.client_id, t]));
+      // Guests have no account: their name comes from the request itself.
+      return (reqs ?? []).map((r) => ({
+        ...r,
+        client: r.client_id ? map.get(r.client_id) : { id: null, full_name: r.guest_name },
+        trust: clientTrustBadge(r.client_id ? trustMap.get(r.client_id) : null, !r.client_id),
+      }));
     },
   });
 
@@ -46,14 +59,14 @@ function Requests() {
         .from("bookings").select("*")
         .eq("worker_id", user!.id).eq("status", "pending")
         .order("created_at", { ascending: false });
-      const ids = Array.from(new Set((bookings ?? []).map((b) => b.client_id)));
+      const ids = Array.from(new Set((bookings ?? []).map((b) => b.client_id).filter((id): id is string => !!id)));
       const { data: profs } = ids.length ? await supabase.from("display_profiles").select("id, full_name").in("id", ids) : { data: [] };
       const map = new Map((profs ?? []).map((p) => [p.id, p]));
-      return (bookings ?? []).map((b) => ({ ...b, client: map.get(b.client_id) }));
+      return (bookings ?? []).map((b) => ({ ...b, client: b.client_id ? map.get(b.client_id) : undefined }));
     },
   });
 
-  const chatHref = (r: { client_whatsapp_number: string | null; service_label: string | null; starts_at: string; client?: { full_name: string | null } }) =>
+  const chatHref = (r: { client_whatsapp_number: string | null; service_label: string | null; starts_at: string; client?: { full_name: string | null } | undefined }) =>
     whatsAppContactHref(r.client_whatsapp_number, providerGreeting({
       clientName: r.client?.full_name, service: r.service_label,
       when: `${fmtDay(new Date(r.starts_at))} at ${fmtTime(new Date(r.starts_at))}`,
@@ -73,7 +86,7 @@ function Requests() {
     qc.invalidateQueries();
   };
 
-  const transition = async (id: string, status: "accepted" | "rejected", clientId: string) => {
+  const transition = async (id: string, status: "accepted" | "rejected") => {
     const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
     if (error) { toast.error(error.message); return; }
     toast.success(status);
@@ -86,15 +99,21 @@ function Requests() {
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Briefcase className="size-5" /></span>Requests</h1>
       {loadingSlots || isLoading ? <Loader2 className="mx-auto size-5 animate-spin" /> : empty ? (
-        <EmptyState icon={Briefcase} title="No pending requests" description="New client requests appear here — accept with one tap, then chat on WhatsApp." />
+        <EmptyState icon={Briefcase} title="You're all caught up" description="New requests land here. Share your service link so clients can find and book you." actionLabel="Check my working hours" actionHref="/dashboard/worker/availability" />
       ) : (
         <div className="space-y-3">
           {(slotRequests ?? []).map((r) => (
-            <Card key={r.id} className="shadow-soft"><CardContent className="p-5">
+            <Card key={r.id}><CardContent className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <div className="font-display font-semibold">{r.client?.full_name ?? "Customer"}</div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="font-display font-semibold">{r.client?.full_name ?? "Client"}</div>
+                    <span
+                      title="Client rating from other service providers"
+                      className={"inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium " + (r.trust.tone === "good" ? "border-success/30 bg-success/10 text-success" : r.trust.tone === "caution" ? "border-destructive/30 bg-destructive/10 text-destructive" : "text-muted-foreground")}
+                    >
+                      {r.trust.rating !== null && <Star className="size-3 fill-current" />} {r.trust.label}
+                    </span>
                     <Badge variant="secondary">{r.service_label ?? "Service"}</Badge>
                   </div>
                   <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -128,12 +147,12 @@ function Requests() {
                 </div>
                 <div className="text-right">
                   <div className="text-xs uppercase text-muted-foreground">Estimate</div>
-                  <div className="font-semibold">AED {Number(b.price_estimate ?? 0).toFixed(2)}</div>
+                  <div className="font-semibold">{b.price_estimate ? `AED ${Number(b.price_estimate).toFixed(2)}` : "To be agreed"}</div>
                 </div>
               </div>
               <div className="mt-4 flex gap-2">
-                <Button size="sm" onClick={() => transition(b.id, "accepted", b.client_id)}>Accept</Button>
-                <Button size="sm" variant="outline" onClick={() => transition(b.id, "rejected", b.client_id)}>Decline</Button>
+                <Button size="sm" onClick={() => transition(b.id, "accepted")}>Accept</Button>
+                <Button size="sm" variant="outline" onClick={() => transition(b.id, "rejected")}>Decline</Button>
               </div>
             </CardContent></Card>
           ))}

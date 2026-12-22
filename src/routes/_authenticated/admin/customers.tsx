@@ -31,7 +31,7 @@ function AdminCustomersPage() {
       ]);
       const pmap = new Map((profiles ?? []).map((p) => [p.id, p]));
       const counts = new Map<string, number>();
-      for (const b of bookings ?? []) counts.set(b.client_id, (counts.get(b.client_id) ?? 0) + 1);
+      for (const b of bookings ?? []) if (b.client_id) counts.set(b.client_id, (counts.get(b.client_id) ?? 0) + 1);
       return (clients ?? []).map((c) => ({ ...c, profile: pmap.get(c.user_id), bookings: counts.get(c.user_id) ?? 0 }));
     },
   });

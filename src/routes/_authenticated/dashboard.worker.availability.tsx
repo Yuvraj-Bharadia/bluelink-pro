@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Trash2, Plus, Clock } from "lucide-react";
@@ -68,6 +69,18 @@ function Availability() {
     qc.invalidateQueries({ queryKey: ["availability-exceptions"] });
   };
 
+  const { data: approval } = useQuery({
+    queryKey: ["worker-approval", user?.id],
+    enabled: !!user,
+    queryFn: async () => (await supabase.from("workers").select("requires_approval").eq("user_id", user!.id).maybeSingle()).data?.requires_approval ?? false,
+  });
+  const setApproval = async (value: boolean) => {
+    const { error } = await supabase.from("workers").update({ requires_approval: value }).eq("user_id", user!.id);
+    if (error) { toast.error("That setting couldn't be saved. Please try again."); return; }
+    toast.success(value ? "You'll approve each request before it's confirmed." : "Open times are now confirmed instantly.");
+    qc.invalidateQueries({ queryKey: ["worker-approval"] });
+  };
+
   if (isLoading) return <Loader2 className="mx-auto size-5 animate-spin" />;
 
   return (
@@ -77,11 +90,23 @@ function Availability() {
         <p className="text-muted-foreground">Set your recurring hours and block off specific dates.</p>
       </div>
 
-      <Card className="shadow-soft" data-tour="av-weekly">
+      <div className="flex items-start justify-between gap-4 rounded-xl border bg-card p-5">
+        <div>
+          <label htmlFor="approve-first" className="font-medium">Approve each request first</label>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {approval
+              ? "On: nothing is confirmed until you accept it. Clients see this before they book."
+              : "Off: when a client picks one of your open times below, it is confirmed instantly and added to your jobs. Times they suggest outside your hours still wait for you."}
+          </p>
+        </div>
+        <Switch id="approve-first" checked={!!approval} onCheckedChange={setApproval} />
+      </div>
+
+      <Card data-tour="av-weekly">
         <CardHeader><CardTitle>Weekly hours</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           {!rules || rules.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No hours set yet.</p>
+            <p className="text-sm text-muted-foreground">Add your first working hours below and clients can start booking those times.</p>
           ) : (
             <ul className="divide-y">
               {rules.map((r) => (

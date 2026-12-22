@@ -254,7 +254,7 @@ function Landing() {
           <div className="grid gap-3 sm:grid-cols-2">
             {[
               { type: "company", i: Building2, t: "Registered companies and agencies", d: "Licensed maintenance, cleaning, tutoring and other service businesses with their own teams.", cta: "Browse companies" },
-              { type: "freelancer", i: UserRound, t: "Independent freelancers", d: "Individuals offering their skills in their own time, including dependent-visa holders with a freelance permit.", cta: "Browse independent freelancers" },
+              { type: "freelancer", i: UserRound, t: "Independent freelancers", d: "Individuals offering their skills in their own time, including dependent-visa holders doing permitted freelance work.", cta: "Browse independent freelancers" },
             ].map(({ type, i: I, t, d, cta }) => (
               <Link key={type} to="/search" search={{ type }} className="group flex flex-col rounded-xl border bg-card p-6 transition-colors hover:border-foreground/30">
                 <span className="grid size-10 place-items-center rounded-lg border"><I className="size-5" /></span>

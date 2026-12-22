@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader2, CalendarClock, Check, ArrowLeft, ArrowRight } from "lucide-react";
+import { Loader2, CalendarClock, Check, ArrowLeft, ArrowRight, Zap, Hourglass } from "lucide-react";
 import { toast } from "sonner";
 import { computeSlots, groupByDay, toIntervals, fmtTime, fmtDay, type Interval } from "@/lib/availability";
 import { normalizeWhatsAppNumber } from "@/lib/whatsapp-contact";
@@ -70,6 +70,13 @@ export function BookingRequestDialog({
   const blockedAsProvider = !!user && accountRole !== undefined && accountRole !== "client";
 
   useEffect(() => { if (!categoryId && services[0]) setCategoryId(services[0].id); }, [services, categoryId]);
+
+  // Providers choose whether open times confirm at once or wait for their approval.
+  const { data: needsApproval } = useQuery({
+    queryKey: ["worker-approval", workerId],
+    enabled: open,
+    queryFn: async () => (await supabase.from("workers").select("requires_approval").eq("user_id", workerId).maybeSingle()).data?.requires_approval ?? true,
+  });
 
   const { data: slots, isLoading } = useQuery({
     queryKey: ["worker-slots", workerId, open],
@@ -153,7 +160,8 @@ export function BookingRequestDialog({
       setSubmitting(true);
       const { data: token, error } = await supabase.rpc("create_guest_request", {
         _worker: workerId,
-        ...(categoryId ? { _category: categoryId } : {}),
+        // The database accepts "no service chosen"; the generated type only lists the uuid form.
+        _category: (categoryId || null) as unknown as string,
         _starts: interval.start.toISOString(),
         _ends: interval.end.toISOString(),
         _name: contact.value.name,
@@ -176,7 +184,7 @@ export function BookingRequestDialog({
     const areaName = findArea(area)?.name;
     if (!areaName) { toast.error("Please choose your area"); return; }
     setSubmitting(true);
-    const { error } = await supabase.from("booking_requests").insert({
+    const { data: created, error } = await supabase.from("booking_requests").insert({
       worker_id: workerId,
       client_id: user.id,
       category_id: categoryId || null,
@@ -186,12 +194,16 @@ export function BookingRequestDialog({
       message: note,
       location_text: (detail.trim() ? `${areaName} · ${detail.trim()}` : areaName).slice(0, 200),
       client_whatsapp_number: clientWhatsappNumber,
-    });
+    }).select("id").single();
+    if (error) { setSubmitting(false); toast.error(friendlyError(error.message)); return; }
+    // Open times can be confirmed at once; read back what happened.
+    const { data: after } = await supabase.from("booking_requests").select("status").eq("id", created.id).maybeSingle();
     setSubmitting(false);
-    if (error) { toast.error(friendlyError(error.message)); return; }
     setOpen(false);
     reset();
-    toast.success("Request sent. The service provider will confirm and message you on WhatsApp.");
+    toast.success(after?.status === "accepted"
+      ? "Booking confirmed. Your service provider will message you on WhatsApp."
+      : "Request sent. The service provider will confirm and message you on WhatsApp.");
     qc.invalidateQueries();
     navigate({ to: "/dashboard/client/bookings" });
   };
@@ -199,6 +211,13 @@ export function BookingRequestDialog({
   const today = new Date().toISOString().slice(0, 10);
   const interval = chosenInterval();
   const serviceName = services.find((s) => s.id === categoryId)?.name;
+
+  // Instant only for a published open time with a provider who hasn't asked to approve first.
+  const instant = needsApproval === false && !useCustom;
+  const confirmNote = needsApproval === undefined ? null
+    : needsApproval ? `${workerName} approves each request before it's confirmed.`
+    : useCustom ? `Suggested times need ${workerName}'s approval. Open times are confirmed instantly.`
+    : "This time is confirmed instantly.";
 
   const footer = (
     <div className="flex items-center gap-2">
@@ -214,7 +233,7 @@ export function BookingRequestDialog({
       ) : (
         <Button className="flex-1" onClick={submit} disabled={submitting || blockedAsProvider}>
           {submitting && <Loader2 className="size-4 animate-spin" />}
-          {isGuest ? "Send request as guest" : "Send request"}
+          {instant ? "Confirm booking" : "Send request"}
         </Button>
       )}
     </div>
@@ -229,7 +248,7 @@ export function BookingRequestDialog({
         open={open}
         onOpenChange={setOpen}
         title={`Book ${workerName}`}
-        description="No account needed. Three short steps."
+        description={needsApproval ? "No account needed. This service provider approves each request." : "No account needed. Three short steps."}
         footer={footer}
       >
         <ol className="mb-5 grid grid-cols-3 gap-2" aria-label="Booking steps">
@@ -304,6 +323,7 @@ export function BookingRequestDialog({
 
         {step === 1 && (
           <div className="space-y-4">
+            {confirmNote && <p className="flex items-center gap-1.5 rounded-lg border bg-surface px-3 py-2 text-xs text-muted-foreground">{instant ? <Zap className="size-3.5 shrink-0 text-primary" /> : <Hourglass className="size-3.5 shrink-0" />} {confirmNote}</p>}
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-medium">{useCustom ? "When do you need it?" : "Pick a day"}</div>
               {!noSlots && (
@@ -386,6 +406,7 @@ export function BookingRequestDialog({
             <div className="rounded-lg border bg-surface p-3 text-sm">
               <div className="font-medium">{serviceName ?? "Service request"}{picked.length > 0 && <span className="font-normal text-muted-foreground"> + {picked.length} add-on{picked.length === 1 ? "" : "s"}</span>}</div>
               {interval && <div className="mt-0.5 text-muted-foreground">{fmtDay(interval.start)} · {fmtTime(interval.start)} – {fmtTime(interval.end)}</div>}
+              {confirmNote && <div className="mt-2 flex items-center gap-1.5 border-t pt-2 text-xs text-muted-foreground">{instant ? <Zap className="size-3.5 text-primary" /> : <Hourglass className="size-3.5" />} {confirmNote}</div>}
             </div>
 
             {blockedAsProvider && (

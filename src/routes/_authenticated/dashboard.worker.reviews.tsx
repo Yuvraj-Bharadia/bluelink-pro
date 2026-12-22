@@ -26,7 +26,7 @@ function Reviews() {
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Star className="size-5" /></span>Reviews</h1>
       {!data || data.length === 0 ? (
-        <EmptyState icon={Star} title="No reviews yet" description="Reviews from clients will appear here." />
+        <EmptyState icon={Star} title="Your first review is on its way" description="Clients can review you after each completed job. Finish a booking and ask them to share how it went." actionLabel="See my jobs" actionHref="/dashboard/worker/jobs" />
       ) : (
         <div className="space-y-3">
           {data.map((r) => (

@@ -63,7 +63,7 @@ export function ClientReviewDialog({
         open={open}
         onOpenChange={setOpen}
         title={`Rate ${clientName}`}
-        description="Other service providers see the average when this client sends a request. Your comment stays private to BlueLink."
+        description="Other service providers see the average when this client sends a request. Your comment is only seen by BlueLink."
         footer={<Button className="w-full" onClick={submit} disabled={saving}>{saving && <Loader2 className="size-4 animate-spin" />}Submit rating</Button>}
       >
         <div className="space-y-3">

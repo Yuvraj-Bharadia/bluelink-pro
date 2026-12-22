@@ -273,7 +273,7 @@ function WorkerProfile() {
                   <div className="font-display text-2xl font-semibold tracking-tight">{worker.hourly_rate ? <>AED {worker.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span></> : "On request"}</div>
                 </div>
                 {booking()}
-                <p className="text-center text-xs text-muted-foreground">No account needed. The service provider confirms your time.</p>
+                <p className="text-center text-xs text-muted-foreground">No account needed. {worker.requires_approval ? "This service provider approves each request before it's confirmed." : "Open times are confirmed instantly."}</p>
                 {waHref && (
                   <Button className="w-full" variant="outline" asChild>
                     <a href={waHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
@@ -335,7 +335,7 @@ function WorkerProfile() {
       <div className="glass fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t px-4 py-2.5 md:hidden">
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold">{worker.hourly_rate ? `AED ${worker.hourly_rate}/hr` : "Price on request"}</div>
-          <div className="truncate text-xs text-muted-foreground">No account needed</div>
+          <div className="truncate text-xs text-muted-foreground">{worker.requires_approval ? "Approves each request" : "Instant confirmation"}</div>
         </div>
         {booking(<Button><CalendarClock className="size-4" />Book</Button>)}
       </div>

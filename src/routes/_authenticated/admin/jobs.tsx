@@ -25,7 +25,7 @@ function AdminJobsPage() {
         .select("id, status, scheduled_start, price_estimate, price_final, client_id, worker_id, category_id")
         .order("scheduled_start", { ascending: false })
         .limit(300);
-      const ids = Array.from(new Set((bookings ?? []).flatMap((b) => [b.client_id, b.worker_id])));
+      const ids = Array.from(new Set((bookings ?? []).flatMap((b) => [b.client_id, b.worker_id]).filter((id): id is string => !!id)));
       const [{ data: profiles }, { data: categories }] = await Promise.all([
         ids.length
           ? supabase.from("profiles").select("id, full_name").in("id", ids)
@@ -36,7 +36,7 @@ function AdminJobsPage() {
       const cmap = new Map((categories ?? []).map((c) => [c.id, c.name]));
       return (bookings ?? []).map((b) => ({
         ...b,
-        clientName: pmap.get(b.client_id) ?? "—",
+        clientName: b.client_id ? pmap.get(b.client_id) ?? "—" : "Guest",
         workerName: pmap.get(b.worker_id) ?? "—",
         category: b.category_id ? cmap.get(b.category_id) ?? "—" : "—",
       }));

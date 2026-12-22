@@ -17,6 +17,9 @@ import { fetchUserRole, selectAccountType } from "@/lib/auth";
 import { VerifyCodeStep } from "@/components/verify-code-step";
 import { normalizeWhatsAppNumber } from "@/lib/whatsapp-contact";
 import { dashboardForRole, type AccountRole } from '@/lib/account-role';
+import { PROVIDER_TYPES, isProviderType } from "@/lib/provider-type";
+import { loadGuestContact } from "@/lib/guest-booking";
+import type { ProviderType } from "@/lib/ai-search";
 
 const searchSchema = z.object({
   mode: fallback(z.string(), "login").default("login"),
@@ -52,6 +55,16 @@ function AuthPage() {
   const [method, setMethod] = useState<"email" | "phone">("email");
   const [phone, setPhone] = useState("");
   const [loginId, setLoginId] = useState("");
+  const [providerType, setProviderType] = useState<ProviderType>("freelancer");
+  const [companyName, setCompanyName] = useState("");
+
+  // People who booked as a guest only need to choose a password.
+  useEffect(() => {
+    const saved = loadGuestContact();
+    if (!saved) return;
+    setFullName((v) => v || saved.name);
+    setPhone((v) => v || saved.whatsapp);
+  }, []);
   const [step, setStep] = useState<null | { channel: "email" | "phone"; destination: string; kind: "signup" | "sms" | "phone_change"; then?: string }>(null);
 
 
@@ -78,6 +91,13 @@ function AuthPage() {
       const pending = sessionStorage.getItem('bluelink-signup-role');
       const selected = requestedRole ?? (pending === 'worker' || pending === 'client' ? pending : undefined);
       if (selected) await selectAccountType(selected, sessionStorage.getItem('bluelink-signup-ref') ?? initialRef);
+      const chosenType = sessionStorage.getItem('bluelink-signup-provider-type');
+      if (selected === 'worker' && isProviderType(chosenType)) {
+        const company = sessionStorage.getItem('bluelink-signup-company')?.trim().slice(0, 120);
+        await supabase.from('workers').update({ provider_type: chosenType, company_name: chosenType === 'company' && company ? company : null }).eq('user_id', userId);
+      }
+      sessionStorage.removeItem('bluelink-signup-provider-type');
+      sessionStorage.removeItem('bluelink-signup-company');
       const r = await fetchUserRole(userId);
       if (!r) throw new Error('Choose a client or service provider account to continue.');
       sessionStorage.removeItem('bluelink-signup-role');
@@ -86,6 +106,12 @@ function AuthPage() {
       qc.clear();
       await navigate({ to: dashboardForRole(r), replace: true });
     } catch (error) { routing.current = false; throw error; }
+  }
+
+  function rememberProviderType() {
+    if (role !== 'worker') return;
+    sessionStorage.setItem('bluelink-signup-provider-type', providerType);
+    sessionStorage.setItem('bluelink-signup-company', companyName);
   }
 
   function phoneLoginEmail(n: string) {
@@ -105,6 +131,7 @@ function AuthPage() {
       if (tab === "signup") {
         sessionStorage.setItem('bluelink-signup-role', role);
         sessionStorage.setItem('bluelink-signup-ref', referralCode.trim());
+        rememberProviderType();
         const p = readPhone(phone);
         const realEmail = email.trim();
         const meta = {
@@ -185,6 +212,7 @@ function AuthPage() {
       if (tab === 'signup') {
         sessionStorage.setItem('bluelink-signup-role', role);
         sessionStorage.setItem('bluelink-signup-ref', referralCode.trim());
+        rememberProviderType();
       }
       const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth?mode=${tab}&role=${tab === 'signup' ? role : ''}&ref=${encodeURIComponent(referralCode.trim())}` });
       if (result.error) throw result.error;
@@ -200,24 +228,24 @@ function AuthPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="hidden bg-gradient-to-br from-primary to-[oklch(0.5_0.2_260)] text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <div className="hidden bg-ink text-ink-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
         <Link to="/" className="flex items-center gap-2">
           <span className="grid size-9 place-items-center rounded-lg bg-background/90 p-1.5"><img src={logoMark} alt="BlueLink logo" width={24} height={24} className="size-full object-contain" /></span>
           <span className="font-display text-lg font-bold">BlueLink</span>
         </Link>
         <div className="max-w-md">
           <h2 className="font-display text-3xl font-bold leading-tight">Skilled help, one tap away.</h2>
-          <p className="mt-4 text-primary-foreground/85">
+          <p className="mt-4 text-ink-foreground/75">
             Book service providers — or offer your services on your own schedule.
           </p>
         </div>
-        <div className="text-sm text-primary-foreground/70">© {new Date().getFullYear()} BlueLink</div>
+        <div className="text-sm text-ink-foreground/60">© {new Date().getFullYear()} BlueLink</div>
       </div>
 
       <div className="flex flex-col bg-background px-4 py-4 sm:px-8">
         <BackHomeBar />
         <div className="flex flex-1 items-center justify-center py-8">
-        <Card className="w-full max-w-md shadow-lifted">
+        <Card className="w-full max-w-md">
           <CardHeader>
             <h1 className="font-display text-2xl font-semibold leading-none tracking-tight">
               {tab === "signup" ? "Create your BlueLink account" : "Sign in to BlueLink"}
@@ -237,7 +265,7 @@ function AuthPage() {
                 onBack={() => setStep(null)}
               />
             ) : (<>
-            <div className="flex overflow-hidden rounded-lg border">
+            <div className="flex overflow-hidden rounded-lg border [&>button]:min-h-11">
               <button
                 type="button"
                 onClick={() => setTab("login")}
@@ -278,6 +306,34 @@ function AuthPage() {
                   </button>
                 </div>
               </div>
+            )}
+
+            {tab === "signup" && role === "worker" && (
+              <fieldset>
+                <legend className="mb-2 text-sm font-medium">How do you offer your services?</legend>
+                <div className="grid gap-2">
+                  {PROVIDER_TYPES.map((t) => (
+                    <button
+                      key={t.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={providerType === t.value}
+                      onClick={() => setProviderType(t.value)}
+                      className={"rounded-xl border p-3 text-left transition-colors " + (providerType === t.value ? "border-primary bg-primary-soft" : "border-input hover:border-foreground/30")}
+                    >
+                      <div className="text-sm font-semibold">{t.label}</div>
+                      <div className="text-xs text-muted-foreground">{t.hint}</div>
+                    </button>
+                  ))}
+                </div>
+                {providerType === "company" && (
+                  <div className="mt-3">
+                    <Label htmlFor="companyName">Company name</Label>
+                    <Input id="companyName" value={companyName} onChange={(e) => setCompanyName(e.target.value)} maxLength={120} placeholder="As clients should see it" />
+                  </div>
+                )}
+                <p className="mt-2 text-xs text-muted-foreground">Clients see this as a badge on your profile and can filter by it.</p>
+              </fieldset>
             )}
 
             <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={loading}>

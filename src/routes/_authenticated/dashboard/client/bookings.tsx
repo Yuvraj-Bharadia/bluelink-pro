@@ -76,11 +76,11 @@ function ClientBookings() {
   return (
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Calendar className="size-5" /></span>My bookings</h1>
-      <section data-tour="bk-requests" className="space-y-3"><h2 className="text-xl font-semibold">Service requests</h2>{requestsLoading ? <Loader2 className="size-5 animate-spin" /> : requests?.filter(r => !r.booking_id).length ? requests.filter(r => !r.booking_id).map(r => <Card key={r.id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-5"><div><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{r.service_label ?? 'Service request'}</p><Badge variant="outline">{r.status === 'pending' ? 'Awaiting approval' : r.status}</Badge></div><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()} – {new Date(r.ends_at).toLocaleTimeString()}</p><p className="text-sm">{r.location_text}</p></div><div className="flex gap-2"><Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: r.worker_id }}>View provider</Link></Button>{r.status === 'pending' && <Button size="sm" variant="ghost" onClick={() => cancelRequest(r.id)}>Cancel request</Button>}</div></CardContent></Card>) : <p className="text-muted-foreground">No unconfirmed requests.</p>}</section>
+      <section data-tour="bk-requests" className="space-y-3"><h2 className="text-xl font-semibold">Service requests</h2>{requestsLoading ? <Loader2 className="size-5 animate-spin" /> : requests?.filter(r => !r.booking_id).length ? requests.filter(r => !r.booking_id).map(r => <Card key={r.id}><CardContent className="flex flex-wrap items-center justify-between gap-3 p-5"><div><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{r.service_label ?? 'Service request'}</p><Badge variant="outline">{r.status === 'pending' ? 'Awaiting approval' : r.status}</Badge></div><p className="text-sm text-muted-foreground">{new Date(r.starts_at).toLocaleString()} – {new Date(r.ends_at).toLocaleTimeString()}</p><p className="text-sm">{r.location_text}</p></div><div className="flex gap-2"><Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: r.worker_id }}>View provider</Link></Button>{r.status === 'pending' && <Button size="sm" variant="ghost" onClick={() => cancelRequest(r.id)}>Cancel request</Button>}</div></CardContent></Card>) : <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">Nothing waiting for approval. Requests you send appear here until the service provider confirms.</p>}</section>
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="size-5 animate-spin text-muted-foreground" /></div>
       ) : !data || data.length === 0 ? (
-        <EmptyState icon={Calendar} title="No bookings yet" description="Find a service and book your first job." actionLabel="Find a service" actionHref="/search" />
+        <EmptyState icon={Calendar} title="No bookings yet" description="Tell us what you need help with today and get matched in seconds." actionLabel="Find a service" actionHref="/search" />
       ) : (
         <div className="space-y-3">
           {data.map((b) => (
@@ -96,7 +96,7 @@ function ClientBookings() {
                 <div className="flex items-center gap-2">
                   <div className="text-right">
                     <div className="text-xs uppercase text-muted-foreground">Est.</div>
-                    <div className="font-semibold">AED {Number(b.price_estimate ?? 0).toFixed(2)}</div>
+                    <div className="font-semibold">{b.price_estimate ? `AED ${Number(b.price_estimate).toFixed(2)}` : "To be agreed"}</div>
                   </div>
                   <Button asChild size="sm" variant="outline"><Link to="/worker/$id" params={{ id: b.worker_id }}>View</Link></Button>
                   {(b.status === "pending" || b.status === "accepted") && (

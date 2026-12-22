@@ -29,12 +29,14 @@
 - [x] Search filters and distance run in the database with "Show more" paging
 
 # Marketplace polish brief (2026-12-22)
-- [ ] Data: provider type, guest requests, client ratings
-- [ ] Design refresh: warm neutral surfaces, 1px borders, fewer shadows, 44px tap targets
-- [ ] Mobile: bottom bar, bottom sheets for filters and booking, scrolling category pills
-- [ ] Wording: "Services" / "Service providers" instead of "Professionals" / "Pros"
-- [ ] Encouraging empty states instead of raw zeros
-- [ ] Guest booking in three steps with a private status link and optional account save
-- [ ] AI search assistant that suggests services and pre-fills filters
-- [ ] Company vs independent freelancer: sign-up, profile, badges, filter
-- [ ] Providers rate clients; client rating shown on incoming requests
+- [x] Data: provider type, guest requests, client ratings
+- [x] Design refresh: warm neutral surfaces, 1px borders, fewer shadows, 44px tap targets
+- [x] Mobile: bottom bar, bottom sheets for filters and booking, scrolling category pills
+- [x] Wording: "Services" / "Service providers" instead of "Professionals" / "Pros"
+- [x] Encouraging empty states instead of raw zeros
+- [x] Guest booking in three steps with a private status link and optional account save
+- [x] AI search assistant that suggests services and pre-fills filters
+- [x] Company vs independent freelancer: sign-up, profile, badges, filter
+- [x] Providers rate clients; client rating shown on incoming requests
+- [x] Bookings confirm instantly by default; providers can switch on "approve requests first", and the booking screen shows which applies
+- [ ] Look over the new screens in a real browser on phone and desktop — the test browser was unavailable in this session

@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Plus, Trash2, MapPin, Crosshair, X, User } from "lucide-react";
 import { toast } from "sonner";
+import { PROVIDER_TYPES, isProviderType } from "@/lib/provider-type";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/profile")({
   staticData: { sitemap: false },
@@ -26,7 +27,7 @@ function WorkerProfileEdit() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [saving, setSaving] = useState(false);
-  const [form, setForm] = useState({ bio: "", hourly_rate: "", daily_rate: "", years_experience: 0, languages: "en" });
+  const [form, setForm] = useState({ bio: "", hourly_rate: "", daily_rate: "", years_experience: 0, languages: "en", provider_type: "" as string, company_name: "" });
   const [profileForm, setProfileForm] = useState({ full_name: "", phone: "" });
   const [wa, setWa] = useState({ number: "", isPublic: false });
   const [selectedCats, setSelectedCats] = useState<Set<string>>(new Set());
@@ -61,6 +62,8 @@ function WorkerProfileEdit() {
         daily_rate: data.w.daily_rate?.toString() ?? "",
         years_experience: data.w.years_experience ?? 0,
         languages: (data.w.languages ?? ["en"]).join(","),
+        provider_type: data.w.provider_type ?? "",
+        company_name: data.w.company_name ?? "",
       });
       setWa({ number: data.contact?.whatsapp_number ?? "", isPublic: !!data.w.whatsapp_public });
     }
@@ -103,6 +106,8 @@ function WorkerProfileEdit() {
         years_experience: Number(form.years_experience),
         languages: form.languages.split(",").map((s) => s.trim()).filter(Boolean),
         whatsapp_public: wa.isPublic && !!wa.number.trim(),
+        provider_type: isProviderType(form.provider_type) ? form.provider_type : null,
+        company_name: form.provider_type === "company" && form.company_name.trim() ? form.company_name.trim().slice(0, 120) : null,
       }).eq("user_id", user.id),
       supabase.from("profiles").update({ full_name: profileForm.full_name, phone: profileForm.phone }).eq("id", user.id),
       wa.number.trim()
@@ -178,7 +183,34 @@ function WorkerProfileEdit() {
         </CardContent>
       </Card>
 
-      <Card className="shadow-soft">
+      <Card>
+        <CardHeader>
+          <CardTitle>Company or independent?</CardTitle>
+          <CardDescription>Shown as a badge on your profile. Clients can filter by it, so businesses and households find the right fit.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Provider type">
+            {PROVIDER_TYPES.map((t) => (
+              <button
+                key={t.value}
+                type="button"
+                role="radio"
+                aria-checked={form.provider_type === t.value}
+                onClick={() => setForm({ ...form, provider_type: t.value })}
+                className={"rounded-xl border p-4 text-left transition-colors " + (form.provider_type === t.value ? "border-primary bg-primary-soft" : "hover:border-foreground/30")}
+              >
+                <div className="text-sm font-semibold">{t.label}</div>
+                <div className="mt-1 text-xs text-muted-foreground">{t.hint}</div>
+              </button>
+            ))}
+          </div>
+          {form.provider_type === "company" && (
+            <div><Label htmlFor="company-name">Company name</Label><Input id="company-name" value={form.company_name} maxLength={120} onChange={(e) => setForm({ ...form, company_name: e.target.value })} placeholder="As clients should see it" /></div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardHeader><CardTitle>Service provider details</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           <div data-tour="pf-bio"><Label>Bio</Label><Textarea rows={4} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} /></div>
@@ -288,7 +320,7 @@ function WorkerProfileEdit() {
         </CardContent>
       </Card>
 
-      <div className="sticky bottom-4" data-tour="pf-save">
+      <div className="sticky bottom-20 md:bottom-4" data-tour="pf-save">
         <Button size="lg" onClick={save} disabled={saving} className="w-full shadow-lifted">
           {saving && <Loader2 className="me-2 size-4 animate-spin" />}Save profile
         </Button>

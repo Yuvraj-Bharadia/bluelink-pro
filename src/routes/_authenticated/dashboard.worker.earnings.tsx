@@ -29,11 +29,13 @@ function Earnings() {
   return (
     <div className="space-y-6">
       <h1 className="flex items-center gap-3 font-display text-3xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Wallet className="size-5" /></span>Earnings</h1>
-      <Card className="shadow-lifted"><CardHeader><CardTitle className="text-sm text-muted-foreground">Total earned</CardTitle></CardHeader>
-        <CardContent><div className="font-display text-4xl font-bold">AED {data?.total.toFixed(2) ?? "0.00"}</div></CardContent>
-      </Card>
+      {data && data.total > 0 && (
+        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Total earned</CardTitle></CardHeader>
+          <CardContent><div className="font-display text-4xl font-semibold tracking-tight">AED {data.total.toFixed(2)}</div></CardContent>
+        </Card>
+      )}
       {!data || data.payments.length === 0 ? (
-        <EmptyState icon={Wallet} title="No recorded payouts" description="Online payments and automatic payouts are not available yet." />
+        <EmptyState icon={Wallet} title="Your earnings will add up here" description="Online payments aren't switched on yet, so for now you agree payment with each client directly. Complete jobs to build the reviews that bring more bookings." actionLabel="See my jobs" actionHref="/dashboard/worker/jobs" />
       ) : (
         <div className="space-y-2">
           {data.payments.map((p) => (

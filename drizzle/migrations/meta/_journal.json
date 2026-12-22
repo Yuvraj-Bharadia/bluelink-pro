@@ -113,6 +113,13 @@
       "when": 1797927770298,
       "tag": "0015_provider_types_guest_requests_client_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797928409306,
+      "tag": "0016_instant_confirmation_setting",
+      "breakpoints": true
     }
   ]
 }

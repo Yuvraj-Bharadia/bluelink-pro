@@ -10,6 +10,7 @@ import { ArrowLeft, Home, Calendar, MessageSquare, Heart, Wallet, User, Star, Ba
 import { NotificationsBell } from "@/components/notifications-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TutorialButton } from "@/components/tutorial";
+import { loadGuestTokens, forgetGuestTokens } from "@/lib/guest-booking";
 import logoMark from "@/assets/bluelink-logo.png";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 const CLIENT_NAV = [
   { to: "/dashboard/client/overview", label: "Overview", icon: Home },
-  { to: "/search", label: "Find professionals", icon: Search },
+  { to: "/search", label: "Find a service", icon: Search },
   { to: "/dashboard/client/bookings", label: "Bookings", icon: Calendar },
   { to: "/dashboard/client/messages", label: "Messages", icon: MessageSquare },
   { to: "/dashboard/client/favorites", label: "Favorites", icon: Heart },
@@ -85,6 +86,21 @@ function DashboardLayout() {
     }
   }, [role, pathname, navigate]);
 
+  // Bookings made as a guest on this device move into the client account once.
+  useEffect(() => {
+    if (role !== "client") return;
+    const tokens = loadGuestTokens();
+    if (tokens.length === 0) return;
+    void supabase.rpc("claim_guest_requests", { _tokens: tokens }).then(({ data, error }) => {
+      if (error) return;
+      forgetGuestTokens();
+      if (data && data > 0) {
+        toast.success(data === 1 ? "Your guest booking is now saved to your account." : `${data} guest bookings are now saved to your account.`);
+        void qc.invalidateQueries();
+      }
+    });
+  }, [role, qc]);
+
   if (roleError) return <div className="mx-auto max-w-md space-y-4 p-8"><h1 className="text-xl font-semibold">We couldn’t open your account</h1><p className="text-muted-foreground">{roleError.message}</p><Button onClick={() => refetch()}>Try again</Button><Button asChild variant="outline"><Link to="/auth" search={{ mode: 'signup' }}>Choose account type</Link></Button></div>;
   if (!role || authLoading || roleLoading) {
     return (
@@ -110,7 +126,7 @@ function DashboardLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-secondary/30">
+    <div className="flex min-h-screen bg-background">
       <aside className="hidden w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground md:flex md:flex-col">
         <div className="flex h-16 items-center gap-2 border-b px-6">
           <Link to="/" className="flex items-center gap-2">
@@ -161,7 +177,7 @@ function DashboardLayout() {
         </div>
       </aside>
       <main className="min-w-0 flex-1">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 pb-tabbar pt-5 sm:px-6 md:py-8 lg:px-8">
           <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
             <Link to="/" className="flex items-center gap-2" aria-label="BlueLink home">
               <img src={logoMark} alt="" width={28} height={28} className="size-7 object-contain" />
@@ -177,10 +193,26 @@ function DashboardLayout() {
             <div className="flex flex-wrap items-center justify-end gap-1"><TutorialButton /><Button size="sm" variant="outline" data-tour="dash-switch" onClick={switchAccount}>{role === 'worker' ? 'Book as a client' : 'Offer services'}</Button><ThemeToggle /><NotificationsBell /></div>
           </div>
 
-          <nav aria-label="Account navigation" className="mb-6 flex gap-2 overflow-x-auto border-b pb-3 md:hidden">{nav.map((item) => <Button key={item.to} asChild variant={pathname.startsWith(item.to) ? 'default' : 'outline'} size="sm"><Link to={item.to} data-tour={"nav-" + item.to.split("/").pop()}><item.icon className="size-4" />{item.label}</Link></Button>)}{isAdmin && <Button asChild size="sm" variant="outline"><Link to="/admin">Admin console</Link></Button>}<Button size="sm" variant="ghost" onClick={signOut}><LogOut className="size-4" />Sign out</Button></nav>
+          <nav aria-label="Account navigation" className="scroll-row -mx-4 mb-6 gap-2 border-b px-4 pb-3 md:hidden">{nav.map((item) => { const active = pathname.startsWith(item.to); return <Link key={item.to} to={item.to} data-tour={"nav-" + item.to.split("/").pop()} aria-current={active ? "page" : undefined} className={"inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium " + (active ? "border-ink bg-ink text-ink-foreground" : "bg-card text-muted-foreground")}><item.icon className="size-4" />{item.label}</Link>; })}{isAdmin && <Link to="/admin" className="inline-flex min-h-11 shrink-0 items-center rounded-full border bg-card px-4 text-sm font-medium text-muted-foreground">Admin console</Link>}<button type="button" onClick={signOut} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-muted-foreground"><LogOut className="size-4" />Sign out</button></nav>
           {!wrongDashboard && <Outlet />}
         </div>
       </main>
+      {/* Phones: the places used most stay one thumb-tap away. */}
+      <nav aria-label="Quick navigation" className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-safe md:hidden">
+        <div className="mx-auto flex max-w-md px-2">
+          {(role === "worker"
+            ? [WORKER_NAV[0], WORKER_NAV[1], WORKER_NAV[2], WORKER_NAV[3], WORKER_NAV[11]]
+            : [CLIENT_NAV[0], CLIENT_NAV[1], CLIENT_NAV[2], CLIENT_NAV[3], CLIENT_NAV[7]]
+          ).map((item) => {
+            const active = pathname.startsWith(item.to);
+            return (
+              <Link key={item.to} to={item.to} aria-current={active ? "page" : undefined} className={"flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium " + (active ? "text-foreground" : "text-muted-foreground")}>
+                <item.icon className="size-5" />{item.to === "/search" ? "Find" : item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }
