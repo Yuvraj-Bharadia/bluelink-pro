@@ -6,8 +6,8 @@
 
 /*
  * BlueLink design system.
- * Palette: cool white surfaces, primary blue, dark slate text.
- * Fonts loaded via <link> in src/routes/__root.tsx: Plus Jakarta Sans (display) + Inter (body).
+ * Palette: warm neutral surfaces, 1px hairline borders, near-black ink, BlueLink blue as the single accent.
+ * Depth comes from borders, not shadows. Font: Inter, loaded via <link> in src/routes/__root.tsx.
  * All colors in oklch. Semantic tokens only — never hardcode hex in components.
  */
 
@@ -57,68 +57,79 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --shadow-soft: 0 1px 2px 0 oklch(0.2 0.04 260 / 0.04), 0 4px 12px -2px oklch(0.2 0.04 260 / 0.06);
-  --shadow-lifted: 0 4px 16px -4px oklch(0.2 0.04 260 / 0.08), 0 12px 32px -8px oklch(0.2 0.04 260 / 0.10);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  --shadow-soft: 0 1px 0 0 oklch(0.2 0.01 80 / 0.03);
+  --shadow-lifted: 0 1px 2px 0 oklch(0.2 0.01 80 / 0.05), 0 12px 28px -18px oklch(0.2 0.01 80 / 0.22);
 }
 
 :root {
-  --radius: 0.875rem;
+  --radius: 0.75rem;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.03 265);
+  /* Warm neutral surfaces */
+  --background: oklch(0.985 0.004 85);
+  --surface: oklch(0.968 0.006 85);
+  --foreground: oklch(0.2 0.012 265);
+  --ink: oklch(0.2 0.012 265);
+  --ink-foreground: oklch(0.985 0.004 85);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 260);
+  --card-foreground: oklch(0.2 0.012 265);
 
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 260);
+  --popover-foreground: oklch(0.2 0.012 265);
 
-  /* BlueLink primary blue */
-  --primary: oklch(0.6 0.19 256);
+  /* BlueLink blue: the one accent */
+  --primary: oklch(0.52 0.19 260);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.955 0.025 256);
-  --primary-deep: oklch(0.5 0.2 262);
+  --primary-soft: oklch(0.955 0.022 258);
+  --primary-deep: oklch(0.42 0.17 262);
 
-  --secondary: oklch(0.975 0.008 250);
-  --secondary-foreground: oklch(0.28 0.04 260);
+  --secondary: oklch(0.962 0.006 85);
+  --secondary-foreground: oklch(0.26 0.012 265);
 
-  --muted: oklch(0.975 0.008 250);
-  --muted-foreground: oklch(0.52 0.025 260);
+  --muted: oklch(0.962 0.006 85);
+  --muted-foreground: oklch(0.48 0.012 265);
 
-  --accent: oklch(0.94 0.03 258);
-  --accent-foreground: oklch(0.28 0.06 258);
+  --accent: oklch(0.955 0.007 85);
+  --accent-foreground: oklch(0.2 0.012 265);
 
-  --destructive: oklch(0.60 0.22 27);
-  --destructive-foreground: oklch(0.995 0.002 250);
+  --destructive: oklch(0.56 0.21 27);
+  --destructive-foreground: oklch(0.99 0.002 85);
 
-  --success: oklch(0.62 0.15 158);
-  --success-foreground: oklch(0.995 0.002 250);
+  --success: oklch(0.56 0.13 158);
+  --success-foreground: oklch(0.99 0.002 85);
 
-  --warning: oklch(0.78 0.16 75);
-  --warning-foreground: oklch(0.22 0.03 260);
+  --warning: oklch(0.76 0.15 75);
+  --warning-foreground: oklch(0.24 0.03 70);
 
-  --border: oklch(0.935 0.012 255);
-  --input: oklch(0.91 0.014 255);
-  --ring: oklch(0.58 0.19 258);
+  --border: oklch(0.912 0.007 85);
+  --input: oklch(0.87 0.008 85);
+  --ring: oklch(0.52 0.19 260);
 
-  --sidebar: oklch(0.99 0.004 250);
-  --sidebar-foreground: oklch(0.22 0.03 260);
-  --sidebar-primary: oklch(0.58 0.19 258);
-  --sidebar-primary-foreground: oklch(0.995 0.002 250);
-  --sidebar-accent: oklch(0.95 0.02 258);
-  --sidebar-accent-foreground: oklch(0.28 0.06 258);
-  --sidebar-border: oklch(0.92 0.012 255);
-  --sidebar-ring: oklch(0.58 0.19 258);
+  --sidebar: oklch(0.975 0.005 85);
+  --sidebar-foreground: oklch(0.2 0.012 265);
+  --sidebar-primary: oklch(0.52 0.19 260);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.945 0.008 85);
+  --sidebar-accent-foreground: oklch(0.2 0.012 265);
+  --sidebar-border: oklch(0.912 0.007 85);
+  --sidebar-ring: oklch(0.52 0.19 260);
 }
 
 .dark {
-  --background: oklch(0.16 0.02 260);
-  --foreground: oklch(0.97 0.005 250);
+  --background: oklch(0.17 0.008 265);
+  --surface: oklch(0.21 0.01 265);
+  --foreground: oklch(0.97 0.004 85);
+  --ink: oklch(0.97 0.004 85);
+  --ink-foreground: oklch(0.17 0.008 265);
 
-  --card: oklch(0.20 0.025 260);
+  --card: oklch(0.205 0.01 265);
   --card-foreground: oklch(0.97 0.005 250);
 
-  --popover: oklch(0.20 0.025 260);
+  --popover: oklch(0.205 0.01 265);
   --popover-foreground: oklch(0.97 0.005 250);
 
   --primary: oklch(0.72 0.16 258);
@@ -126,13 +137,13 @@
   --primary-soft: oklch(0.28 0.08 258);
   --primary-deep: oklch(0.62 0.18 262);
 
-  --secondary: oklch(0.24 0.03 260);
+  --secondary: oklch(0.245 0.012 265);
   --secondary-foreground: oklch(0.97 0.005 250);
 
-  --muted: oklch(0.24 0.03 260);
+  --muted: oklch(0.245 0.012 265);
   --muted-foreground: oklch(0.72 0.02 258);
 
-  --accent: oklch(0.30 0.05 258);
+  --accent: oklch(0.275 0.014 265);
   --accent-foreground: oklch(0.97 0.005 250);
 
   --destructive: oklch(0.65 0.22 22);
@@ -148,11 +159,11 @@
   --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.72 0.16 258);
 
-  --sidebar: oklch(0.18 0.025 260);
+  --sidebar: oklch(0.19 0.009 265);
   --sidebar-foreground: oklch(0.97 0.005 250);
   --sidebar-primary: oklch(0.72 0.16 258);
   --sidebar-primary-foreground: oklch(0.15 0.03 260);
-  --sidebar-accent: oklch(0.26 0.04 258);
+  --sidebar-accent: oklch(0.26 0.012 265);
   --sidebar-accent-foreground: oklch(0.97 0.005 250);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.72 0.16 258);
@@ -173,14 +184,13 @@
   }
   h1, h2, h3, h4, h5, h6, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.022em;
   }
 }
 
 @utility glass {
   background-color: color-mix(in oklch, var(--color-background) 70%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-color: color-mix(in oklch, var(--color-border) 80%, transparent);
 }
 
@@ -192,13 +202,25 @@
 }
 
 @utility bg-hero {
-  background:
-    radial-gradient(50% 60% at 85% 10%, color-mix(in oklch, var(--color-primary) 14%, transparent) 0%, transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, color-mix(in oklch, var(--color-primary) 8%, transparent) 0%, transparent 70%),
-    var(--color-background);
+  background: var(--color-background);
 }
 @utility bg-brand-gradient {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+  background: var(--color-primary);
+}
+/* Horizontal scrollers (category pills, mobile nav) without a visible scrollbar. */
+@utility scroll-row {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { display: none; }
+}
+/* Space for the fixed bottom bar and the phone's home indicator. */
+@utility pb-tabbar {
+  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 @utility press {
   transition: transform 150ms ease, box-shadow 200ms ease, background-color 200ms ease;

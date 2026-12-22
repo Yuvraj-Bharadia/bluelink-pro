@@ -23,6 +23,7 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ApiTutorialAudioRouteImport } from './routes/api/tutorial-audio'
 import { Route as BookWorkerIdRouteImport } from './routes/book.$workerId'
+import { Route as BookingTokenRouteImport } from './routes/booking.$token'
 import { Route as WorkerIdRouteImport } from './routes/worker.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
@@ -123,6 +124,11 @@ const ApiTutorialAudioRoute = ApiTutorialAudioRouteImport.update({
 const BookWorkerIdRoute = BookWorkerIdRouteImport.update({
   id: '/book/$workerId',
   path: '/book/$workerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingTokenRoute = BookingTokenRouteImport.update({
+  id: '/booking/$token',
+  path: '/booking/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerIdRoute = WorkerIdRouteImport.update({
@@ -327,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/tutorial-audio': typeof ApiTutorialAudioRoute
   '/book/$workerId': typeof BookWorkerIdRoute
+  '/booking/$token': typeof BookingTokenRoute
   '/worker/$id': typeof WorkerIdRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
@@ -372,6 +379,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tutorial-audio': typeof ApiTutorialAudioRoute
   '/book/$workerId': typeof BookWorkerIdRoute
+  '/booking/$token': typeof BookingTokenRoute
   '/worker/$id': typeof WorkerIdRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
@@ -421,6 +429,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/tutorial-audio': typeof ApiTutorialAudioRoute
   '/book/$workerId': typeof BookWorkerIdRoute
+  '/booking/$token': typeof BookingTokenRoute
   '/worker/$id': typeof WorkerIdRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/coupons': typeof AuthenticatedAdminCouponsRoute
@@ -470,6 +479,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/tutorial-audio'
     | '/book/$workerId'
+    | '/booking/$token'
     | '/worker/$id'
     | '/admin/categories'
     | '/admin/coupons'
@@ -515,6 +525,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/tutorial-audio'
     | '/book/$workerId'
+    | '/booking/$token'
     | '/worker/$id'
     | '/admin/categories'
     | '/admin/coupons'
@@ -563,6 +574,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/api/tutorial-audio'
     | '/book/$workerId'
+    | '/booking/$token'
     | '/worker/$id'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/coupons'
@@ -610,6 +622,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiTutorialAudioRoute: typeof ApiTutorialAudioRoute
   BookWorkerIdRoute: typeof BookWorkerIdRoute
+  BookingTokenRoute: typeof BookingTokenRoute
   WorkerIdRoute: typeof WorkerIdRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -714,6 +727,13 @@ declare module '@tanstack/react-router' {
       path: '/book/$workerId'
       fullPath: '/book/$workerId'
       preLoaderRoute: typeof BookWorkerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking/$token': {
+      id: '/booking/$token'
+      path: '/booking/$token'
+      fullPath: '/booking/$token'
+      preLoaderRoute: typeof BookingTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/$id': {
@@ -1068,6 +1088,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiTutorialAudioRoute: ApiTutorialAudioRoute,
   BookWorkerIdRoute: BookWorkerIdRoute,
+  BookingTokenRoute: BookingTokenRoute,
   WorkerIdRoute: WorkerIdRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

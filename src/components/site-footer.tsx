@@ -6,18 +6,18 @@ const CONTACT = "yuvrajbharadia0@gmail.com";
 
 export function SiteFooter() {
   const head = "mb-3 text-xs font-semibold uppercase tracking-wider text-foreground";
-  const a = "block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground";
+  const a = "block py-2 text-sm text-muted-foreground sm:py-1 transition-colors hover:text-foreground";
   return (
-    <footer className="border-t bg-secondary/60">
+    <footer className="border-t bg-surface pb-tabbar md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Link to="/" className="flex items-center gap-2">
               <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8" loading="lazy" />
-              <span className="font-display text-lg font-bold">BlueLink</span>
+              <span className="font-display text-lg font-semibold">BlueLink</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Fair, direct access to verified service professionals across the UAE.
+              Fair, direct access to companies and independent service providers across the UAE.
             </p>
             <a href={`mailto:${CONTACT}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
               <Mail className="size-4" /> Contact us
@@ -30,10 +30,10 @@ export function SiteFooter() {
             <Link to="/auth" search={{ mode: "login" }} className={a}>Sign in</Link>
           </div>
           <div>
-            <div className={head}>For providers</div>
-            <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }} className={a}>Become a provider</Link>
+            <div className={head}>For service providers</div>
+            <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }} className={a}>Offer your services</Link>
             <Link to="/referrals" className={a}>Refer &amp; win</Link>
-            <Link to="/dashboard" className={a}>Provider dashboard</Link>
+            <Link to="/dashboard" className={a}>Service provider dashboard</Link>
           </div>
           <div>
             <div className={head}>Company</div>

@@ -1,9 +1,9 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { AiSearch } from "@/components/ai-search";
+import { ProviderTypeBadge } from "@/components/provider-type-badge";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroImg from "@/assets/hero-pro.jpg";
@@ -16,17 +16,17 @@ import {
   Home, MonitorSmartphone, Music, Briefcase, Package, Languages, Dumbbell,
   ClipboardList, ShoppingBag, Car, Megaphone, PenTool, Globe, Users, Headset,
   Calculator, BookOpen, FlaskConical, Atom, Leaf, Palette, Video, Wallet, Tag,
-  ChefHat, UtensilsCrossed, MapPin, BadgeCheck, CalendarCheck, MessageSquare, Gift, Lock, Ticket,
+  ChefHat, UtensilsCrossed, MapPin, BadgeCheck, CalendarCheck, Gift, Ticket, Building2, UserRound,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "BlueLink — Book trusted service professionals in the UAE" },
-      { name: "description", content: "Discover, compare and book verified plumbers, electricians, cleaners, cooks, tutors and more near you with BlueLink." },
-      { property: "og:title", content: "BlueLink — Book trusted service professionals" },
-      { property: "og:description", content: "Service providers, scheduled requests and honest reviews from completed bookings." },
+      { title: "BlueLink — Book trusted local services in the UAE" },
+      { name: "description", content: "Tell BlueLink what you need and book companies or independent service providers near you: AC repair, cleaning, tutoring and more. No account needed." },
+      { property: "og:title", content: "BlueLink — Book trusted local services in the UAE" },
+      { property: "og:description", content: "Describe the job, compare service providers and book in three steps, with reviews from completed bookings." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -66,26 +66,23 @@ export function categoryIcon(icon?: string | null, slug?: string | null) {
   return (icon ? ICON[icon] : undefined) ?? (slug ? SLUG_ICON[slug] : undefined) ?? Tag;
 }
 
-const SUGGESTIONS = ["Plumbing", "Electrical", "Cleaning", "Cooking", "Tutoring"];
-
-function SectionHead({ title, sub, label }: { title: string; sub: string; label: string }) {
+function SectionHead({ title, sub, label, children }: { title: string; sub: string; label?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8">
+      <div className="max-w-xl">
+        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
         <p className="mt-2 text-muted-foreground">{sub}</p>
       </div>
-      <Link to="/search" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-        {label} <ArrowRight className="size-4" />
-      </Link>
+      {children ?? (label && (
+        <Link to="/search" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline sm:min-h-0">
+          {label} <ArrowRight className="size-4" />
+        </Link>
+      ))}
     </div>
   );
 }
 
 function Landing() {
-  const navigate = useNavigate();
-  const [q, setQ] = useState("");
-
   const { data: categories } = useQuery({
     queryKey: ["categories-home"],
     queryFn: async () => {
@@ -99,7 +96,7 @@ function Landing() {
     queryFn: async () => {
       const { data: ws } = await supabase
         .from("workers")
-        .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status")
+        .select("user_id, bio, hourly_rate, rating_avg, rating_count, verification_status, provider_type, company_name")
         .eq("is_listed", true)
         .order("rating_avg", { ascending: false })
         .limit(4);
@@ -107,230 +104,218 @@ function Landing() {
       const ids = ws.map((w) => w.user_id);
       const [{ data: ps }, { data: areas }] = await Promise.all([
         supabase.from("display_profiles").select("id, full_name, avatar_url").in("id", ids),
-        supabase.from("service_areas").select("worker_id, name").in("worker_id", ids),
+        supabase.from("service_areas").select("worker_id, name").in("worker_id", ids).eq("is_home_base", false),
       ]);
       return ws.map((w) => ({ ...w, p: ps?.find((p) => p.id === w.user_id), area: areas?.find((a) => a.worker_id === w.user_id)?.name }));
     },
   });
 
-  const go = (term: string) => navigate({ to: "/search", search: { q: term } as never });
   const top = featured?.[0];
 
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="bg-hero">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8 lg:pb-24 lg:pt-14">
+      <section className="border-b">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-16">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-              <BadgeCheck className="size-3.5" /> Trusted help for everyday life
-            </div>
-            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
-              Your next trusted professional is <span className="text-primary">just a tap away.</span>
+            <p className="text-sm font-medium text-primary">Local services across the UAE</p>
+            <h1 className="mt-3 font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+              Tell us the job.<br />We'll find the right service.
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Discover, compare and book verified service professionals near you — from plumbers and electricians to cleaners, cooks and tutors.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Companies and independent service providers for your home, family and business. Book in three steps, with no account needed.
             </p>
-            <form data-tour="home-search" className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border bg-card p-2 shadow-lifted sm:flex-row" onSubmit={(e) => { e.preventDefault(); go(q); }}>
-              <label className="flex flex-1 items-center gap-2 px-3">
-                <Search className="size-5 shrink-0 text-muted-foreground" />
-                <span className="sr-only">Service or task</span>
-                <Input value={q} onChange={(e) => setQ(e.target.value)} list="service-suggestions" placeholder="What do you need help with?" className="h-12 border-0 px-0 text-base shadow-none focus-visible:ring-0" />
-                <datalist id="service-suggestions">{(categories ?? []).map((c) => <option key={c.id} value={c.name} />)}</datalist>
-              </label>
-              <Button type="submit" size="lg" className="press h-12 rounded-xl px-6">Find a Professional</Button>
-            </form>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-muted-foreground">Popular:</span>
-              {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" onClick={() => go(s)} className="press rounded-full border bg-card px-3 py-1 text-muted-foreground hover:border-primary/40 hover:text-foreground">{s}</button>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5"><Shield className="size-4 text-success" /> ID-verified providers</span>
-              <span className="flex items-center gap-1.5"><Lock className="size-4 text-success" /> Payment held until job done</span>
-              <span className="flex items-center gap-1.5"><Star className="size-4 text-success" /> Reviews from real bookings</span>
-            </div>
+            <AiSearch className="mt-7 max-w-xl" />
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              <li className="flex items-center gap-1.5"><BadgeCheck className="size-4 text-foreground" /> Verified badges after document checks</li>
+              <li className="flex items-center gap-1.5"><Star className="size-4 text-foreground" /> Reviews only from completed bookings</li>
+            </ul>
           </div>
 
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="overflow-hidden rounded-3xl shadow-lifted">
-              <img src={heroImg} alt="A BlueLink plumber repairing a kitchen tap" width={1024} height={1280} className="aspect-[4/5] w-full object-cover lg:aspect-[5/6]" />
+            <div className="overflow-hidden rounded-2xl border">
+              <img src={heroImg} alt="A BlueLink plumber repairing a kitchen tap" width={1024} height={1280} fetchPriority="high" className="aspect-[4/3] w-full object-cover sm:aspect-[4/5] lg:aspect-[5/6]" />
             </div>
             {top?.p?.full_name && (
-              <Link to="/worker/$id" params={{ id: top.user_id }} className="glass absolute -left-4 bottom-8 flex w-64 items-center gap-3 rounded-2xl border p-3 shadow-lifted transition-transform hover:-translate-y-0.5 sm:-left-8">
+              <Link to="/worker/$id" params={{ id: top.user_id }} className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-foreground/30 sm:right-auto sm:w-72">
                 <Avatar name={top.p.full_name} url={top.p.avatar_url} size="size-11" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-1 truncate text-sm font-semibold">
-                    {top.p.full_name}
+                    {top.company_name || top.p.full_name}
                     {top.verification_status === "verified" && <BadgeCheck className="size-4 shrink-0 text-primary" />}
                   </div>
                   <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                    {top.rating_count ? (<><Star className="size-3 fill-warning text-warning" /> {Number(top.rating_avg).toFixed(1)} · {top.rating_count} reviews</>) : "New on BlueLink"}
+                    {top.rating_count ? (<><Star className="size-3 fill-warning text-warning" /> {Number(top.rating_avg).toFixed(1)} · {top.rating_count} review{top.rating_count === 1 ? "" : "s"}</>) : "New on BlueLink"}
                   </div>
                 </div>
               </Link>
             )}
-            <div className="glass absolute -right-3 top-8 hidden items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium shadow-lifted sm:flex">
-              <CalendarCheck className="size-4 text-success" /> Book a time that suits you
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="border-y bg-secondary/60">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 md:grid-cols-4 lg:px-8">
-          {[
-            { i: BadgeCheck, t: "Verified providers", d: "Documents checked by our team" },
-            { i: Lock, t: "Secure payments", d: "Released after completion" },
-            { i: Star, t: "Honest reviews", d: "Only from real bookings" },
-            { i: MessageSquare, t: "Live updates", d: "Chat and booking alerts" },
-          ].map(({ i: I, t, d }) => (
-            <div key={t} className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card text-primary shadow-soft"><I className="size-5" /></span>
-              <div><div className="text-sm font-semibold">{t}</div><div className="text-xs text-muted-foreground">{d}</div></div>
-            </div>
-          ))}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <SectionHead title="Browse by service" sub="Not sure what it's called? Describe it above instead." label="All services" />
+        {/* Phones: one row of pills you swipe. Larger screens: a calm grid. */}
+        <div data-tour="home-categories">
+          <div className="scroll-row -mx-4 gap-2 px-4 sm:hidden">
+            {(categories ?? []).map((c) => {
+              const Icon = categoryIcon(c.icon, c.slug);
+              return (
+                <Link key={c.id} to="/search" search={{ category: c.slug }} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium">
+                  <Icon className="size-4 text-muted-foreground" /> {c.name}
+                </Link>
+              );
+            })}
+          </div>
+          <div className="hidden grid-cols-3 overflow-hidden rounded-xl border bg-border sm:grid lg:grid-cols-4 xl:grid-cols-6" style={{ gap: "1px" }}>
+            {(categories ?? Array.from({ length: 12 }).map((_, i) => ({ id: String(i), name: "", slug: "", icon: null as string | null }))).map((c) => {
+              const Icon = c.name ? categoryIcon(c.icon, c.slug) : null;
+              return (
+                <Link key={c.id} to="/search" search={c.slug ? { category: c.slug } : {}} className="group flex items-center gap-3 bg-card p-4 transition-colors hover:bg-surface">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border text-foreground">
+                    {Icon ? <Icon className="size-4" /> : <span className="block size-4 animate-pulse rounded bg-muted" />}
+                  </span>
+                  <span className="min-w-0 truncate text-sm font-medium">{c.name || <span className="inline-block h-4 w-24 animate-pulse rounded bg-muted" />}</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHead title="What do you need help with?" sub="Find the right professional for every task." label="Explore all services" />
-        <div data-tour="home-categories" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {(categories ?? Array.from({ length: 8 }).map((_, i) => ({ id: String(i), name: "", slug: "", icon: null as string | null }))).map((c, idx) => {
-            const Icon = c.name ? categoryIcon(c.icon, c.slug) : null;
-            const big = idx === 0;
-            return (
-              <Link key={c.id} to="/search" search={{ category: c.slug || undefined } as never}
-                className={"group flex flex-col justify-between gap-6 rounded-2xl border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lifted " + (big ? "bg-brand-gradient text-primary-foreground sm:row-span-2" : "bg-card")}>
-                <span className={"grid size-11 place-items-center rounded-xl " + (big ? "bg-primary-foreground/15" : "bg-primary-soft text-primary")}>
-                  {Icon ? <Icon className="size-5" /> : <span className="block size-5 animate-pulse rounded bg-muted" />}
-                </span>
-                <div>
-                  <div className={"font-display font-semibold " + (big ? "text-xl" : "")}>{c.name || <span className="inline-block h-4 w-24 animate-pulse rounded bg-muted" />}</div>
-                  {c.name && (
-                    <div className={"mt-1 flex items-center gap-1 text-xs " + (big ? "text-primary-foreground/80" : "text-muted-foreground")}>
-                      Browse providers <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-                    </div>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="bg-secondary/60">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <SectionHead title="Professionals people trust." sub="Highly rated providers available on BlueLink." label="See all providers" />
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <SectionHead title="Service providers people trust" sub="Rated by clients after completed bookings." label="See all service providers" />
           {featured && featured.length === 0 ? (
-            <p className="rounded-2xl border bg-card p-8 text-center text-muted-foreground">Providers are joining now — check back soon.</p>
+            <div className="rounded-xl border bg-card p-8 text-center">
+              <p className="font-medium">The first service providers are setting up their profiles.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Offer a service yourself and be one of the first people clients see.</p>
+              <Button asChild className="mt-4"><Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }}>Offer your services</Link></Button>
+            </div>
           ) : (
-            <div data-tour="home-providers" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-tour="home-providers" className="scroll-row -mx-4 gap-3 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
               {featured
                 ? featured.map((w) => (
-                    <Link key={w.user_id} to="/worker/$id" params={{ id: w.user_id }} className="rounded-2xl border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lifted">
-                      <div className="flex items-center gap-3">
-                        <Avatar name={w.p?.full_name ?? "Provider"} url={w.p?.avatar_url} size="size-14" />
+                    <Link key={w.user_id} to="/worker/$id" params={{ id: w.user_id }} className="flex w-[78vw] max-w-xs shrink-0 flex-col rounded-xl border bg-card p-4 transition-colors hover:border-foreground/30 sm:w-auto sm:max-w-none">
+                      <div className="flex items-start gap-3">
+                        <Avatar name={w.p?.full_name ?? "Provider"} url={w.p?.avatar_url} size="size-12" />
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1 truncate font-semibold">
-                            {w.p?.full_name ?? "Service provider"}
+                          <div className="flex items-center gap-1 font-semibold">
+                            <span className="truncate">{w.company_name || w.p?.full_name || "Service provider"}</span>
                             {w.verification_status === "verified" && <BadgeCheck className="size-4 shrink-0 text-primary" aria-label="Verified" />}
                           </div>
-                          <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                            {w.rating_count ? (<><Star className="size-3.5 fill-warning text-warning" /> {Number(w.rating_avg).toFixed(1)} ({w.rating_count})</>) : "New provider"}
+                          <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                            {w.rating_count ? (<><Star className="size-3 fill-warning text-warning" /> {Number(w.rating_avg).toFixed(1)} · {w.rating_count} review{w.rating_count === 1 ? "" : "s"}</>) : "New on BlueLink"}
                           </div>
+                          <ProviderTypeBadge type={w.provider_type} className="mt-2" />
                         </div>
                       </div>
-                      {w.bio && <p className="mt-4 line-clamp-2 text-sm text-muted-foreground">{w.bio}</p>}
-                      <div className="mt-4 flex items-center justify-between border-t pt-4 text-sm">
-                        <span className="flex items-center gap-1 truncate text-muted-foreground"><MapPin className="size-3.5" /> {w.area ?? "UAE"}</span>
-                        {w.hourly_rate ? <span className="font-semibold">AED {w.hourly_rate}<span className="font-normal text-muted-foreground">/hr</span></span> : null}
+                      <p className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">{w.bio?.trim() || "Message this service provider to ask what they can do for you."}</p>
+                      <div className="mt-4 flex items-center justify-between gap-3 border-t pt-3 text-sm">
+                        <span className="flex min-w-0 items-center gap-1 text-muted-foreground"><MapPin className="size-3.5 shrink-0" /> <span className="truncate">{w.area ?? "UAE"}</span></span>
+                        {w.hourly_rate ? <span className="shrink-0 font-semibold">AED {w.hourly_rate}<span className="font-normal text-muted-foreground">/hr</span></span> : <span className="shrink-0 text-muted-foreground">Price on request</span>}
                       </div>
                     </Link>
                   ))
-                : Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-48 animate-pulse rounded-2xl border bg-card" />)}
+                : Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-44 w-[78vw] max-w-xs shrink-0 animate-pulse rounded-xl border bg-card sm:w-auto sm:max-w-none" />)}
             </div>
           )}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:items-center">
-          <div>
-            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">How BlueLink works</h2>
-            <p className="mt-3 text-muted-foreground">From request to review in three simple steps — with your payment protected the whole way.</p>
-            <Button asChild className="press mt-6"><Link to="/search">Start a search <ArrowRight className="size-4" /></Link></Button>
-          </div>
-          <ol data-tour="home-how" className="grid gap-4 sm:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <SectionHead title="Booked in three steps" sub="No sign-up wall. Add an account later if you want to keep your bookings in one place.">
+          <Button asChild variant="outline"><Link to="/search">Start a booking <ArrowRight className="size-4" /></Link></Button>
+        </SectionHead>
+        <ol data-tour="home-how" className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3">
+          {[
+            { i: Search, t: "Pick the service", d: "Describe the job or browse, then choose the service and any add-ons you need." },
+            { i: CalendarCheck, t: "Choose a date and time", d: "See the open times a service provider has published, or suggest your own." },
+            { i: Star, t: "Add your details", d: "Your name, WhatsApp number and area. The service provider confirms and messages you." },
+          ].map(({ i: I, t, d }, n) => (
+            <li key={t} className="bg-card p-6">
+              <div className="flex items-center gap-3">
+                <span className="font-display text-sm font-semibold tabular-nums text-muted-foreground">0{n + 1}</span>
+                <span className="h-px flex-1 bg-border" />
+                <I className="size-5 text-foreground" />
+              </div>
+              <h3 className="mt-5 font-display text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <SectionHead title="Know who you're booking" sub="Every service provider says whether they're a registered company or an independent freelancer, so households and businesses can choose what suits them." />
+          <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { i: Search, t: "Find your service", d: "Describe what you need and discover relevant professionals nearby." },
-              { i: CalendarCheck, t: "Choose and book", d: "Compare profiles, pick an open time slot and send your request." },
-              { i: Star, t: "Track and review", d: "Chat, follow your booking, then release payment and leave a review." },
-            ].map(({ i: I, t, d }, n) => (
-              <li key={t} className="rounded-2xl border bg-card p-6">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-xl bg-primary-soft text-primary"><I className="size-5" /></span>
-                  <span className="font-display text-3xl font-extrabold text-muted-foreground/30">0{n + 1}</span>
-                </div>
-                <h3 className="mt-5 font-display text-lg font-semibold">{t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-              </li>
+              { type: "company", i: Building2, t: "Registered companies and agencies", d: "Licensed maintenance, cleaning, tutoring and other service businesses with their own teams.", cta: "Browse companies" },
+              { type: "freelancer", i: UserRound, t: "Independent freelancers", d: "Individuals offering their skills in their own time, including dependent-visa holders with a freelance permit.", cta: "Browse independent freelancers" },
+            ].map(({ type, i: I, t, d, cta }) => (
+              <Link key={type} to="/search" search={{ type }} className="group flex flex-col rounded-xl border bg-card p-6 transition-colors hover:border-foreground/30">
+                <span className="grid size-10 place-items-center rounded-lg border"><I className="size-5" /></span>
+                <h3 className="mt-4 font-display text-lg font-semibold">{t}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium">{cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+              </Link>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="grid overflow-hidden rounded-3xl border bg-card lg:grid-cols-2">
-          <div className="p-8 sm:p-12">
-            <h2 className="font-display text-3xl font-bold tracking-tight">Book with confidence.</h2>
-            <p className="mt-3 text-muted-foreground">Inviting someone into your home takes trust. Here’s how BlueLink earns it.</p>
-            <ul className="mt-8 space-y-5">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid overflow-hidden rounded-2xl border bg-card lg:grid-cols-2">
+          <div className="p-6 sm:p-10">
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Trust that goes both ways</h2>
+            <p className="mt-3 text-muted-foreground">Inviting someone into your home takes trust. So does turning up at a stranger's door.</p>
+            <ul className="mt-8 divide-y border-y">
               {[
-                { i: Shield, t: "Identity & document checks", d: "Providers upload ID and certificates, reviewed by our team before earning a verified badge." },
-                { i: CalendarCheck, t: "Confirmed booking times", d: "Choose an available time and receive confirmation from your service provider. Agree payment directly; online payments are not available yet." },
-                { i: Star, t: "Reviews you can rely on", d: "Only customers with a completed booking can leave a review." },
-                { i: Headset, t: "Disputes handled by people", d: "Report a problem from any booking and our team will step in." },
+                { i: Shield, t: "Identity and document checks", d: "Service providers upload ID and certificates. Our team reviews them before a verified badge appears." },
+                { i: Star, t: "Clients rate services, services rate clients", d: "After a completed booking both sides leave a rating, so good clients and good service providers find each other." },
+                { i: CalendarCheck, t: "Confirmed times", d: "Your service provider confirms the time before the job. You agree payment with them directly." },
+                { i: Headset, t: "Problems handled by people", d: "Report an issue from any booking and our team steps in." },
               ].map(({ i: I, t, d }) => (
-                <li key={t} className="flex gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><I className="size-5" /></span>
-                  <div><div className="font-semibold">{t}</div><p className="mt-0.5 text-sm text-muted-foreground">{d}</p></div>
+                <li key={t} className="flex gap-4 py-4">
+                  <I className="mt-0.5 size-5 shrink-0" />
+                  <div><div className="font-medium">{t}</div><p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{d}</p></div>
                 </li>
               ))}
             </ul>
           </div>
-          <img src={providerImg} alt="A verified BlueLink electrician checking a job on a tablet" width={1280} height={960} loading="lazy" className="h-full min-h-72 w-full object-cover" />
+          <img src={providerImg} alt="A verified BlueLink electrician checking a job on a tablet" width={1280} height={960} loading="lazy" className="h-full min-h-64 w-full object-cover" />
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-4 px-4 pb-24 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
-        <div data-tour="home-provider-cta" className="bg-brand-gradient rounded-3xl p-8 text-primary-foreground shadow-lifted sm:p-12">
+      <section className="mx-auto grid max-w-7xl gap-3 px-4 pb-16 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8 lg:pb-24">
+        <div data-tour="home-provider-cta" className="rounded-2xl bg-ink p-6 text-ink-foreground sm:p-10">
           <div className="max-w-lg">
-            <div className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/75">For service providers</div>
-            <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">Grow your business with BlueLink.</h2>
-            <p className="mt-3 text-primary-foreground/85">Reach customers directly, set your own rates and hours, and build a reputation that follows you — with no agency fees.</p>
+            <div className="text-xs font-medium uppercase tracking-wider text-ink-foreground/60">For service providers</div>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-4xl">Your skills, your hours, your clients.</h2>
+            <p className="mt-3 text-ink-foreground/75">Whether you run a company or freelance in your spare time, list your services, set your price and areas, and take bookings directly. No agency fees.</p>
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-              {["Free to join", "Manage bookings & calendar", "Verified badge", "Get paid securely"].map((f) => (
-                <li key={f} className="flex items-center gap-2 text-sm"><CheckCircle2 className="size-4" /> {f}</li>
+              {["Free to join", "Bookings and calendar in one place", "Verified badge", "See each client's rating first"].map((f) => (
+                <li key={f} className="flex items-center gap-2 text-sm"><CheckCircle2 className="size-4 shrink-0" /> {f}</li>
               ))}
             </ul>
-            <Button asChild size="lg" variant="secondary" className="press mt-8 rounded-xl">
-              <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" } as never}>Become a Provider <ArrowRight className="size-4" /></Link>
+            <Button asChild size="lg" variant="secondary" className="mt-8">
+              <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }}>Offer your services <ArrowRight className="size-4" /></Link>
             </Button>
           </div>
         </div>
-        <div className="flex flex-col justify-between rounded-3xl border bg-card p-8 shadow-soft">
+        <div className="flex flex-col justify-between rounded-2xl border bg-card p-6 sm:p-8">
           <div>
-            <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary"><Gift className="size-6" /></span>
-            <h3 className="mt-5 font-display text-2xl font-bold">Refer &amp; win AED 500</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Every provider gets a personal referral link. When a new provider joins with it, you <strong>both</strong> get a free entry into the AED 500 raffle draw.
+            <span className="grid size-10 place-items-center rounded-lg border"><Gift className="size-5" /></span>
+            <h3 className="mt-5 font-display text-xl font-semibold">Refer &amp; win AED 500</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Every service provider gets a personal referral link. When a new service provider joins with it, you <strong className="text-foreground">both</strong> get a free entry into the AED 500 raffle draw.
             </p>
-            <div className="mt-4 flex items-center gap-2 text-sm font-medium"><Ticket className="size-4 text-primary" /> One entry per successful referral</div>
+            <div className="mt-4 flex items-center gap-2 text-sm font-medium"><Ticket className="size-4" /> One entry per successful referral</div>
           </div>
-          <Button asChild variant="outline" className="press mt-6"><Link to="/referrals">How it works <ArrowRight className="size-4" /></Link></Button>
+          <Button asChild variant="outline" className="mt-6"><Link to="/referrals">How it works <ArrowRight className="size-4" /></Link></Button>
         </div>
       </section>
 

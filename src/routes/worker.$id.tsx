@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { WorkersMap } from "@/components/workers-map";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Star, MapPin, Shield, MessageSquare, Phone, Heart, Share2, Clock, Loader2 } from "lucide-react";
+import { Star, MapPin, BadgeCheck, MessageSquare, Phone, Heart, Share2, Clock, Loader2, CalendarClock } from "lucide-react";
+import { ProviderTypeBadge } from "@/components/provider-type-badge";
+import { Avatar } from "@/components/home-avatar";
 import { toast } from "sonner";
 import { BookingRequestDialog } from "@/components/booking-request-dialog";
 
@@ -17,9 +19,9 @@ export const Route = createFileRoute("/worker/$id")({
   head: () => ({
     meta: [
       { title: "Service provider profile — BlueLink" },
-      { name: "description", content: "View ratings, verified credentials, portfolio and availability, then book this pro on BlueLink." },
+      { name: "description", content: "View ratings, verified credentials, portfolio and open times, then book this service provider on BlueLink without creating an account." },
       { property: "og:title", content: "Service provider profile — BlueLink" },
-      { property: "og:description", content: "Ratings, credentials, portfolio and booking for this BlueLink pro." },
+      { property: "og:description", content: "Ratings, credentials, portfolio and booking for this BlueLink service provider." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -138,27 +140,37 @@ function WorkerProfile() {
     ? `https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hi, I found you on BlueLink and would like to book you.")}`
     : null;
 
+  const displayName = worker.company_name || profile?.full_name || "Service provider";
+  const extras = [...skills.map((x) => x.name), ...custom.map((x) => x.name)].slice(0, 12);
+  const booking = (trigger?: React.ReactNode) => (
+    <BookingRequestDialog workerId={id} workerName={displayName} services={cats} extras={extras} trigger={trigger} />
+  );
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-36 md:pb-0">
       <SiteHeader />
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
-          <div>
-            <div className="flex items-start gap-5">
-              <div className="grid size-24 place-items-center rounded-2xl bg-primary-soft font-display text-3xl font-bold text-primary">
-                {(profile?.full_name ?? "?").slice(0, 1).toUpperCase()}
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h1 className="font-display text-3xl font-bold">{profile?.full_name ?? "Service provider"}<span className="sr-only"> — Service provider profile</span></h1>
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+          <div className="min-w-0">
+            <div className="flex items-start gap-4 sm:gap-5">
+              <Avatar name={profile?.full_name ?? "Service provider"} url={profile?.avatar_url} size="size-16 sm:size-24 text-xl sm:text-3xl" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{displayName}<span className="sr-only"> — Service provider profile</span></h1>
                   {worker.verification_status === "verified" && (
-                    <Badge className="gap-1"><Shield className="size-3" /> Verified</Badge>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-medium text-primary"><BadgeCheck className="size-3.5" /> Verified</span>
                   )}
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-1"><Star className="size-4 fill-warning text-warning" /> {worker.rating_avg?.toFixed?.(1) ?? "New"} · {worker.rating_count ?? 0} reviews</span>
-                  <span className="flex items-center gap-1"><MapPin className="size-4" /> Nearby</span>
-                  <span className="flex items-center gap-1"><Clock className="size-4" /> Responds in {worker.response_time_minutes_avg ?? "—"} min</span>
+                {worker.company_name && profile?.full_name && <div className="mt-0.5 text-sm text-muted-foreground">Managed by {profile.full_name}</div>}
+                <ProviderTypeBadge type={worker.provider_type} className="mt-2" />
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    {worker.rating_count
+                      ? <><Star className="size-4 fill-warning text-warning" /> {Number(worker.rating_avg).toFixed(1)} · {worker.rating_count} review{worker.rating_count === 1 ? "" : "s"}</>
+                      : <><Star className="size-4" /> New on BlueLink</>}
+                  </span>
+                  {areas.length > 0 && <span className="flex items-center gap-1"><MapPin className="size-4" /> {areas.slice(0, 2).map((x) => x.name).join(", ")}{areas.length > 2 ? ` +${areas.length - 2}` : ""}</span>}
+                  {worker.response_time_minutes_avg ? <span className="flex items-center gap-1"><Clock className="size-4" /> Replies in about {Math.round(Number(worker.response_time_minutes_avg))} min</span> : null}
                 </div>
               </div>
             </div>
@@ -174,10 +186,10 @@ function WorkerProfile() {
                 <Card><CardContent className="p-6">
                   <p className="text-sm leading-relaxed text-muted-foreground">{worker.bio ?? "This service provider hasn't added a bio yet."}</p>
                   <div className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-                    <Stat label="Experience" value={`${worker.years_experience ?? 0} yrs`} />
-                    <Stat label="Languages" value={(worker.languages ?? []).join(", ") || "—"} />
-                    <Stat label="Hourly" value={worker.hourly_rate ? `$${worker.hourly_rate}` : "—"} />
-                    <Stat label="Daily" value={worker.daily_rate ? `$${worker.daily_rate}` : "—"} />
+                    <Stat label="Experience" value={worker.years_experience ? `${worker.years_experience} yr${worker.years_experience === 1 ? "" : "s"}` : "Ask me"} />
+                    <Stat label="Languages" value={(worker.languages ?? []).join(", ") || "Ask me"} />
+                    <Stat label="Hourly" value={worker.hourly_rate ? `AED ${worker.hourly_rate}` : "On request"} />
+                    <Stat label="Daily" value={worker.daily_rate ? `AED ${worker.daily_rate}` : "On request"} />
                   </div>
                 </CardContent></Card>
               </TabsContent>
@@ -189,7 +201,7 @@ function WorkerProfile() {
                     <div className="space-y-4">
                       {cats.length > 0 && (
                         <div>
-                          <div className="text-xs uppercase tracking-wide text-muted-foreground">Trades</div>
+                          <div className="text-xs uppercase tracking-wide text-muted-foreground">Services</div>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {cats.map((c) => <Badge key={c.id} variant="secondary">{c.name}</Badge>)}
                           </div>
@@ -210,7 +222,7 @@ function WorkerProfile() {
               <TabsContent value="portfolio" className="mt-4">
                 <Card><CardContent className="p-6">
                   {portfolio.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No portfolio items yet.</p>
+                    <p className="text-sm text-muted-foreground">Photos of past work will appear here. Ask for examples when you book.</p>
                   ) : (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {portfolio.map((p) => (
@@ -231,7 +243,7 @@ function WorkerProfile() {
                 <Card><CardContent className="space-y-4 p-6">
                   {reviews.length > 0 && <ReviewBreakdown reviews={reviews} />}
                   {reviews.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No reviews yet.</p>
+                    <p className="text-sm text-muted-foreground">New on BlueLink. Book this service provider and be the first to leave a review.</p>
 
                   ) : reviews.map((r) => (
                     <div key={r.id} className="border-b pb-4 last:border-0 last:pb-0">
@@ -254,28 +266,27 @@ function WorkerProfile() {
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:h-fit">
-            <Card className="shadow-lifted">
-              <CardContent className="space-y-3 p-6">
+            <Card>
+              <CardContent className="space-y-3 p-5">
                 <div>
-                  <div className="text-xs uppercase tracking-wide text-muted-foreground">Starting at</div>
-                  <div className="font-display text-2xl font-bold">AED {worker.hourly_rate ?? "—"}<span className="text-sm font-normal text-muted-foreground">/hr</span></div>
+                  <div className="text-xs uppercase tracking-wide text-muted-foreground">{worker.hourly_rate ? "From" : "Price"}</div>
+                  <div className="font-display text-2xl font-semibold tracking-tight">{worker.hourly_rate ? <>AED {worker.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span></> : "On request"}</div>
                 </div>
-                <BookingRequestDialog workerId={id} workerName={profile?.full_name ?? "this service provider"} services={cats} />
+                {booking()}
+                <p className="text-center text-xs text-muted-foreground">No account needed. The service provider confirms your time.</p>
                 {waHref && (
-                  <Button className="w-full" size="lg" variant="outline" asChild>
+                  <Button className="w-full" variant="outline" asChild>
                     <a href={waHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
                   </Button>
                 )}
-                <Button className="w-full" variant="outline" asChild><Link to="/book/$workerId" params={{ workerId: id }}>Book now</Link></Button>
-                <Button className="w-full" variant="ghost" onClick={startMessage}>Send message</Button>
-                <div className="grid grid-cols-3 gap-2 pt-2">
-                  <Button size="icon" variant="ghost" aria-label="Message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Request call" onClick={requestCall}><Phone className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Favorite" onClick={toggleFav}>
+                <div className="grid grid-cols-4 gap-1 border-t pt-3">
+                  <Button size="icon" variant="ghost" className="w-full" aria-label="Send message" onClick={startMessage}><MessageSquare className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" className="w-full" aria-label="Request call" onClick={requestCall}><Phone className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" className="w-full" aria-label="Favorite" onClick={toggleFav}>
                     <Heart className={"size-4 " + (isFav ? "fill-destructive text-destructive" : "")} />
                   </Button>
+                  <Button size="icon" variant="ghost" className="w-full" aria-label="Share" onClick={share}><Share2 className="size-4" /></Button>
                 </div>
-                <Button size="sm" variant="ghost" className="w-full" onClick={share}><Share2 className="me-2 size-4" /> Share</Button>
                 {areas.length > 0 && (
                   <div className="border-t pt-3">
                     <div className="text-xs uppercase tracking-wide text-muted-foreground">Service areas</div>
@@ -319,6 +330,14 @@ function WorkerProfile() {
             </Card>
           </aside>
         </div>
+      </div>
+      {/* Phones: the price and Book button stay within thumb reach, above the bottom bar. */}
+      <div className="glass fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t px-4 py-2.5 md:hidden">
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-sm font-semibold">{worker.hourly_rate ? `AED ${worker.hourly_rate}/hr` : "Price on request"}</div>
+          <div className="truncate text-xs text-muted-foreground">No account needed</div>
+        </div>
+        {booking(<Button><CalendarClock className="size-4" />Book</Button>)}
       </div>
     </div>
   );

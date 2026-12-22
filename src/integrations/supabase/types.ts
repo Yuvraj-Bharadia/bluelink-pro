@@ -155,10 +155,11 @@ export type Database = {
         Row: {
           booking_id: string | null
           category_id: string | null
-          client_id: string
+          client_id: string | null
           client_whatsapp_number: string | null
           created_at: string
           ends_at: string
+          guest_name: string | null
           id: string
           location_text: string | null
           message: string | null
@@ -172,10 +173,11 @@ export type Database = {
         Insert: {
           booking_id?: string | null
           category_id?: string | null
-          client_id: string
+          client_id?: string | null
           client_whatsapp_number?: string | null
           created_at?: string
           ends_at: string
+          guest_name?: string | null
           id?: string
           location_text?: string | null
           message?: string | null
@@ -188,10 +190,11 @@ export type Database = {
         Update: {
           booking_id?: string | null
           category_id?: string | null
-          client_id?: string
+          client_id?: string | null
           client_whatsapp_number?: string | null
           created_at?: string
           ends_at?: string
+          guest_name?: string | null
           id?: string
           location_text?: string | null
           message?: string | null
@@ -265,7 +268,7 @@ export type Database = {
         Row: {
           address_id: string | null
           category_id: string | null
-          client_id: string
+          client_id: string | null
           created_at: string
           id: string
           is_emergency: boolean
@@ -285,7 +288,7 @@ export type Database = {
         Insert: {
           address_id?: string | null
           category_id?: string | null
-          client_id: string
+          client_id?: string | null
           created_at?: string
           id?: string
           is_emergency?: boolean
@@ -304,7 +307,7 @@ export type Database = {
         Update: {
           address_id?: string | null
           category_id?: string | null
-          client_id?: string
+          client_id?: string | null
           created_at?: string
           id?: string
           is_emergency?: boolean
@@ -495,6 +498,54 @@ export type Database = {
           },
         ]
       }
+      client_reviews: {
+        Row: {
+          booking_id: string
+          client_id: string
+          comment: string | null
+          created_at: string
+          id: string
+          rating_instructions: number | null
+          rating_overall: number
+          rating_punctuality: number | null
+          rating_respect: number | null
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          client_id: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating_instructions?: number | null
+          rating_overall: number
+          rating_punctuality?: number | null
+          rating_respect?: number | null
+          worker_id: string
+        }
+        Update: {
+          booking_id?: string
+          client_id?: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating_instructions?: number | null
+          rating_overall?: number
+          rating_punctuality?: number | null
+          rating_respect?: number | null
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clients: {
         Row: {
           created_at: string
@@ -619,6 +670,33 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "workers"
             referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      guest_request_tokens: {
+        Row: {
+          created_at: string
+          request_id: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          request_id: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          request_id?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guest_request_tokens_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "booking_requests"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1369,6 +1447,7 @@ export type Database = {
         Row: {
           age: number | null
           bio: string | null
+          company_name: string | null
           created_at: string
           current_lat: number | null
           current_lng: number | null
@@ -1380,6 +1459,7 @@ export type Database = {
           languages: string[]
           nationality: string | null
           profile_completion_pct: number
+          provider_type: string | null
           rating_avg: number
           rating_count: number
           response_time_minutes_avg: number | null
@@ -1395,6 +1475,7 @@ export type Database = {
         Insert: {
           age?: number | null
           bio?: string | null
+          company_name?: string | null
           created_at?: string
           current_lat?: number | null
           current_lng?: number | null
@@ -1406,6 +1487,7 @@ export type Database = {
           languages?: string[]
           nationality?: string | null
           profile_completion_pct?: number
+          provider_type?: string | null
           rating_avg?: number
           rating_count?: number
           response_time_minutes_avg?: number | null
@@ -1420,6 +1502,7 @@ export type Database = {
         Update: {
           age?: number | null
           bio?: string | null
+          company_name?: string | null
           created_at?: string
           current_lat?: number | null
           current_lng?: number | null
@@ -1431,6 +1514,7 @@ export type Database = {
           languages?: string[]
           nationality?: string | null
           profile_completion_pct?: number
+          provider_type?: string | null
           rating_avg?: number
           rating_count?: number
           response_time_minutes_avg?: number | null
@@ -1507,7 +1591,46 @@ export type Database = {
     }
     Functions: {
       can_view_worker: { Args: { _wid: string }; Returns: boolean }
+      cancel_guest_request: { Args: { _token: string }; Returns: boolean }
+      claim_guest_requests: { Args: { _tokens: string[] }; Returns: number }
+      client_trust: {
+        Args: { _client_ids: string[] }
+        Returns: {
+          client_id: string
+          completed_count: number
+          rating_avg: number
+          rating_count: number
+        }[]
+      }
+      create_guest_request: {
+        Args: {
+          _category: string
+          _ends: string
+          _location: string
+          _message?: string
+          _name: string
+          _starts: string
+          _whatsapp: string
+          _worker: string
+        }
+        Returns: string
+      }
       ensure_referral_code: { Args: { _uid: string }; Returns: string }
+      get_guest_request: {
+        Args: { _token: string }
+        Returns: {
+          booking_status: string
+          claimed: boolean
+          ends_at: string
+          guest_name: string
+          location_text: string
+          provider_name: string
+          service_label: string
+          starts_at: string
+          status: string
+          worker_id: string
+        }[]
+      }
       get_public_whatsapp: { Args: { _worker: string }; Returns: string }
       has_role: {
         Args: {
@@ -1534,6 +1657,7 @@ export type Database = {
           _limit?: number
           _lng?: number
           _offset?: number
+          _provider_type?: string
           _q?: string
           _sort?: string
           _verified?: boolean
@@ -1542,11 +1666,13 @@ export type Database = {
           area_name: string
           avatar_url: string
           bio: string
+          company_name: string
           distance_km: number
           full_name: string
           hourly_rate: number
           lat: number
           lng: number
+          provider_type: string
           radius_km: number
           rating_avg: number
           rating_count: number
@@ -1563,6 +1689,7 @@ export type Database = {
         Returns: {
           age: number | null
           bio: string | null
+          company_name: string | null
           created_at: string
           current_lat: number | null
           current_lng: number | null
@@ -1574,6 +1701,7 @@ export type Database = {
           languages: string[]
           nationality: string | null
           profile_completion_pct: number
+          provider_type: string | null
           rating_avg: number
           rating_count: number
           response_time_minutes_avg: number | null

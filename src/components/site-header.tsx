@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, LayoutDashboard, LogOut, Home, Search, Gift, UserRound, BriefcaseBusiness } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -11,15 +11,43 @@ import logoMark from "@/assets/bluelink-logo.png";
 
 const NAV = [
   { to: "/search", label: "Find a Service", tour: "nav-find" },
-  { to: "/auth", label: "Become a Provider", tour: "nav-provider", search: { mode: "signup", role: "worker", ref: "" } },
+  { to: "/auth", label: "Offer Services", tour: "nav-provider", search: { mode: "signup", role: "worker", ref: "" } },
   { to: "/referrals", label: "Refer & Win", tour: "nav-refer" },
   { to: "/about", label: "About" },
   { to: "/b2b", label: "B2B" },
 ] as const;
 
 const linkCls =
-  "relative rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground";
-const activeCls = "text-foreground after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-primary";
+  "relative rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
+const activeCls = "text-foreground after:absolute after:inset-x-3 after:-bottom-[13px] after:h-px after:bg-foreground";
+
+const tabCls = "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground";
+const tabActive = "text-foreground";
+
+/** Fixed bottom bar on phones: the four places people go most. */
+function MobileTabBar({ signedIn }: { signedIn: boolean }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const on = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
+  return (
+    <nav aria-label="Primary" className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-safe md:hidden">
+      <div className="mx-auto flex max-w-md px-2">
+        <Link to="/" className={tabCls + " " + (on("/") ? tabActive : "")}><Home className="size-5" />Home</Link>
+        <Link to="/search" className={tabCls + " " + (on("/search") || on("/worker") ? tabActive : "")}><Search className="size-5" />Find</Link>
+        {signedIn ? (
+          <>
+            <Link to="/referrals" className={tabCls + " " + (on("/referrals") ? tabActive : "")}><Gift className="size-5" />Refer</Link>
+            <Link to="/dashboard" className={tabCls}><LayoutDashboard className="size-5" />Dashboard</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/auth" search={{ mode: "signup", role: "worker", ref: "" }} className={tabCls}><BriefcaseBusiness className="size-5" />Offer services</Link>
+            <Link to="/auth" search={{ mode: "login", role: "", ref: "" }} className={tabCls + " " + (on("/auth") ? tabActive : "")}><UserRound className="size-5" />Sign in</Link>
+          </>
+        )}
+      </div>
+    </nav>
+  );
+}
 
 async function signOut() {
   await supabase.auth.signOut();
@@ -38,16 +66,17 @@ export function SiteHeader() {
   }, []);
 
   return (
+    <>
     <header
       className={
-        "sticky top-0 z-40 w-full border-b transition-all duration-300 " +
-        (scrolled ? "glass shadow-soft" : "border-transparent bg-background")
+        "sticky top-0 z-40 w-full border-b transition-colors duration-200 " +
+        (scrolled ? "glass" : "border-transparent bg-background")
       }
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:h-16 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2">
           <img src={logoMark} alt="BlueLink logo" width={32} height={32} className="size-8 object-contain" />
-          <span className="font-display text-lg font-bold tracking-tight">BlueLink</span>
+          <span className="font-display text-lg font-semibold tracking-tight">BlueLink</span>
         </Link>
 
         <nav className="hidden flex-1 items-center gap-0.5 lg:flex" aria-label="Main">
@@ -81,7 +110,7 @@ export function SiteHeader() {
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/auth" search={{ mode: "login" }}>Sign In</Link>
                 </Button>
-                <Button asChild size="sm" className="press shadow-soft">
+                <Button asChild size="sm">
                   <Link to="/auth" search={{ mode: "signup" }}>Get Started</Link>
                 </Button>
               </>
@@ -107,7 +136,7 @@ export function SiteHeader() {
                     to={n.to}
                     search={"search" in n ? n.search : undefined}
                     onClick={() => setOpen(false)}
-                    className="rounded-lg px-3 py-3 text-base font-medium hover:bg-secondary"
+                    className="flex min-h-12 items-center rounded-lg px-3 text-base font-medium hover:bg-secondary"
                   >
                     {n.label}
                   </Link>
@@ -131,5 +160,7 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+    <MobileTabBar signedIn={!!user} />
+    </>
   );
 }
