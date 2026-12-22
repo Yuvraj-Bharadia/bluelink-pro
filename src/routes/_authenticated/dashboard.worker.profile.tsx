@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Loader2, Plus, Trash2, MapPin, Crosshair, X, User } from "lucide-react";
 import { toast } from "sonner";
 import { PROVIDER_TYPES, isProviderType } from "@/lib/provider-type";
+import { CompanyEmailVerify } from "@/components/company-email-verify";
 
 export const Route = createFileRoute("/_authenticated/dashboard/worker/profile")({
   staticData: { sitemap: false },
@@ -27,6 +28,7 @@ function WorkerProfileEdit() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [saving, setSaving] = useState(false);
+  const [confirmingCompany, setConfirmingCompany] = useState(false);
   const [form, setForm] = useState({ bio: "", hourly_rate: "", daily_rate: "", years_experience: 0, languages: "en", provider_type: "" as string, company_name: "" });
   const [profileForm, setProfileForm] = useState({ full_name: "", phone: "" });
   const [wa, setWa] = useState({ number: "", isPublic: false });
@@ -196,7 +198,12 @@ function WorkerProfileEdit() {
                 type="button"
                 role="radio"
                 aria-checked={form.provider_type === t.value}
-                onClick={() => setForm({ ...form, provider_type: t.value })}
+                onClick={() => {
+                  // Company status needs a confirmed business email first.
+                  if (t.value === "company" && !data?.w?.business_email_verified_at) { setConfirmingCompany(true); return; }
+                  setConfirmingCompany(false);
+                  setForm({ ...form, provider_type: t.value });
+                }}
                 className={"rounded-xl border p-4 text-left transition-colors " + (form.provider_type === t.value ? "border-primary bg-primary-soft" : "hover:border-foreground/30")}
               >
                 <div className="text-sm font-semibold">{t.label}</div>
@@ -204,6 +211,16 @@ function WorkerProfileEdit() {
               </button>
             ))}
           </div>
+          {confirmingCompany && (
+            <CompanyEmailVerify
+              defaultCompanyName={form.company_name}
+              onCancel={() => setConfirmingCompany(false)}
+              onVerified={() => { setConfirmingCompany(false); void qc.invalidateQueries({ queryKey: ["worker-me", user?.id] }); }}
+            />
+          )}
+          {data?.w?.business_email_verified_at && form.provider_type === "company" && (
+            <p className="text-sm text-muted-foreground">Business email confirmed.</p>
+          )}
           {form.provider_type === "company" && (
             <div><Label htmlFor="company-name">Company name</Label><Input id="company-name" value={form.company_name} maxLength={120} onChange={(e) => setForm({ ...form, company_name: e.target.value })} placeholder="As clients should see it" /></div>
           )}

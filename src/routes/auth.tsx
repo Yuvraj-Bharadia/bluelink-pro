@@ -20,6 +20,9 @@ import { dashboardForRole, type AccountRole } from '@/lib/account-role';
 import { PROVIDER_TYPES, isProviderType } from "@/lib/provider-type";
 import { loadGuestContact } from "@/lib/guest-booking";
 import type { ProviderType } from "@/lib/ai-search";
+import { useServerFn } from "@tanstack/react-start";
+import { BUSINESS_EMAIL_HINT, businessEmailProblem } from "@/lib/business-email";
+import { checkBusinessEmail, sendCompanyEmailCode, verifyCompanyEmailCode } from "@/lib/company-email.functions";
 
 const searchSchema = z.object({
   mode: fallback(z.string(), "login").default("login"),
@@ -65,7 +68,11 @@ function AuthPage() {
     setFullName((v) => v || saved.name);
     setPhone((v) => v || saved.whatsapp);
   }, []);
-  const [step, setStep] = useState<null | { channel: "email" | "phone"; destination: string; kind: "signup" | "sms" | "phone_change"; then?: string }>(null);
+  const [step, setStep] = useState<null | { channel: "email" | "phone"; destination: string; kind: "signup" | "sms" | "phone_change" | "company"; then?: string }>(null);
+  const checkEmail = useServerFn(checkBusinessEmail);
+  const sendCompanyCode = useServerFn(sendCompanyEmailCode);
+  const verifyCompanyCode = useServerFn(verifyCompanyEmailCode);
+  const registeringCompany = tab === "signup" && role === "worker" && providerType === "company";
 
 
   useEffect(() => {
@@ -92,9 +99,9 @@ function AuthPage() {
       const selected = requestedRole ?? (pending === 'worker' || pending === 'client' ? pending : undefined);
       if (selected) await selectAccountType(selected, sessionStorage.getItem('bluelink-signup-ref') ?? initialRef);
       const chosenType = sessionStorage.getItem('bluelink-signup-provider-type');
-      if (selected === 'worker' && isProviderType(chosenType)) {
-        const company = sessionStorage.getItem('bluelink-signup-company')?.trim().slice(0, 120);
-        await supabase.from('workers').update({ provider_type: chosenType, company_name: chosenType === 'company' && company ? company : null }).eq('user_id', userId);
+      // Company status is only granted by the business email code, never set from here.
+      if (selected === 'worker' && isProviderType(chosenType) && chosenType === 'freelancer') {
+        await supabase.from('workers').update({ provider_type: 'freelancer', company_name: null }).eq('user_id', userId);
       }
       sessionStorage.removeItem('bluelink-signup-provider-type');
       sessionStorage.removeItem('bluelink-signup-company');
@@ -134,6 +141,13 @@ function AuthPage() {
         rememberProviderType();
         const p = readPhone(phone);
         const realEmail = email.trim();
+        if (registeringCompany) {
+          if (companyName.trim().length < 2) throw new Error("Enter your company name.");
+          const problem = businessEmailProblem(realEmail);
+          if (problem) throw new Error(problem);
+          const checked = await checkEmail({ data: { email: realEmail } });
+          if (!checked.ok) throw new Error(checked.error);
+        }
         const meta = {
           full_name: fullName,
           role,
@@ -147,6 +161,17 @@ function AuthPage() {
         if (error) throw error;
         if (!data.session || !data.user) throw new Error("Could not create your account. Please try again.");
         await supabase.from("profiles").update({ phone: p, ...(realEmail ? {} : { email: null }) }).eq("id", data.user.id);
+        if (registeringCompany) {
+          const sent = await sendCompanyCode({ data: { email: realEmail, companyName: companyName.trim() } });
+          if (!sent.ok) {
+            // The account exists but no code went out: carry on without company status.
+            toast.error(`${sent.error} You can confirm your business email from your profile.`);
+            await routeAfterAuth(data.user.id, role);
+            return;
+          }
+          setStep({ channel: "email", destination: realEmail, kind: "company" });
+          return;
+        }
         await routeAfterAuth(data.user.id, role);
       } else {
         const id = loginId.trim();
@@ -169,6 +194,19 @@ function AuthPage() {
 
   async function verifyCode(code: string) {
     if (!step) return;
+    if (step.kind === "company") {
+      try {
+        const done = await verifyCompanyCode({ data: { code } });
+        if (!done.ok) throw new Error(done.error);
+        const uid = (await supabase.auth.getUser()).data.user?.id;
+        if (!uid) throw new Error("Please sign in to continue.");
+        toast.success("Business email confirmed — welcome to BlueLink!");
+        await routeAfterAuth(uid, "worker");
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : "That code didn't work");
+      }
+      return;
+    }
     try {
       const res = step.channel === "email"
         ? await supabase.auth.verifyOtp({ email: step.destination, token: code, type: "signup" })
@@ -193,8 +231,25 @@ function AuthPage() {
     }
   }
 
+  // The account already exists at this point; without the code it simply isn't listed as a company.
+  async function finishCompanyLater() {
+    try {
+      const uid = (await supabase.auth.getUser()).data.user?.id;
+      if (!uid) { setStep(null); return; }
+      toast.message("You're not listed as a registered company yet. Confirm your business email from your profile.");
+      await routeAfterAuth(uid, "worker");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not open your account");
+    }
+  }
+
   async function resendCode() {
     if (!step) return;
+    if (step.kind === "company") {
+      const sent = await sendCompanyCode({ data: { email: step.destination, companyName: companyName.trim() } });
+      if (sent.ok) toast.success("New code sent."); else toast.error(sent.error);
+      return;
+    }
     try {
       const { error } = step.kind === "signup"
         ? await supabase.auth.resend({ type: "signup", email: step.destination, options: { emailRedirectTo: window.location.origin } })
@@ -262,7 +317,8 @@ function AuthPage() {
                 destination={step.destination}
                 onVerify={verifyCode}
                 onResend={resendCode}
-                onBack={() => setStep(null)}
+                onBack={step.kind === "company" ? finishCompanyLater : () => setStep(null)}
+                {...(step.kind === "company" ? { backLabel: "Finish later" } : {})}
               />
             ) : (<>
             <div className="flex overflow-hidden rounded-lg border [&>button]:min-h-11">
@@ -329,13 +385,18 @@ function AuthPage() {
                 {providerType === "company" && (
                   <div className="mt-3">
                     <Label htmlFor="companyName">Company name</Label>
-                    <Input id="companyName" value={companyName} onChange={(e) => setCompanyName(e.target.value)} maxLength={120} placeholder="As clients should see it" />
+                    <Input id="companyName" value={companyName} onChange={(e) => setCompanyName(e.target.value)} required minLength={2} maxLength={120} placeholder="As clients should see it" form="signup-form" />
                   </div>
                 )}
                 <p className="mt-2 text-xs text-muted-foreground">Clients see this as a badge on your profile and can filter by it.</p>
               </fieldset>
             )}
 
+            {registeringCompany ? (
+              <p className="rounded-xl border bg-primary-soft p-3 text-sm">
+                Registered companies sign up with a business email. We'll email a 6-digit code to confirm it.
+              </p>
+            ) : (<>
             <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={loading}>
               Continue with Google
             </Button>
@@ -344,8 +405,9 @@ function AuthPage() {
               <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
               <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">or</span></div>
             </div>
+            </>)}
 
-            <form onSubmit={handleEmailSubmit} className="space-y-3">
+            <form id="signup-form" onSubmit={handleEmailSubmit} className="space-y-3">
               {tab === "signup" && (
                 <div>
                   <Label htmlFor="fullName">Full name</Label>
@@ -377,9 +439,9 @@ function AuthPage() {
                     <p className="mt-1 text-xs text-muted-foreground">Include your country code. You'll sign in with this number.</p>
                   </div>
                   <div>
-                    <Label htmlFor="email">Email <span className="text-muted-foreground">(optional)</span></Label>
-                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-                    <p className="mt-1 text-xs text-muted-foreground">Add one to reset your password by email. You'll then sign in with your email.</p>
+                    <Label htmlFor="email">{registeringCompany ? "Business email" : <>Email <span className="text-muted-foreground">(optional)</span></>}</Label>
+                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required={registeringCompany} maxLength={254} placeholder={registeringCompany ? "name@yourcompany.com" : undefined} />
+                    <p className="mt-1 text-xs text-muted-foreground">{registeringCompany ? `${BUSINESS_EMAIL_HINT} You'll sign in with this email.` : "Add one to reset your password by email. You'll then sign in with your email."}</p>
                   </div>
                 </>
               ) : (

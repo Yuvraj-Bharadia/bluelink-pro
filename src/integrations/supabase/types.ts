@@ -592,6 +592,74 @@ export type Database = {
           },
         ]
       }
+      company_email_verifications: {
+        Row: {
+          attempts: number
+          code_expires_at: string | null
+          code_hash: string | null
+          company_name: string
+          created_at: string
+          email: string
+          last_sent_at: string | null
+          sends: number
+          sends_window_started_at: string
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          code_expires_at?: string | null
+          code_hash?: string | null
+          company_name: string
+          created_at?: string
+          email: string
+          last_sent_at?: string | null
+          sends?: number
+          sends_window_started_at?: string
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          code_expires_at?: string | null
+          code_hash?: string | null
+          company_name?: string
+          created_at?: string
+          email?: string
+          last_sent_at?: string | null
+          sends?: number
+          sends_window_started_at?: string
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_email_verifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "account_directory"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "company_email_verifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "display_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_email_verifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           booking_id: string | null
@@ -1466,6 +1534,7 @@ export type Database = {
         Row: {
           age: number | null
           bio: string | null
+          business_email_verified_at: string | null
           company_name: string | null
           created_at: string
           current_lat: number | null
@@ -1495,6 +1564,7 @@ export type Database = {
         Insert: {
           age?: number | null
           bio?: string | null
+          business_email_verified_at?: string | null
           company_name?: string | null
           created_at?: string
           current_lat?: number | null
@@ -1523,6 +1593,7 @@ export type Database = {
         Update: {
           age?: number | null
           bio?: string | null
+          business_email_verified_at?: string | null
           company_name?: string | null
           created_at?: string
           current_lat?: number | null
@@ -1715,6 +1786,7 @@ export type Database = {
         Returns: {
           age: number | null
           bio: string | null
+          business_email_verified_at: string | null
           company_name: string | null
           created_at: string
           current_lat: number | null

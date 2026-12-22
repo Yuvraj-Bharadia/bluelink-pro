@@ -134,6 +134,13 @@
       "when": 1797936434464,
       "tag": "0018_phone_api_rate_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797948198638,
+      "tag": "0019_company_business_email_verification",
+      "breakpoints": true
     }
   ]
 }

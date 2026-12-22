@@ -9,11 +9,12 @@ type Props = {
   onVerify: (code: string) => Promise<void>;
   onResend: () => Promise<void>;
   onBack: () => void;
+  backLabel?: string;
 };
 
 const RESEND_WAIT = 60;
 
-export function VerifyCodeStep({ channel, destination, onVerify, onResend, onBack }: Props) {
+export function VerifyCodeStep({ channel, destination, onVerify, onResend, onBack, backLabel = "Back" }: Props) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState(RESEND_WAIT);
@@ -58,7 +59,7 @@ export function VerifyCodeStep({ channel, destination, onVerify, onResend, onBac
         Verify {channel === "email" ? "email" : "phone"}
       </Button>
       <div className="flex items-center justify-between text-sm">
-        <button type="button" onClick={onBack} className="text-muted-foreground hover:underline">Back</button>
+        <button type="button" onClick={onBack} className="min-h-11 text-muted-foreground hover:underline">{backLabel}</button>
         <Button type="button" variant="ghost" size="sm" onClick={resend} disabled={busy || wait > 0}>
           {wait > 0 ? `Resend code in ${wait}s` : "Resend code"}
         </Button>
