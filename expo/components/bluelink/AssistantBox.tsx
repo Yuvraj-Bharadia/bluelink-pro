@@ -41,7 +41,9 @@ export function AssistantBox({ value, onChangeText, onAsk, onClear, thinking }: 
       if (!clip) throw new Error("no recording");
       const heard = await transcribeVoice(clip);
       if (!heard.text) {
-        toast.show({ message: "We couldn't hear any words. Try again a little closer to the phone." });
+        toast.show({
+          message: "We couldn't hear any words. Check the microphone isn't muted or covered, then try again a little closer to the phone.",
+        });
         return;
       }
       onChangeText(heard.text);
