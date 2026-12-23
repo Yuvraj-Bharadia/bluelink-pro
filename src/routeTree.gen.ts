@@ -37,8 +37,12 @@ import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authe
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAreasRouteImport } from './routes/api/public/areas'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
 import { Route as ApiPublicGuestRequestsRouteImport } from './routes/api/public/guest-requests'
+import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
 import { Route as ApiPublicProvidersRouteImport } from './routes/api/public/providers'
+import { Route as ApiPublicReferralsRouteImport } from './routes/api/public/referrals'
 import { Route as ApiPublicRequestsRouteImport } from './routes/api/public/requests'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
 import { Route as ApiPublicTutorialRouteImport } from './routes/api/public/tutorial'
@@ -63,24 +67,37 @@ import { Route as AuthenticatedDashboardWorkerReferralsRouteImport } from './rou
 import { Route as AuthenticatedDashboardWorkerRequestsRouteImport } from './routes/_authenticated/dashboard.worker.requests'
 import { Route as AuthenticatedDashboardWorkerReviewsRouteImport } from './routes/_authenticated/dashboard.worker.reviews'
 import { Route as ApiPublicAssistantVoiceRouteImport } from './routes/api/public/assistant.voice'
+import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
+import { Route as ApiPublicFavoritesIdRouteImport } from './routes/api/public/favorites.$id'
 import { Route as ApiPublicGuestRequestsTokenRouteImport } from './routes/api/public/guest-requests.$token'
 import { Route as ApiPublicGuestRequestsClaimRouteImport } from './routes/api/public/guest-requests.claim'
 import { Route as ApiPublicProvidersIdRouteImport } from './routes/api/public/providers.$id'
 import { Route as ApiPublicTutorialAudioRouteImport } from './routes/api/public/tutorial.audio'
+import { Route as ApiPublicWorkCalendarRouteImport } from './routes/api/public/work.calendar'
+import { Route as ApiPublicWorkCompanyEmailRouteImport } from './routes/api/public/work.company-email'
 import { Route as ApiPublicWorkDaysOffRouteImport } from './routes/api/public/work.days-off'
+import { Route as ApiPublicWorkDocumentsRouteImport } from './routes/api/public/work.documents'
 import { Route as ApiPublicWorkHoursRouteImport } from './routes/api/public/work.hours'
 import { Route as ApiPublicWorkJobsRouteImport } from './routes/api/public/work.jobs'
 import { Route as ApiPublicWorkProfileRouteImport } from './routes/api/public/work.profile'
 import { Route as ApiPublicWorkRequestsRouteImport } from './routes/api/public/work.requests'
+import { Route as ApiPublicWorkReviewsRouteImport } from './routes/api/public/work.reviews'
+import { Route as ApiPublicWorkServicesRouteImport } from './routes/api/public/work.services'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as ApiPublicProvidersIdCallRouteImport } from './routes/api/public/providers.$id.call'
 import { Route as ApiPublicRequestsIdCancelRouteImport } from './routes/api/public/requests.$id.cancel'
+import { Route as ApiPublicRequestsIdReviewRouteImport } from './routes/api/public/requests.$id.review'
+import { Route as ApiPublicWorkAreasIdRouteImport } from './routes/api/public/work.areas.$id'
+import { Route as ApiPublicWorkCalendarIdRouteImport } from './routes/api/public/work.calendar.$id'
+import { Route as ApiPublicWorkCompanyEmailConfirmRouteImport } from './routes/api/public/work.company-email.confirm'
 import { Route as ApiPublicWorkDaysOffIdRouteImport } from './routes/api/public/work.days-off.$id'
 import { Route as ApiPublicWorkHoursIdRouteImport } from './routes/api/public/work.hours.$id'
 import { Route as ApiPublicWorkJobsIdAdvanceRouteImport } from './routes/api/public/work.jobs.$id.advance'
 import { Route as ApiPublicWorkJobsIdRateRouteImport } from './routes/api/public/work.jobs.$id.rate'
 import { Route as ApiPublicWorkRequestsIdRespondRouteImport } from './routes/api/public/work.requests.$id.respond'
+import { Route as ApiPublicWorkReviewsIdReplyRouteImport } from './routes/api/public/work.reviews.$id.reply'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -228,14 +245,34 @@ const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
   path: '/api/public/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
+  id: '/api/public/favorites',
+  path: '/api/public/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicGuestRequestsRoute = ApiPublicGuestRequestsRouteImport.update({
   id: '/api/public/guest-requests',
   path: '/api/public/guest-requests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicNotificationsRoute = ApiPublicNotificationsRouteImport.update({
+  id: '/api/public/notifications',
+  path: '/api/public/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicProvidersRoute = ApiPublicProvidersRouteImport.update({
   id: '/api/public/providers',
   path: '/api/public/providers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReferralsRoute = ApiPublicReferralsRouteImport.update({
+  id: '/api/public/referrals',
+  path: '/api/public/referrals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicRequestsRoute = ApiPublicRequestsRouteImport.update({
@@ -377,6 +414,17 @@ const ApiPublicAssistantVoiceRoute = ApiPublicAssistantVoiceRouteImport.update({
   path: '/voice',
   getParentRoute: () => ApiPublicAssistantRoute,
 } as any)
+const ApiPublicConversationsIdRoute =
+  ApiPublicConversationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
+const ApiPublicFavoritesIdRoute = ApiPublicFavoritesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicFavoritesRoute,
+} as any)
 const ApiPublicGuestRequestsTokenRoute =
   ApiPublicGuestRequestsTokenRouteImport.update({
     id: '/$token',
@@ -399,9 +447,25 @@ const ApiPublicTutorialAudioRoute = ApiPublicTutorialAudioRouteImport.update({
   path: '/audio',
   getParentRoute: () => ApiPublicTutorialRoute,
 } as any)
+const ApiPublicWorkCalendarRoute = ApiPublicWorkCalendarRouteImport.update({
+  id: '/api/public/work/calendar',
+  path: '/api/public/work/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWorkCompanyEmailRoute =
+  ApiPublicWorkCompanyEmailRouteImport.update({
+    id: '/api/public/work/company-email',
+    path: '/api/public/work/company-email',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicWorkDaysOffRoute = ApiPublicWorkDaysOffRouteImport.update({
   id: '/api/public/work/days-off',
   path: '/api/public/work/days-off',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWorkDocumentsRoute = ApiPublicWorkDocumentsRouteImport.update({
+  id: '/api/public/work/documents',
+  path: '/api/public/work/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicWorkHoursRoute = ApiPublicWorkHoursRouteImport.update({
@@ -424,6 +488,16 @@ const ApiPublicWorkRequestsRoute = ApiPublicWorkRequestsRouteImport.update({
   path: '/api/public/work/requests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWorkReviewsRoute = ApiPublicWorkReviewsRouteImport.update({
+  id: '/api/public/work/reviews',
+  path: '/api/public/work/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWorkServicesRoute = ApiPublicWorkServicesRouteImport.update({
+  id: '/api/public/work/services',
+  path: '/api/public/work/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -440,11 +514,39 @@ const LovableEmailTransactionalPreviewRoute =
     path: '/lovable/email/transactional/preview',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicProvidersIdCallRoute =
+  ApiPublicProvidersIdCallRouteImport.update({
+    id: '/call',
+    path: '/call',
+    getParentRoute: () => ApiPublicProvidersIdRoute,
+  } as any)
 const ApiPublicRequestsIdCancelRoute =
   ApiPublicRequestsIdCancelRouteImport.update({
     id: '/$id/cancel',
     path: '/$id/cancel',
     getParentRoute: () => ApiPublicRequestsRoute,
+  } as any)
+const ApiPublicRequestsIdReviewRoute =
+  ApiPublicRequestsIdReviewRouteImport.update({
+    id: '/$id/review',
+    path: '/$id/review',
+    getParentRoute: () => ApiPublicRequestsRoute,
+  } as any)
+const ApiPublicWorkAreasIdRoute = ApiPublicWorkAreasIdRouteImport.update({
+  id: '/api/public/work/areas/$id',
+  path: '/api/public/work/areas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWorkCalendarIdRoute = ApiPublicWorkCalendarIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicWorkCalendarRoute,
+} as any)
+const ApiPublicWorkCompanyEmailConfirmRoute =
+  ApiPublicWorkCompanyEmailConfirmRouteImport.update({
+    id: '/confirm',
+    path: '/confirm',
+    getParentRoute: () => ApiPublicWorkCompanyEmailRoute,
   } as any)
 const ApiPublicWorkDaysOffIdRoute = ApiPublicWorkDaysOffIdRouteImport.update({
   id: '/$id',
@@ -473,6 +575,12 @@ const ApiPublicWorkRequestsIdRespondRoute =
     path: '/$id/respond',
     getParentRoute: () => ApiPublicWorkRequestsRoute,
   } as any)
+const ApiPublicWorkReviewsIdReplyRoute =
+  ApiPublicWorkReviewsIdReplyRouteImport.update({
+    id: '/$id/reply',
+    path: '/$id/reply',
+    getParentRoute: () => ApiPublicWorkReviewsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -500,8 +608,12 @@ export interface FileRoutesByFullPath {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/areas': typeof ApiPublicAreasRoute
   '/api/public/assistant': typeof ApiPublicAssistantRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/guest-requests': typeof ApiPublicGuestRequestsRouteWithChildren
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/providers': typeof ApiPublicProvidersRouteWithChildren
+  '/api/public/referrals': typeof ApiPublicReferralsRoute
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRoute
   '/api/public/tutorial': typeof ApiPublicTutorialRouteWithChildren
@@ -528,24 +640,37 @@ export interface FileRoutesByFullPath {
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
   '/api/public/assistant/voice': typeof ApiPublicAssistantVoiceRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
+  '/api/public/favorites/$id': typeof ApiPublicFavoritesIdRoute
   '/api/public/guest-requests/$token': typeof ApiPublicGuestRequestsTokenRoute
   '/api/public/guest-requests/claim': typeof ApiPublicGuestRequestsClaimRoute
-  '/api/public/providers/$id': typeof ApiPublicProvidersIdRoute
+  '/api/public/providers/$id': typeof ApiPublicProvidersIdRouteWithChildren
   '/api/public/tutorial/audio': typeof ApiPublicTutorialAudioRoute
+  '/api/public/work/calendar': typeof ApiPublicWorkCalendarRouteWithChildren
+  '/api/public/work/company-email': typeof ApiPublicWorkCompanyEmailRouteWithChildren
   '/api/public/work/days-off': typeof ApiPublicWorkDaysOffRouteWithChildren
+  '/api/public/work/documents': typeof ApiPublicWorkDocumentsRoute
   '/api/public/work/hours': typeof ApiPublicWorkHoursRouteWithChildren
   '/api/public/work/jobs': typeof ApiPublicWorkJobsRouteWithChildren
   '/api/public/work/profile': typeof ApiPublicWorkProfileRoute
   '/api/public/work/requests': typeof ApiPublicWorkRequestsRouteWithChildren
+  '/api/public/work/reviews': typeof ApiPublicWorkReviewsRouteWithChildren
+  '/api/public/work/services': typeof ApiPublicWorkServicesRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/providers/$id/call': typeof ApiPublicProvidersIdCallRoute
   '/api/public/requests/$id/cancel': typeof ApiPublicRequestsIdCancelRoute
+  '/api/public/requests/$id/review': typeof ApiPublicRequestsIdReviewRoute
+  '/api/public/work/areas/$id': typeof ApiPublicWorkAreasIdRoute
+  '/api/public/work/calendar/$id': typeof ApiPublicWorkCalendarIdRoute
+  '/api/public/work/company-email/confirm': typeof ApiPublicWorkCompanyEmailConfirmRoute
   '/api/public/work/days-off/$id': typeof ApiPublicWorkDaysOffIdRoute
   '/api/public/work/hours/$id': typeof ApiPublicWorkHoursIdRoute
   '/api/public/work/jobs/$id/advance': typeof ApiPublicWorkJobsIdAdvanceRoute
   '/api/public/work/jobs/$id/rate': typeof ApiPublicWorkJobsIdRateRoute
   '/api/public/work/requests/$id/respond': typeof ApiPublicWorkRequestsIdRespondRoute
+  '/api/public/work/reviews/$id/reply': typeof ApiPublicWorkReviewsIdReplyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -571,8 +696,12 @@ export interface FileRoutesByTo {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/areas': typeof ApiPublicAreasRoute
   '/api/public/assistant': typeof ApiPublicAssistantRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/guest-requests': typeof ApiPublicGuestRequestsRouteWithChildren
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/providers': typeof ApiPublicProvidersRouteWithChildren
+  '/api/public/referrals': typeof ApiPublicReferralsRoute
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRoute
   '/api/public/tutorial': typeof ApiPublicTutorialRouteWithChildren
@@ -599,24 +728,37 @@ export interface FileRoutesByTo {
   '/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
   '/api/public/assistant/voice': typeof ApiPublicAssistantVoiceRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
+  '/api/public/favorites/$id': typeof ApiPublicFavoritesIdRoute
   '/api/public/guest-requests/$token': typeof ApiPublicGuestRequestsTokenRoute
   '/api/public/guest-requests/claim': typeof ApiPublicGuestRequestsClaimRoute
-  '/api/public/providers/$id': typeof ApiPublicProvidersIdRoute
+  '/api/public/providers/$id': typeof ApiPublicProvidersIdRouteWithChildren
   '/api/public/tutorial/audio': typeof ApiPublicTutorialAudioRoute
+  '/api/public/work/calendar': typeof ApiPublicWorkCalendarRouteWithChildren
+  '/api/public/work/company-email': typeof ApiPublicWorkCompanyEmailRouteWithChildren
   '/api/public/work/days-off': typeof ApiPublicWorkDaysOffRouteWithChildren
+  '/api/public/work/documents': typeof ApiPublicWorkDocumentsRoute
   '/api/public/work/hours': typeof ApiPublicWorkHoursRouteWithChildren
   '/api/public/work/jobs': typeof ApiPublicWorkJobsRouteWithChildren
   '/api/public/work/profile': typeof ApiPublicWorkProfileRoute
   '/api/public/work/requests': typeof ApiPublicWorkRequestsRouteWithChildren
+  '/api/public/work/reviews': typeof ApiPublicWorkReviewsRouteWithChildren
+  '/api/public/work/services': typeof ApiPublicWorkServicesRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/providers/$id/call': typeof ApiPublicProvidersIdCallRoute
   '/api/public/requests/$id/cancel': typeof ApiPublicRequestsIdCancelRoute
+  '/api/public/requests/$id/review': typeof ApiPublicRequestsIdReviewRoute
+  '/api/public/work/areas/$id': typeof ApiPublicWorkAreasIdRoute
+  '/api/public/work/calendar/$id': typeof ApiPublicWorkCalendarIdRoute
+  '/api/public/work/company-email/confirm': typeof ApiPublicWorkCompanyEmailConfirmRoute
   '/api/public/work/days-off/$id': typeof ApiPublicWorkDaysOffIdRoute
   '/api/public/work/hours/$id': typeof ApiPublicWorkHoursIdRoute
   '/api/public/work/jobs/$id/advance': typeof ApiPublicWorkJobsIdAdvanceRoute
   '/api/public/work/jobs/$id/rate': typeof ApiPublicWorkJobsIdRateRoute
   '/api/public/work/requests/$id/respond': typeof ApiPublicWorkRequestsIdRespondRoute
+  '/api/public/work/reviews/$id/reply': typeof ApiPublicWorkReviewsIdReplyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -646,8 +788,12 @@ export interface FileRoutesById {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/areas': typeof ApiPublicAreasRoute
   '/api/public/assistant': typeof ApiPublicAssistantRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/guest-requests': typeof ApiPublicGuestRequestsRouteWithChildren
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/providers': typeof ApiPublicProvidersRouteWithChildren
+  '/api/public/referrals': typeof ApiPublicReferralsRoute
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRoute
   '/api/public/tutorial': typeof ApiPublicTutorialRouteWithChildren
@@ -674,24 +820,37 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/worker/requests': typeof AuthenticatedDashboardWorkerRequestsRoute
   '/_authenticated/dashboard/worker/reviews': typeof AuthenticatedDashboardWorkerReviewsRoute
   '/api/public/assistant/voice': typeof ApiPublicAssistantVoiceRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
+  '/api/public/favorites/$id': typeof ApiPublicFavoritesIdRoute
   '/api/public/guest-requests/$token': typeof ApiPublicGuestRequestsTokenRoute
   '/api/public/guest-requests/claim': typeof ApiPublicGuestRequestsClaimRoute
-  '/api/public/providers/$id': typeof ApiPublicProvidersIdRoute
+  '/api/public/providers/$id': typeof ApiPublicProvidersIdRouteWithChildren
   '/api/public/tutorial/audio': typeof ApiPublicTutorialAudioRoute
+  '/api/public/work/calendar': typeof ApiPublicWorkCalendarRouteWithChildren
+  '/api/public/work/company-email': typeof ApiPublicWorkCompanyEmailRouteWithChildren
   '/api/public/work/days-off': typeof ApiPublicWorkDaysOffRouteWithChildren
+  '/api/public/work/documents': typeof ApiPublicWorkDocumentsRoute
   '/api/public/work/hours': typeof ApiPublicWorkHoursRouteWithChildren
   '/api/public/work/jobs': typeof ApiPublicWorkJobsRouteWithChildren
   '/api/public/work/profile': typeof ApiPublicWorkProfileRoute
   '/api/public/work/requests': typeof ApiPublicWorkRequestsRouteWithChildren
+  '/api/public/work/reviews': typeof ApiPublicWorkReviewsRouteWithChildren
+  '/api/public/work/services': typeof ApiPublicWorkServicesRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/providers/$id/call': typeof ApiPublicProvidersIdCallRoute
   '/api/public/requests/$id/cancel': typeof ApiPublicRequestsIdCancelRoute
+  '/api/public/requests/$id/review': typeof ApiPublicRequestsIdReviewRoute
+  '/api/public/work/areas/$id': typeof ApiPublicWorkAreasIdRoute
+  '/api/public/work/calendar/$id': typeof ApiPublicWorkCalendarIdRoute
+  '/api/public/work/company-email/confirm': typeof ApiPublicWorkCompanyEmailConfirmRoute
   '/api/public/work/days-off/$id': typeof ApiPublicWorkDaysOffIdRoute
   '/api/public/work/hours/$id': typeof ApiPublicWorkHoursIdRoute
   '/api/public/work/jobs/$id/advance': typeof ApiPublicWorkJobsIdAdvanceRoute
   '/api/public/work/jobs/$id/rate': typeof ApiPublicWorkJobsIdRateRoute
   '/api/public/work/requests/$id/respond': typeof ApiPublicWorkRequestsIdRespondRoute
+  '/api/public/work/reviews/$id/reply': typeof ApiPublicWorkReviewsIdReplyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -721,8 +880,12 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/areas'
     | '/api/public/assistant'
+    | '/api/public/conversations'
+    | '/api/public/favorites'
     | '/api/public/guest-requests'
+    | '/api/public/notifications'
     | '/api/public/providers'
+    | '/api/public/referrals'
     | '/api/public/requests'
     | '/api/public/services'
     | '/api/public/tutorial'
@@ -749,24 +912,37 @@ export interface FileRouteTypes {
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
     | '/api/public/assistant/voice'
+    | '/api/public/conversations/$id'
+    | '/api/public/favorites/$id'
     | '/api/public/guest-requests/$token'
     | '/api/public/guest-requests/claim'
     | '/api/public/providers/$id'
     | '/api/public/tutorial/audio'
+    | '/api/public/work/calendar'
+    | '/api/public/work/company-email'
     | '/api/public/work/days-off'
+    | '/api/public/work/documents'
     | '/api/public/work/hours'
     | '/api/public/work/jobs'
     | '/api/public/work/profile'
     | '/api/public/work/requests'
+    | '/api/public/work/reviews'
+    | '/api/public/work/services'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/providers/$id/call'
     | '/api/public/requests/$id/cancel'
+    | '/api/public/requests/$id/review'
+    | '/api/public/work/areas/$id'
+    | '/api/public/work/calendar/$id'
+    | '/api/public/work/company-email/confirm'
     | '/api/public/work/days-off/$id'
     | '/api/public/work/hours/$id'
     | '/api/public/work/jobs/$id/advance'
     | '/api/public/work/jobs/$id/rate'
     | '/api/public/work/requests/$id/respond'
+    | '/api/public/work/reviews/$id/reply'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -792,8 +968,12 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/areas'
     | '/api/public/assistant'
+    | '/api/public/conversations'
+    | '/api/public/favorites'
     | '/api/public/guest-requests'
+    | '/api/public/notifications'
     | '/api/public/providers'
+    | '/api/public/referrals'
     | '/api/public/requests'
     | '/api/public/services'
     | '/api/public/tutorial'
@@ -820,24 +1000,37 @@ export interface FileRouteTypes {
     | '/dashboard/worker/requests'
     | '/dashboard/worker/reviews'
     | '/api/public/assistant/voice'
+    | '/api/public/conversations/$id'
+    | '/api/public/favorites/$id'
     | '/api/public/guest-requests/$token'
     | '/api/public/guest-requests/claim'
     | '/api/public/providers/$id'
     | '/api/public/tutorial/audio'
+    | '/api/public/work/calendar'
+    | '/api/public/work/company-email'
     | '/api/public/work/days-off'
+    | '/api/public/work/documents'
     | '/api/public/work/hours'
     | '/api/public/work/jobs'
     | '/api/public/work/profile'
     | '/api/public/work/requests'
+    | '/api/public/work/reviews'
+    | '/api/public/work/services'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/providers/$id/call'
     | '/api/public/requests/$id/cancel'
+    | '/api/public/requests/$id/review'
+    | '/api/public/work/areas/$id'
+    | '/api/public/work/calendar/$id'
+    | '/api/public/work/company-email/confirm'
     | '/api/public/work/days-off/$id'
     | '/api/public/work/hours/$id'
     | '/api/public/work/jobs/$id/advance'
     | '/api/public/work/jobs/$id/rate'
     | '/api/public/work/requests/$id/respond'
+    | '/api/public/work/reviews/$id/reply'
   id:
     | '__root__'
     | '/'
@@ -866,8 +1059,12 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/areas'
     | '/api/public/assistant'
+    | '/api/public/conversations'
+    | '/api/public/favorites'
     | '/api/public/guest-requests'
+    | '/api/public/notifications'
     | '/api/public/providers'
+    | '/api/public/referrals'
     | '/api/public/requests'
     | '/api/public/services'
     | '/api/public/tutorial'
@@ -894,24 +1091,37 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/worker/requests'
     | '/_authenticated/dashboard/worker/reviews'
     | '/api/public/assistant/voice'
+    | '/api/public/conversations/$id'
+    | '/api/public/favorites/$id'
     | '/api/public/guest-requests/$token'
     | '/api/public/guest-requests/claim'
     | '/api/public/providers/$id'
     | '/api/public/tutorial/audio'
+    | '/api/public/work/calendar'
+    | '/api/public/work/company-email'
     | '/api/public/work/days-off'
+    | '/api/public/work/documents'
     | '/api/public/work/hours'
     | '/api/public/work/jobs'
     | '/api/public/work/profile'
     | '/api/public/work/requests'
+    | '/api/public/work/reviews'
+    | '/api/public/work/services'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/providers/$id/call'
     | '/api/public/requests/$id/cancel'
+    | '/api/public/requests/$id/review'
+    | '/api/public/work/areas/$id'
+    | '/api/public/work/calendar/$id'
+    | '/api/public/work/company-email/confirm'
     | '/api/public/work/days-off/$id'
     | '/api/public/work/hours/$id'
     | '/api/public/work/jobs/$id/advance'
     | '/api/public/work/jobs/$id/rate'
     | '/api/public/work/requests/$id/respond'
+    | '/api/public/work/reviews/$id/reply'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -932,20 +1142,30 @@ export interface RootRouteChildren {
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAreasRoute: typeof ApiPublicAreasRoute
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRouteWithChildren
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRouteWithChildren
   ApiPublicGuestRequestsRoute: typeof ApiPublicGuestRequestsRouteWithChildren
+  ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRoute
   ApiPublicProvidersRoute: typeof ApiPublicProvidersRouteWithChildren
+  ApiPublicReferralsRoute: typeof ApiPublicReferralsRoute
   ApiPublicRequestsRoute: typeof ApiPublicRequestsRouteWithChildren
   ApiPublicServicesRoute: typeof ApiPublicServicesRoute
   ApiPublicTutorialRoute: typeof ApiPublicTutorialRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicWorkCalendarRoute: typeof ApiPublicWorkCalendarRouteWithChildren
+  ApiPublicWorkCompanyEmailRoute: typeof ApiPublicWorkCompanyEmailRouteWithChildren
   ApiPublicWorkDaysOffRoute: typeof ApiPublicWorkDaysOffRouteWithChildren
+  ApiPublicWorkDocumentsRoute: typeof ApiPublicWorkDocumentsRoute
   ApiPublicWorkHoursRoute: typeof ApiPublicWorkHoursRouteWithChildren
   ApiPublicWorkJobsRoute: typeof ApiPublicWorkJobsRouteWithChildren
   ApiPublicWorkProfileRoute: typeof ApiPublicWorkProfileRoute
   ApiPublicWorkRequestsRoute: typeof ApiPublicWorkRequestsRouteWithChildren
+  ApiPublicWorkReviewsRoute: typeof ApiPublicWorkReviewsRouteWithChildren
+  ApiPublicWorkServicesRoute: typeof ApiPublicWorkServicesRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ApiPublicWorkAreasIdRoute: typeof ApiPublicWorkAreasIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1146,6 +1366,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/favorites': {
+      id: '/api/public/favorites'
+      path: '/api/public/favorites'
+      fullPath: '/api/public/favorites'
+      preLoaderRoute: typeof ApiPublicFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/guest-requests': {
       id: '/api/public/guest-requests'
       path: '/api/public/guest-requests'
@@ -1153,11 +1387,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicGuestRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/notifications': {
+      id: '/api/public/notifications'
+      path: '/api/public/notifications'
+      fullPath: '/api/public/notifications'
+      preLoaderRoute: typeof ApiPublicNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/providers': {
       id: '/api/public/providers'
       path: '/api/public/providers'
       fullPath: '/api/public/providers'
       preLoaderRoute: typeof ApiPublicProvidersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/referrals': {
+      id: '/api/public/referrals'
+      path: '/api/public/referrals'
+      fullPath: '/api/public/referrals'
+      preLoaderRoute: typeof ApiPublicReferralsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/requests': {
@@ -1328,6 +1576,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAssistantVoiceRouteImport
       parentRoute: typeof ApiPublicAssistantRoute
     }
+    '/api/public/conversations/$id': {
+      id: '/api/public/conversations/$id'
+      path: '/$id'
+      fullPath: '/api/public/conversations/$id'
+      preLoaderRoute: typeof ApiPublicConversationsIdRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
+    '/api/public/favorites/$id': {
+      id: '/api/public/favorites/$id'
+      path: '/$id'
+      fullPath: '/api/public/favorites/$id'
+      preLoaderRoute: typeof ApiPublicFavoritesIdRouteImport
+      parentRoute: typeof ApiPublicFavoritesRoute
+    }
     '/api/public/guest-requests/$token': {
       id: '/api/public/guest-requests/$token'
       path: '/$token'
@@ -1356,11 +1618,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTutorialAudioRouteImport
       parentRoute: typeof ApiPublicTutorialRoute
     }
+    '/api/public/work/calendar': {
+      id: '/api/public/work/calendar'
+      path: '/api/public/work/calendar'
+      fullPath: '/api/public/work/calendar'
+      preLoaderRoute: typeof ApiPublicWorkCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/work/company-email': {
+      id: '/api/public/work/company-email'
+      path: '/api/public/work/company-email'
+      fullPath: '/api/public/work/company-email'
+      preLoaderRoute: typeof ApiPublicWorkCompanyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/work/days-off': {
       id: '/api/public/work/days-off'
       path: '/api/public/work/days-off'
       fullPath: '/api/public/work/days-off'
       preLoaderRoute: typeof ApiPublicWorkDaysOffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/work/documents': {
+      id: '/api/public/work/documents'
+      path: '/api/public/work/documents'
+      fullPath: '/api/public/work/documents'
+      preLoaderRoute: typeof ApiPublicWorkDocumentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/work/hours': {
@@ -1391,6 +1674,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWorkRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/work/reviews': {
+      id: '/api/public/work/reviews'
+      path: '/api/public/work/reviews'
+      fullPath: '/api/public/work/reviews'
+      preLoaderRoute: typeof ApiPublicWorkReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/work/services': {
+      id: '/api/public/work/services'
+      path: '/api/public/work/services'
+      fullPath: '/api/public/work/services'
+      preLoaderRoute: typeof ApiPublicWorkServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -1412,12 +1709,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/providers/$id/call': {
+      id: '/api/public/providers/$id/call'
+      path: '/call'
+      fullPath: '/api/public/providers/$id/call'
+      preLoaderRoute: typeof ApiPublicProvidersIdCallRouteImport
+      parentRoute: typeof ApiPublicProvidersIdRoute
+    }
     '/api/public/requests/$id/cancel': {
       id: '/api/public/requests/$id/cancel'
       path: '/$id/cancel'
       fullPath: '/api/public/requests/$id/cancel'
       preLoaderRoute: typeof ApiPublicRequestsIdCancelRouteImport
       parentRoute: typeof ApiPublicRequestsRoute
+    }
+    '/api/public/requests/$id/review': {
+      id: '/api/public/requests/$id/review'
+      path: '/$id/review'
+      fullPath: '/api/public/requests/$id/review'
+      preLoaderRoute: typeof ApiPublicRequestsIdReviewRouteImport
+      parentRoute: typeof ApiPublicRequestsRoute
+    }
+    '/api/public/work/areas/$id': {
+      id: '/api/public/work/areas/$id'
+      path: '/api/public/work/areas/$id'
+      fullPath: '/api/public/work/areas/$id'
+      preLoaderRoute: typeof ApiPublicWorkAreasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/work/calendar/$id': {
+      id: '/api/public/work/calendar/$id'
+      path: '/$id'
+      fullPath: '/api/public/work/calendar/$id'
+      preLoaderRoute: typeof ApiPublicWorkCalendarIdRouteImport
+      parentRoute: typeof ApiPublicWorkCalendarRoute
+    }
+    '/api/public/work/company-email/confirm': {
+      id: '/api/public/work/company-email/confirm'
+      path: '/confirm'
+      fullPath: '/api/public/work/company-email/confirm'
+      preLoaderRoute: typeof ApiPublicWorkCompanyEmailConfirmRouteImport
+      parentRoute: typeof ApiPublicWorkCompanyEmailRoute
     }
     '/api/public/work/days-off/$id': {
       id: '/api/public/work/days-off/$id'
@@ -1453,6 +1785,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/work/requests/$id/respond'
       preLoaderRoute: typeof ApiPublicWorkRequestsIdRespondRouteImport
       parentRoute: typeof ApiPublicWorkRequestsRoute
+    }
+    '/api/public/work/reviews/$id/reply': {
+      id: '/api/public/work/reviews/$id/reply'
+      path: '/$id/reply'
+      fullPath: '/api/public/work/reviews/$id/reply'
+      preLoaderRoute: typeof ApiPublicWorkReviewsIdReplyRouteImport
+      parentRoute: typeof ApiPublicWorkReviewsRoute
     }
   }
 }
@@ -1580,6 +1919,31 @@ const ApiPublicAssistantRouteChildren: ApiPublicAssistantRouteChildren = {
 const ApiPublicAssistantRouteWithChildren =
   ApiPublicAssistantRoute._addFileChildren(ApiPublicAssistantRouteChildren)
 
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdRoute: typeof ApiPublicConversationsIdRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsIdRoute: ApiPublicConversationsIdRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
+
+interface ApiPublicFavoritesRouteChildren {
+  ApiPublicFavoritesIdRoute: typeof ApiPublicFavoritesIdRoute
+}
+
+const ApiPublicFavoritesRouteChildren: ApiPublicFavoritesRouteChildren = {
+  ApiPublicFavoritesIdRoute: ApiPublicFavoritesIdRoute,
+}
+
+const ApiPublicFavoritesRouteWithChildren =
+  ApiPublicFavoritesRoute._addFileChildren(ApiPublicFavoritesRouteChildren)
+
 interface ApiPublicGuestRequestsRouteChildren {
   ApiPublicGuestRequestsTokenRoute: typeof ApiPublicGuestRequestsTokenRoute
   ApiPublicGuestRequestsClaimRoute: typeof ApiPublicGuestRequestsClaimRoute
@@ -1596,12 +1960,23 @@ const ApiPublicGuestRequestsRouteWithChildren =
     ApiPublicGuestRequestsRouteChildren,
   )
 
+interface ApiPublicProvidersIdRouteChildren {
+  ApiPublicProvidersIdCallRoute: typeof ApiPublicProvidersIdCallRoute
+}
+
+const ApiPublicProvidersIdRouteChildren: ApiPublicProvidersIdRouteChildren = {
+  ApiPublicProvidersIdCallRoute: ApiPublicProvidersIdCallRoute,
+}
+
+const ApiPublicProvidersIdRouteWithChildren =
+  ApiPublicProvidersIdRoute._addFileChildren(ApiPublicProvidersIdRouteChildren)
+
 interface ApiPublicProvidersRouteChildren {
-  ApiPublicProvidersIdRoute: typeof ApiPublicProvidersIdRoute
+  ApiPublicProvidersIdRoute: typeof ApiPublicProvidersIdRouteWithChildren
 }
 
 const ApiPublicProvidersRouteChildren: ApiPublicProvidersRouteChildren = {
-  ApiPublicProvidersIdRoute: ApiPublicProvidersIdRoute,
+  ApiPublicProvidersIdRoute: ApiPublicProvidersIdRouteWithChildren,
 }
 
 const ApiPublicProvidersRouteWithChildren =
@@ -1609,10 +1984,12 @@ const ApiPublicProvidersRouteWithChildren =
 
 interface ApiPublicRequestsRouteChildren {
   ApiPublicRequestsIdCancelRoute: typeof ApiPublicRequestsIdCancelRoute
+  ApiPublicRequestsIdReviewRoute: typeof ApiPublicRequestsIdReviewRoute
 }
 
 const ApiPublicRequestsRouteChildren: ApiPublicRequestsRouteChildren = {
   ApiPublicRequestsIdCancelRoute: ApiPublicRequestsIdCancelRoute,
+  ApiPublicRequestsIdReviewRoute: ApiPublicRequestsIdReviewRoute,
 }
 
 const ApiPublicRequestsRouteWithChildren =
@@ -1628,6 +2005,34 @@ const ApiPublicTutorialRouteChildren: ApiPublicTutorialRouteChildren = {
 
 const ApiPublicTutorialRouteWithChildren =
   ApiPublicTutorialRoute._addFileChildren(ApiPublicTutorialRouteChildren)
+
+interface ApiPublicWorkCalendarRouteChildren {
+  ApiPublicWorkCalendarIdRoute: typeof ApiPublicWorkCalendarIdRoute
+}
+
+const ApiPublicWorkCalendarRouteChildren: ApiPublicWorkCalendarRouteChildren = {
+  ApiPublicWorkCalendarIdRoute: ApiPublicWorkCalendarIdRoute,
+}
+
+const ApiPublicWorkCalendarRouteWithChildren =
+  ApiPublicWorkCalendarRoute._addFileChildren(
+    ApiPublicWorkCalendarRouteChildren,
+  )
+
+interface ApiPublicWorkCompanyEmailRouteChildren {
+  ApiPublicWorkCompanyEmailConfirmRoute: typeof ApiPublicWorkCompanyEmailConfirmRoute
+}
+
+const ApiPublicWorkCompanyEmailRouteChildren: ApiPublicWorkCompanyEmailRouteChildren =
+  {
+    ApiPublicWorkCompanyEmailConfirmRoute:
+      ApiPublicWorkCompanyEmailConfirmRoute,
+  }
+
+const ApiPublicWorkCompanyEmailRouteWithChildren =
+  ApiPublicWorkCompanyEmailRoute._addFileChildren(
+    ApiPublicWorkCompanyEmailRouteChildren,
+  )
 
 interface ApiPublicWorkDaysOffRouteChildren {
   ApiPublicWorkDaysOffIdRoute: typeof ApiPublicWorkDaysOffIdRoute
@@ -1677,6 +2082,17 @@ const ApiPublicWorkRequestsRouteWithChildren =
     ApiPublicWorkRequestsRouteChildren,
   )
 
+interface ApiPublicWorkReviewsRouteChildren {
+  ApiPublicWorkReviewsIdReplyRoute: typeof ApiPublicWorkReviewsIdReplyRoute
+}
+
+const ApiPublicWorkReviewsRouteChildren: ApiPublicWorkReviewsRouteChildren = {
+  ApiPublicWorkReviewsIdReplyRoute: ApiPublicWorkReviewsIdReplyRoute,
+}
+
+const ApiPublicWorkReviewsRouteWithChildren =
+  ApiPublicWorkReviewsRoute._addFileChildren(ApiPublicWorkReviewsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1695,20 +2111,30 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAreasRoute: ApiPublicAreasRoute,
   ApiPublicAssistantRoute: ApiPublicAssistantRouteWithChildren,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicFavoritesRoute: ApiPublicFavoritesRouteWithChildren,
   ApiPublicGuestRequestsRoute: ApiPublicGuestRequestsRouteWithChildren,
+  ApiPublicNotificationsRoute: ApiPublicNotificationsRoute,
   ApiPublicProvidersRoute: ApiPublicProvidersRouteWithChildren,
+  ApiPublicReferralsRoute: ApiPublicReferralsRoute,
   ApiPublicRequestsRoute: ApiPublicRequestsRouteWithChildren,
   ApiPublicServicesRoute: ApiPublicServicesRoute,
   ApiPublicTutorialRoute: ApiPublicTutorialRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicWorkCalendarRoute: ApiPublicWorkCalendarRouteWithChildren,
+  ApiPublicWorkCompanyEmailRoute: ApiPublicWorkCompanyEmailRouteWithChildren,
   ApiPublicWorkDaysOffRoute: ApiPublicWorkDaysOffRouteWithChildren,
+  ApiPublicWorkDocumentsRoute: ApiPublicWorkDocumentsRoute,
   ApiPublicWorkHoursRoute: ApiPublicWorkHoursRouteWithChildren,
   ApiPublicWorkJobsRoute: ApiPublicWorkJobsRouteWithChildren,
   ApiPublicWorkProfileRoute: ApiPublicWorkProfileRoute,
   ApiPublicWorkRequestsRoute: ApiPublicWorkRequestsRouteWithChildren,
+  ApiPublicWorkReviewsRoute: ApiPublicWorkReviewsRouteWithChildren,
+  ApiPublicWorkServicesRoute: ApiPublicWorkServicesRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ApiPublicWorkAreasIdRoute: ApiPublicWorkAreasIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

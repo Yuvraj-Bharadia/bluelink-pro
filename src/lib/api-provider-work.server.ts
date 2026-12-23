@@ -9,7 +9,9 @@ import { providerGreeting, whatsAppContactHref } from "@/lib/whatsapp-contact";
 export async function requireProvider(supabase: SupabaseClient<Database>, userId: string) {
   const { data, error } = await supabase
     .from("workers")
-    .select("bio, hourly_rate, years_experience, requires_approval, is_listed")
+    .select(
+      "bio, hourly_rate, daily_rate, years_experience, requires_approval, is_listed, provider_type, company_name, languages, whatsapp_public, verification_status",
+    )
     .eq("user_id", userId)
     .maybeSingle();
   if (error) throw error;

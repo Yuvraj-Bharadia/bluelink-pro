@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
   ringArc: { position: "absolute", transform: [{ rotate: "-90deg" }] },
   seconds: { fontSize: 12, fontWeight: "600", fontVariant: ["tabular-nums"] },
   symbol: { width: 26, height: 26 },
-  message: { flex: 1, fontSize: 17, lineHeight: 22, fontWeight: "500" },
+  message: { fontFamily: "FunnelSans_500Medium", flex: 1, fontSize: 17, lineHeight: 22, fontWeight: "500" },
   action: { minHeight: 44, justifyContent: "center", paddingHorizontal: space.item },
-  actionLabel: { fontSize: 17, lineHeight: 22, fontWeight: "600" },
+  actionLabel: { fontFamily: "FunnelSans_600SemiBold", fontSize: 17, lineHeight: 22, fontWeight: "600" },
 });

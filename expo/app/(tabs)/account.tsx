@@ -156,8 +156,20 @@ export default function AccountScreen() {
                   note={work?.activeJobs ? `${work.activeJobs} coming up` : undefined}
                   onPress={() => router.push("/work/jobs")}
                 />
+                <Row icon="calendar" label="Calendar" onPress={() => router.push("/work/calendar")} />
                 <Row icon="clock" label="Working hours" onPress={() => router.push("/work/hours")} />
+              </Group>
+              <Text className="pt-inset text-[17px] font-semibold text-foreground">Your page</Text>
+              <Group>
                 <Row icon="person.circle" label="Profile and price" onPress={() => router.push("/work/profile")} />
+                <Row icon="wrench" label="Services and areas" onPress={() => router.push("/work/services")} />
+                <Row icon="star" label="Reviews" onPress={() => router.push("/work/reviews")} />
+                <Row
+                  icon="doc.text"
+                  label="Verification"
+                  note={work?.verification === "verified" ? "Verified" : undefined}
+                  onPress={() => router.push("/work/documents")}
+                />
               </Group>
             </View>
           ) : null}
@@ -165,6 +177,18 @@ export default function AccountScreen() {
             {account?.accountType === "worker" ? null : (
               <Row icon="calendar" label="My bookings" onPress={() => router.navigate("/bookings")} />
             )}
+            <Row icon="message" label="Messages" onPress={() => router.push("/messages")} />
+            <Row icon="bell" label="Notifications" onPress={() => router.push("/notifications")} />
+            {account?.accountType === "worker" ? null : (
+              <Row icon="heart" label="Saved providers" onPress={() => router.push("/saved")} />
+            )}
+            <Row icon="gift" label="Refer a friend" onPress={() => router.push("/referrals")} />
+            {account?.accountType === "worker" ? null : (
+              <Row icon="person.circle" label="Your details" onPress={() => router.push("/details")} />
+            )}
+          </Group>
+          <View className="h-[16px]" />
+          <Group>
             <Row icon="questionmark.circle" label="Tutorial" opens={false} onPress={tutorial.start} />
             <Row icon="lock" label="Privacy" onPress={() => router.push("/privacy")} />
             <Row

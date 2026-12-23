@@ -57,14 +57,17 @@
 - [x] Jobs with progress steps
 - [x] Profile: description, hourly price, years of experience, approval switch
 - [x] Working hours and days off
-- [ ] Services offered and areas covered
-- [ ] Rating the client after a job; company or independent, daily price, WhatsApp number
-- [ ] Reviews with replies, calendar, messages, verification documents, referrals
-- [ ] Sign up as a service provider from the phone app (today only client sign-up)
+- [x] Services offered and areas covered
+- [x] Rating the client after a job; company or independent, daily price, WhatsApp number
+- [x] Reviews with replies, calendar, messages, verification documents, referrals
+- [x] Sign up as a service provider from the phone app
 - [x] Design change away from the "Bootstrap" look (brief point 3): new fonts, colours and layouts on every website page (`redesign` branch)
 - [x] Demo mode on preview addresses: 150 provider and 150 client accounts, kept out of the real database
-- [ ] New look in the phone app (`expo/`), which still uses the earlier design
+- [x] New look in the phone app (`expo/`): the website's fonts, colours and filled shapes
 
 # Phone app catch-up
 - [x] Service providers rate clients from the phone app's Jobs screen
-- [ ] Still website-only for providers: choosing services and areas, reviews, calendar, messages, verification documents, referrals, provider sign-up — waiting on the user's go-ahead
+- [x] Phone app has the website's provider features: services and areas, reviews with replies, calendar, messages, verification documents, referrals, provider sign-up, company email code
+- [x] Phone app has the website's client features: messages, saved providers, ask for a call, reviews after a finished booking, notifications, referrals, own details
+- [ ] Still website-only: admin console, map view of providers, Google sign-in, password reset, provider photo gallery and custom skills, reporting a problem with a booking, changing the tutorial's phone tour to cover the new screens
+- [ ] Verification documents from an installed phone need a rebuilt app (new file picker); only Quick view was tested

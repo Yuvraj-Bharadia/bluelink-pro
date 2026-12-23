@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingLeft: 16,
   },
-  message: { flex: 1, fontSize: 14, lineHeight: 20, paddingVertical: 14 },
+  message: { fontFamily: "FunnelSans_500Medium", flex: 1, fontSize: 14, lineHeight: 20, paddingVertical: 14 },
   action: { height: 40, borderRadius: 20, overflow: "hidden", justifyContent: "center", paddingHorizontal: 12 },
-  actionLabel: { fontSize: 14, lineHeight: 20, fontWeight: "500", letterSpacing: 0.1 },
+  actionLabel: { fontFamily: "FunnelSans_600SemiBold", fontSize: 14, lineHeight: 20, fontWeight: "500", letterSpacing: 0.1 },
 });

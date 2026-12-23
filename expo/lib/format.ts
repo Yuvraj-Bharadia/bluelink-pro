@@ -21,6 +21,13 @@ export function reviewDate(iso: string): string {
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
+/** A message's or notice's sent date and time. */
+export function stamp(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+}
+
 export function whenLabel(startIso: string, endIso: string): string {
   const start = new Date(startIso);
   const end = new Date(endIso);

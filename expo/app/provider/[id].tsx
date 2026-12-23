@@ -8,7 +8,10 @@ import { LoadProblem } from "@/components/bluelink/LoadProblem";
 import { ProviderAvatar } from "@/components/bluelink/ProviderAvatar";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
-import { ApiError, getProvider, type GetProviderOutput } from "@/lib/api.gen";
+import { useToast } from "@/components/ui/Toast";
+import { ApiError, getFavorite, getProvider, removeFavorite, requestCall, saveFavorite, startConversation, type GetProviderOutput } from "@/lib/api.gen";
+import { problemText } from "@/lib/api-errors";
+import { useSession } from "@/lib/supabase-auth";
 import { providerKind, ratingLabel, reviewDate } from "@/lib/format";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
@@ -18,7 +21,7 @@ type State = { status: "loading" } | { status: "missing" } | { status: "error" }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <View className="gap-item border-t-hairline border-border py-group">
+    <View className="gap-item pb-group">
       <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">
         {title}
       </Text>
@@ -46,6 +49,57 @@ export default function ProviderScreen() {
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const [state, setState] = useState<State>({ status: "loading" });
+  const toast = useToast();
+  const { session } = useSession();
+  const signedIn = Boolean(session);
+  const [saved, setSaved] = useState(false);
+  const [acting, setActing] = useState(false);
+
+  useEffect(() => {
+    if (!signedIn) return setSaved(false);
+    getFavorite({ id })
+      .then((result) => setSaved(result.saved))
+      .catch(() => undefined);
+  }, [id, signedIn]);
+
+  // Saving, messaging and asking for a call belong to an account; booking still works without one.
+  const withAccount = (work: () => Promise<void>, failure: string) => {
+    if (!signedIn) {
+      toast.show({ message: "Sign in to do that. You can still book without an account." });
+      router.push("/sign-in");
+      return;
+    }
+    if (acting) return;
+    setActing(true);
+    work()
+      .catch((error: unknown) => toast.show({ message: problemText(error, failure) }))
+      .finally(() => setActing(false));
+  };
+
+  // Saving answers at once and never holds up the other buttons.
+  const toggleSaved = () => {
+    if (!signedIn) return withAccount(async () => undefined, "");
+    const next = !saved;
+    setSaved(next);
+    (next ? saveFavorite({ id }) : removeFavorite({ id }))
+      .then(() => toast.show({ message: next ? "Saved. Find them under Saved providers." : "Removed from saved providers" }))
+      .catch((error: unknown) => {
+        setSaved(!next);
+        toast.show({ message: problemText(error, "That couldn't be saved. Try again.") });
+      });
+  };
+
+  const message = (name: string) =>
+    withAccount(async () => {
+      const conversation = await startConversation({ providerId: id });
+      router.push({ pathname: "/messages/[id]", params: { id: conversation.id, name } });
+    }, "The conversation couldn't be opened. Try again.");
+
+  const askForCall = () =>
+    withAccount(async () => {
+      await requestCall({ id });
+      toast.show({ message: "They've been asked to call you back", symbol: "checkmark.circle.fill" });
+    }, "The call request couldn't be sent. Try again.");
 
   const load = useCallback(async () => {
     setState({ status: "loading" });
@@ -106,7 +160,7 @@ export default function ProviderScreen() {
             </View>
           ) : null}
           <View
-            className="mt-stack flex-row rounded-card border-hairline border-border py-item"
+            className="mt-stack flex-row rounded-card bg-card py-inset"
             accessibilityLabel={ratingLabel(p.ratingAvg, p.ratingCount)}
           >
             <Fact
@@ -119,6 +173,18 @@ export default function ProviderScreen() {
             ) : null}
             <Fact value={p.providerType === "company" ? "Company" : "Independent"} label="service provider" divided />
           </View>
+        </View>
+
+        <View className="flex-row gap-stack pb-group">
+          <Button variant="tinted" className="flex-1 px-stack" onPress={() => message(title)}>
+            Message
+          </Button>
+          <Button variant="tinted" className="flex-1 px-stack" onPress={askForCall}>
+            Ask for a call
+          </Button>
+          <Button variant="tinted" className="flex-1 px-stack" onPress={toggleSaved}>
+            {saved ? "Saved" : "Save"}
+          </Button>
         </View>
 
         <Section title="Hiring prices">

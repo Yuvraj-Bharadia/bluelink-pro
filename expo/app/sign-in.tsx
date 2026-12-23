@@ -36,6 +36,8 @@ export default function SignInScreen() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [kind, setKind] = useState<"client" | "worker">("client");
+  const [referral, setReferral] = useState("");
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -78,7 +80,14 @@ export default function SignInScreen() {
       const { data, error } = await supabase.auth.signUp({
         email: realEmail || phoneLoginEmail(number),
         password,
-        options: { data: { full_name: name.trim(), role: "client", phone: number } },
+        options: {
+          data: {
+            full_name: name.trim(),
+            role: kind,
+            phone: number,
+            ...(referral.trim() ? { referral_code: referral.trim().toUpperCase() } : {}),
+          },
+        },
       });
       if (error) {
         return setProblem(
@@ -90,7 +99,18 @@ export default function SignInScreen() {
         );
       }
       if (!data.session) return setProblem("We couldn't finish creating your account. Try signing in.");
-      await setUpClientAccount({ phone: number, hasEmail: Boolean(realEmail) });
+      await setUpClientAccount({
+        phone: number,
+        hasEmail: Boolean(realEmail),
+        accountType: kind,
+        ...(referral.trim() ? { referralCode: referral.trim() } : {}),
+      });
+      if (kind === "worker") {
+        // A new service provider's first job is saying what they offer and where.
+        toast.show({ message: "Account created. Now choose your services.", symbol: "checkmark.circle.fill" });
+        router.replace("/work/services");
+        return;
+      }
       done("Account created");
     } catch (error) {
       setProblem(problemText(error, "Your account was created, but we couldn't finish setting it up. Sign in to try again."));
@@ -157,6 +177,29 @@ export default function SignInScreen() {
           </View>
         ) : (
           <View className="gap-item">
+            <View className="flex-row gap-stack" accessibilityRole="radiogroup">
+              {(
+                [
+                  { value: "client", title: "I need a service", detail: "Find and book help" },
+                  { value: "worker", title: "I offer services", detail: "Get booking requests" },
+                ] as const
+              ).map((option) => {
+                const selected = kind === option.value;
+                return (
+                  <Pressable
+                    key={option.value}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: selected }}
+      aria-checked={selected}
+                    onPress={() => setKind(option.value)}
+                    className={`min-h-[88px] flex-1 justify-center gap-inline rounded-card p-inset active:opacity-80 ${selected ? "bg-mango" : "bg-card"}`}
+                  >
+                    <Text className="text-[17px] font-semibold text-foreground">{option.title}</Text>
+                    <Text className="text-[13px] leading-[18px] text-foreground">{option.detail}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
             <Input className={field} value={name} onChangeText={setName} placeholder="Your name" autoComplete="name" maxLength={80} accessibilityLabel="Your name" />
             <Input
               className={field}
@@ -188,9 +231,21 @@ export default function SignInScreen() {
               autoComplete="new-password"
               accessibilityLabel="Password, at least 8 characters"
             />
-            <Text className="text-[13px] leading-[18px] text-muted-foreground">
-              This creates a client account for booking services. To offer services, sign up as a service provider on the BlueLink website.
-            </Text>
+            <Input
+              className={field}
+              value={referral}
+              onChangeText={setReferral}
+              placeholder="Referral code (optional)"
+              autoCapitalize="characters"
+              autoCorrect={false}
+              maxLength={40}
+              accessibilityLabel="Referral code, optional"
+            />
+            {kind === "worker" ? (
+              <Text className="text-[13px] leading-[18px] text-muted-foreground">
+                You start as an independent service provider. Registered companies confirm a business email afterwards, from Profile and price.
+              </Text>
+            ) : null}
           </View>
         )}
 

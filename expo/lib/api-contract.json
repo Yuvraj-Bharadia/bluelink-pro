@@ -3,6 +3,100 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "addCalendarEntry",
+      "method": "POST",
+      "path": "/api/public/work/calendar",
+      "file": "src/routes/api/public/work.calendar.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "customerName": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "title",
+          "startsAt",
+          "endsAt"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "customerName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "removable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "startsAt",
+          "endsAt",
+          "customerName",
+          "location",
+          "removable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "addDayOff",
       "method": "POST",
       "path": "/api/public/work/days-off",
@@ -80,6 +174,100 @@
         "required": [
           "hours",
           "daysOff"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "addProviderArea",
+      "method": "POST",
+      "path": "/api/public/work/services",
+      "file": "src/routes/api/public/work.services.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "radiusKm": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "selected": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "group",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "radiusKm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "radiusKm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "services",
+          "areas"
         ],
         "additionalProperties": false
       }
@@ -429,6 +617,39 @@
       }
     },
     {
+      "name": "confirmCompanyEmailCode",
+      "method": "POST",
+      "path": "/api/public/work/company-email/confirm",
+      "file": "src/routes/api/public/work.company-email.confirm.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^\\d{6}$"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "createGuestRequest",
       "method": "POST",
       "path": "/api/public/guest-requests",
@@ -651,6 +872,40 @@
       }
     },
     {
+      "name": "getFavorite",
+      "method": "GET",
+      "path": "/api/public/favorites/$id",
+      "file": "src/routes/api/public/favorites.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getGuestRequest",
       "method": "GET",
       "path": "/api/public/guest-requests/$token",
@@ -716,6 +971,9 @@
               "null"
             ]
           },
+          "canReview": {
+            "type": "boolean"
+          },
           "claimed": {
             "type": "boolean"
           }
@@ -730,6 +988,7 @@
           "location",
           "status",
           "bookingStatus",
+          "canReview",
           "claimed"
         ],
         "additionalProperties": false
@@ -959,6 +1218,42 @@
           },
           "activeJobs": {
             "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dailyRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsappPublic": {
+            "type": "boolean"
+          },
+          "verification": {
+            "type": "string"
           }
         },
         "required": [
@@ -968,7 +1263,150 @@
           "requiresApproval",
           "listed",
           "pendingRequests",
-          "activeJobs"
+          "activeJobs",
+          "name",
+          "providerType",
+          "companyName",
+          "dailyRate",
+          "languages",
+          "whatsapp",
+          "whatsappPublic",
+          "verification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getProviderServices",
+      "method": "GET",
+      "path": "/api/public/work/services",
+      "file": "src/routes/api/public/work.services.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "selected": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "group",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "radiusKm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "radiusKm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "services",
+          "areas"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getReferrals",
+      "method": "GET",
+      "path": "/api/public/referrals",
+      "file": "src/routes/api/public/referrals.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "shareText": {
+            "type": "string"
+          },
+          "raffleEntries": {
+            "type": "number"
+          },
+          "referrals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "joinedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "joinedAt",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "code",
+          "link",
+          "shareText",
+          "raffleEntries",
+          "referrals"
         ],
         "additionalProperties": false
       }
@@ -1248,6 +1686,236 @@
       }
     },
     {
+      "name": "listCalendar",
+      "method": "GET",
+      "path": "/api/public/work/calendar",
+      "file": "src/routes/api/public/work.calendar.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "customerName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "removable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "title",
+                "startsAt",
+                "endsAt",
+                "customerName",
+                "location",
+                "removable"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listConversations",
+      "method": "GET",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "otherName": {
+                  "type": "string"
+                },
+                "lastMessage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "otherName",
+                "lastMessage",
+                "lastAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "conversations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listFavorites",
+      "method": "GET",
+      "path": "/api/public/favorites",
+      "file": "src/routes/api/public/favorites.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "companyName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "providerType": {
+                  "type": "string"
+                },
+                "avatarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "areaName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hourlyRate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "ratingAvg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "ratingCount": {
+                  "type": "number"
+                },
+                "verified": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "companyName",
+                "providerType",
+                "avatarUrl",
+                "areaName",
+                "hourlyRate",
+                "ratingAvg",
+                "ratingCount",
+                "verified"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "providers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listIncomingRequests",
       "method": "GET",
       "path": "/api/public/work/requests",
@@ -1331,6 +1999,72 @@
       }
     },
     {
+      "name": "listMessages",
+      "method": "GET",
+      "path": "/api/public/conversations/$id",
+      "file": "src/routes/api/public/conversations.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "otherName": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "sentAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "mine",
+                "text",
+                "sentAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "otherName",
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listMyRequests",
       "method": "GET",
       "path": "/api/public/requests",
@@ -1397,6 +2131,9 @@
                     "string",
                     "null"
                   ]
+                },
+                "canReview": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -1408,7 +2145,8 @@
                 "endsAt",
                 "location",
                 "status",
-                "bookingStatus"
+                "bookingStatus",
+                "canReview"
               ],
               "additionalProperties": false
             }
@@ -1423,6 +2161,134 @@
         "required": [
           "requests",
           "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listNotifications",
+      "method": "GET",
+      "path": "/api/public/notifications",
+      "file": "src/routes/api/public/notifications.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "notifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "read": {
+                  "type": "boolean"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "body",
+                "read",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unread": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "notifications",
+          "unread"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listProviderDocuments",
+      "method": "GET",
+      "path": "/api/public/work/documents",
+      "file": "src/routes/api/public/work.documents.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "verification": {
+            "type": "string"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "typeLabel": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "statusLabel": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "typeLabel",
+                "status",
+                "statusLabel",
+                "notes",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "verification",
+          "documents"
         ],
         "additionalProperties": false
       }
@@ -1593,6 +2459,69 @@
       }
     },
     {
+      "name": "listProviderReviews",
+      "method": "GET",
+      "path": "/api/public/work/reviews",
+      "file": "src/routes/api/public/work.reviews.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "clientName": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "number"
+                },
+                "comment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reply": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "clientName",
+                "rating",
+                "comment",
+                "reply",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "reviews"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listServices",
       "method": "GET",
       "path": "/api/public/services",
@@ -1631,6 +2560,27 @@
         },
         "required": [
           "services"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "markNotificationsRead",
+      "method": "POST",
+      "path": "/api/public/notifications",
+      "file": "src/routes/api/public/notifications.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "unread": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "unread"
         ],
         "additionalProperties": false
       }
@@ -1698,6 +2648,40 @@
       }
     },
     {
+      "name": "removeCalendarEntry",
+      "method": "DELETE",
+      "path": "/api/public/work/calendar/$id",
+      "file": "src/routes/api/public/work.calendar.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "removeDayOff",
       "method": "DELETE",
       "path": "/api/public/work/days-off/$id",
@@ -1727,6 +2711,129 @@
         },
         "required": [
           "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeFavorite",
+      "method": "DELETE",
+      "path": "/api/public/favorites/$id",
+      "file": "src/routes/api/public/favorites.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeProviderArea",
+      "method": "DELETE",
+      "path": "/api/public/work/areas/$id",
+      "file": "src/routes/api/public/work.areas.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "selected": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "group",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "radiusKm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "radiusKm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "services",
+          "areas"
         ],
         "additionalProperties": false
       }
@@ -1766,6 +2873,82 @@
       }
     },
     {
+      "name": "replyToReview",
+      "method": "POST",
+      "path": "/api/public/work/reviews/$id/reply",
+      "file": "src/routes/api/public/work.reviews.$id.reply.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "reply": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "reply"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "requestCall",
+      "method": "POST",
+      "path": "/api/public/providers/$id/call",
+      "file": "src/routes/api/public/providers.$id.call.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "requested": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requested"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "respondToRequest",
       "method": "POST",
       "path": "/api/public/work/requests/$id/respond",
@@ -1799,6 +2982,108 @@
         },
         "required": [
           "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reviewProvider",
+      "method": "POST",
+      "path": "/api/public/requests/$id/review",
+      "file": "src/routes/api/public/requests.$id.review.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "overall": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "cleanliness": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "professionalism": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "punctuality": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "communication": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "overall",
+          "cleanliness",
+          "professionalism",
+          "punctuality",
+          "communication"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reviewed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reviewed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveFavorite",
+      "method": "PUT",
+      "path": "/api/public/favorites/$id",
+      "file": "src/routes/api/public/favorites.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ],
         "additionalProperties": false
       }
@@ -1930,6 +3215,195 @@
       }
     },
     {
+      "name": "sendCompanyEmailCode",
+      "method": "POST",
+      "path": "/api/public/work/company-email",
+      "file": "src/routes/api/public/work.company-email.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "companyName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "email",
+          "companyName"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sendMessage",
+      "method": "POST",
+      "path": "/api/public/conversations/$id",
+      "file": "src/routes/api/public/conversations.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "mine",
+          "text",
+          "sentAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setProviderServices",
+      "method": "PUT",
+      "path": "/api/public/work/services",
+      "file": "src/routes/api/public/work.services.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "serviceIds": {
+            "maxItems": 80,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        },
+        "required": [
+          "serviceIds"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "selected": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "group",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "radiusKm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "radiusKm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "services",
+          "areas"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "setUpClientAccount",
       "method": "POST",
       "path": "/api/public/account",
@@ -1946,6 +3420,17 @@
           },
           "hasEmail": {
             "type": "boolean"
+          },
+          "accountType": {
+            "type": "string",
+            "enum": [
+              "client",
+              "worker"
+            ]
+          },
+          "referralCode": {
+            "type": "string",
+            "maxLength": 40
           }
         },
         "required": [
@@ -1963,6 +3448,42 @@
         },
         "required": [
           "accountType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "startConversation",
+      "method": "POST",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "providerId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "providerId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
         ],
         "additionalProperties": false
       }
@@ -2018,6 +3539,52 @@
       }
     },
     {
+      "name": "updateAccount",
+      "method": "PATCH",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 30
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "phone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "updateProviderProfile",
       "method": "PATCH",
       "path": "/api/public/work/profile",
@@ -2050,6 +3617,39 @@
           },
           "requiresApproval": {
             "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "dailyRate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "languages": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "whatsapp": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "whatsappPublic": {
+            "type": "boolean"
           }
         }
       },
@@ -2080,6 +3680,42 @@
           },
           "activeJobs": {
             "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dailyRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsappPublic": {
+            "type": "boolean"
+          },
+          "verification": {
+            "type": "string"
           }
         },
         "required": [
@@ -2089,7 +3725,102 @@
           "requiresApproval",
           "listed",
           "pendingRequests",
-          "activeJobs"
+          "activeJobs",
+          "name",
+          "providerType",
+          "companyName",
+          "dailyRate",
+          "languages",
+          "whatsapp",
+          "whatsappPublic",
+          "verification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "uploadProviderDocument",
+      "method": "POST",
+      "path": "/api/public/work/documents",
+      "file": "src/routes/api/public/work.documents.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "id",
+              "police_clearance",
+              "certificate",
+              "license",
+              "resume"
+            ]
+          },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "mimeType": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "data": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 5700000
+          }
+        },
+        "required": [
+          "type",
+          "fileName",
+          "mimeType",
+          "data"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typeLabel": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusLabel": {
+            "type": "string"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "typeLabel",
+          "status",
+          "statusLabel",
+          "notes",
+          "createdAt"
         ],
         "additionalProperties": false
       }
@@ -2101,14 +3832,18 @@
     "src/lib/ai-search.server.ts": "sha256:408f360ae1ed82930b61df670ee386d516e9222b7a3bf436e93026bbd4ea5c39",
     "src/lib/ai-search.ts": "sha256:4d2544f488b23e8358b828a9d2bddeaa580187fd8f3ff238790e27cd7f995442",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
-    "src/lib/api-provider-work.server.ts": "sha256:b55de36333bc1088495b2cd0f4a9de7b85c153c99ca67f4ee6e131cbee46b277",
+    "src/lib/api-provider-services.server.ts": "sha256:176ebf8b4008a85357bac3542a365f001de1ec203b3e534309c91763307ea74c",
+    "src/lib/api-provider-work.server.ts": "sha256:820ee89747194862bc6272acbe510dc99da3a740be723cfa2708873527f5c80a",
     "src/lib/api-requests.server.ts": "sha256:3035012031698d22d600bd151ff94dbf6b740f7127bcc9685dcc6b78dfd5ece2",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/assistant.ts": "sha256:c2d6ea9149c1a7dc309fd1749b0717b7024dc4b5b3b212da170027645d1e4356",
-    "src/lib/api-schemas/provider-work.ts": "sha256:0cea4668bd5588394aae7fb26e10ed6463eb73c189908971855c32fcd8405048",
+    "src/lib/api-schemas/provider-work.ts": "sha256:ec04350e4c488bdaa1c3b7da4649d66a5ab0584c50768c94a80e755bf49ec93c",
     "src/lib/api-schemas/provider.ts": "sha256:a186d3625563f37865f93da4f5042e61133cf3c56c8044e8a12b6a412b246364",
-    "src/lib/api-schemas/request.ts": "sha256:c3497a966438addb83c2675898ff304d92b1e0f3a6e84956039399a7226ce433",
+    "src/lib/api-schemas/request.ts": "sha256:7d3108759b7c04d02e4a97a984e20cc1d92a679788e60974c8e61f2651ab6087",
+    "src/lib/api-schemas/social.ts": "sha256:e91db2646696fb817a3dda78f1440b69f5426ca9f30bc0fa9977fca51dc2ad24",
     "src/lib/client-trust.ts": "sha256:8977b8e66ff4736dcee181a7d01791dd26d2c367b07d0302c11f81be4d9c7de2",
+    "src/lib/company-email.server.ts": "sha256:e32d0b17b0492128701c985ebfc8045d4047f616d9abd6d4e385c2cfa7769230",
+    "src/lib/document-upload.ts": "sha256:c1785f0de07d4cfea1afe87298b9763501b901b63738f2a21f255c8894b34642",
     "src/lib/provider-work.ts": "sha256:c25dfa8783f99ef7f8facace10f201c5558e55ca31e847ccddc6f36ecc7eeb79",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/tutorial-audio.server.ts": "sha256:18304ba37c5b2885fe50211f5c2caca3b0016a8d93126e024b24ad9e4df5ea00",
@@ -2116,30 +3851,47 @@
     "src/lib/uae-areas.ts": "sha256:32f0ab03c975a37fec17aca598be2139112112903179878fecaf38b8e0cf7fa0",
     "src/lib/voice-input.ts": "sha256:29cd0bc87414b1b5c48b297fd2ea74ce983b46546a97fc4bb9d8dd1eae8a6188",
     "src/lib/whatsapp-contact.ts": "sha256:0258bd51854e9d6e430123bea3fa6664e0e0b3dd959686f417970aaead943f5e",
-    "src/routes/api/public/account.ts": "sha256:f38a68847eef7af7ffd50caf235aadf89195179cdda2e1fd5bcd7d848a954e2e",
+    "src/routes/api/public/account.ts": "sha256:3f68f263316cc436444025462995080b151cee469eb2c7e57491b14c2fcf21fc",
     "src/routes/api/public/areas.ts": "sha256:560edf70cf2963714a163372630de5640b2094e3806b59296c358845cde86e83",
     "src/routes/api/public/assistant.ts": "sha256:47f325cb3608139956f7525966b6a2eaf4d56cfee18d4609d1fbb477b250f759",
     "src/routes/api/public/assistant.voice.ts": "sha256:2fea0e1a3cdf9ff9230310cc71fee38fa09f2ae6ad29f278b74a232e809a4e81",
-    "src/routes/api/public/guest-requests.$token.ts": "sha256:df0b837c52a96e92dd549e003e1d75bbb9ff4f2f0dcc4a901884d3b7c36b0078",
+    "src/routes/api/public/conversations.$id.ts": "sha256:67aed99964633003eaa17482887ab359b509080f73da7e9a5e39dac682ad9f38",
+    "src/routes/api/public/conversations.ts": "sha256:dd79326fcdff4cc424126b2ddb4950acecb37c5d2ad1906624507dac9442dfbb",
+    "src/routes/api/public/favorites.$id.ts": "sha256:36360f06b3350a192676c8977d51d4e2d4cd2163b0e282d4d0e21e6f3953cd2d",
+    "src/routes/api/public/favorites.ts": "sha256:c44729736bc56e2c30c35803abd66fde5371140d1dc945593c337caa54373aff",
+    "src/routes/api/public/guest-requests.$token.ts": "sha256:48c95ffba81edee9141d2fd2632e94c70471015425d054324d01053bc5a90ce1",
     "src/routes/api/public/guest-requests.claim.ts": "sha256:8d0bd76689ad00b51ef7db00593513529061614a0d1cca16b552a7f2e9b8d5d2",
     "src/routes/api/public/guest-requests.ts": "sha256:0a8e61fe926eb6d4f0a0437cb7080f63d2616566d3a6c0ce726e5323da04d4d4",
+    "src/routes/api/public/notifications.ts": "sha256:70d5913117119066342c9252ebb2ea462f62da362c3155d8458b70afa0d568a4",
+    "src/routes/api/public/providers.$id.call.ts": "sha256:06611a8a95600dd0cd8c213d07ffdd55ea382146c82a3936bccd636c35330e01",
     "src/routes/api/public/providers.$id.ts": "sha256:1e5355f50709bf091603e3cd9d6ef59bb74345938f246aff81020dc2b4af34e9",
     "src/routes/api/public/providers.ts": "sha256:faf55a3110b9cc78acfaf33c6d2a8bad4c75bc67b05a1e77648fa8a00af98ff3",
+    "src/routes/api/public/referrals.ts": "sha256:68f915a820effa0a8b1b5224f02297fa599422b6a37c93be64cef1c1f0db0b7a",
     "src/routes/api/public/requests.$id.cancel.ts": "sha256:7fedcfa473d106230cd59f15b79eefe44ea5d344882d31f546184c464e1c7cb6",
-    "src/routes/api/public/requests.ts": "sha256:0a2e98dd654e339873f5aa44b0cca85bf7d4c65f09c5f3e28cf3e85eb2c5af8e",
+    "src/routes/api/public/requests.$id.review.ts": "sha256:f2b6c343be4652fbb2c192d3e90466624f9d107a8001be62461e87764031e522",
+    "src/routes/api/public/requests.ts": "sha256:ef5b2805d88950315080ef8fe8446452c641a2778a98e202c1cb93e3b34632ef",
     "src/routes/api/public/services.ts": "sha256:78943b6cb242d09ecf66e5b1ec3ccef93cd036c5cf11b384ac134e0058e1868f",
     "src/routes/api/public/tutorial.audio.ts": "sha256:b17f5521c0867af7a27902913e9f3297db6923d4f593e2dd94b012f27bd610e8",
     "src/routes/api/public/tutorial.ts": "sha256:4029716e1b855d3b8a86444a8b8e85d180dc7ffb787485ed867b2f2da2959fbb",
     "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e",
+    "src/routes/api/public/work.areas.$id.ts": "sha256:dee22b66b0898af301a771823f6f8a51a4e0c0c4197aab7b00aea5cc7b070e97",
+    "src/routes/api/public/work.calendar.$id.ts": "sha256:2dfc08d831afe6503af0e998bcac5a71f2fb40f5ac06c5ae312730385e9044f1",
+    "src/routes/api/public/work.calendar.ts": "sha256:e532a198ddfb787b5b7adbd1e4b6b9ac63750e4530da393ef8b22a63426ba2d8",
+    "src/routes/api/public/work.company-email.confirm.ts": "sha256:793406b0810acfb395e54c7112ec7adac367dc4873f2f4876b7d54b34c55d39a",
+    "src/routes/api/public/work.company-email.ts": "sha256:9f5d5cf4257a70b039775f29c39ec1605047c4d5d5e05c15e1f4d8c366ad4575",
     "src/routes/api/public/work.days-off.$id.ts": "sha256:fe3c75a0fe8819ed8fd71de035c6c5492bcbf60355214423e3933e564b8bf4ff",
     "src/routes/api/public/work.days-off.ts": "sha256:d64b4ce65709ffba8a5dcdfb2f6ed7606dd7c764a83f97f03a274b9447982ecd",
+    "src/routes/api/public/work.documents.ts": "sha256:f7228be477a04062313b91adc5c9d04a93bb58bd90a5c0411282fe48c886acf6",
     "src/routes/api/public/work.hours.$id.ts": "sha256:8a8a950f1bcafe70b80df12b367106e6aec3e50f966f61cc8dd74de2e20a98d4",
     "src/routes/api/public/work.hours.ts": "sha256:5b7930ac524de2f6743e7ae37c29d8b89f8584807661a6a1371cb2a446fcce2a",
     "src/routes/api/public/work.jobs.$id.advance.ts": "sha256:60541b4eb5787661391f6f3eaeb88576b14395f0c3497b0c8e88792eb03bdafb",
     "src/routes/api/public/work.jobs.$id.rate.ts": "sha256:1dbeeac53f5b8422d6f546626e6c123e83b88dd184078ff892f8248d58146601",
     "src/routes/api/public/work.jobs.ts": "sha256:4ed72b51963d857fe79189b340b0b7d1d79de4f1edaa32713fb8a6f2754e4a2e",
-    "src/routes/api/public/work.profile.ts": "sha256:2a038b1710299ad29d29924399465919374af226c1deb4c065f0bf0f4d609797",
+    "src/routes/api/public/work.profile.ts": "sha256:2f4d11d000cd545270ee9f07ff81fd4f69171330d69541dfd49962eacc734718",
     "src/routes/api/public/work.requests.$id.respond.ts": "sha256:4ed52356f1b08cd7000278045743248e6fb416ab1a084b586d245520671f5e3c",
-    "src/routes/api/public/work.requests.ts": "sha256:143d494fb1d505cab9c27503906f9aec59ceed3289cce33d6decbb97888a02a5"
+    "src/routes/api/public/work.requests.ts": "sha256:143d494fb1d505cab9c27503906f9aec59ceed3289cce33d6decbb97888a02a5",
+    "src/routes/api/public/work.reviews.$id.reply.ts": "sha256:337ccc92bc1ef6c15cc52a0ced52bbf7ae996b1c3ede643bfd261c5271c333ae",
+    "src/routes/api/public/work.reviews.ts": "sha256:3431e1d5a6fe17f98ab437919468ac535c638e5c459c11d65c9bbf33b0ed0219",
+    "src/routes/api/public/work.services.ts": "sha256:806630a6fd119bd9da086dd6fca3f0b14942ab1df1291b8c7a3cd62cee4e7a5b"
   }
 }

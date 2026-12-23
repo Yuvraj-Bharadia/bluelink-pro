@@ -13,6 +13,8 @@ export const RequestSummary = z.object({
   status: z.string(),
   // The booking's own progress once the request is accepted.
   bookingStatus: z.string().nullable(),
+  // True when the job is finished and this client has not reviewed the service provider yet.
+  canReview: z.boolean(),
 });
 
 export const RequestTimes = {

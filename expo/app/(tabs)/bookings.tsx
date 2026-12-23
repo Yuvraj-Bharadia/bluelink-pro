@@ -192,6 +192,15 @@ export default function BookingsScreen() {
             <Text className="text-[15px] text-muted-foreground">
               {[item.serviceLabel, item.location].filter(Boolean).join(" · ") || "Service to be agreed"}
             </Text>
+            {"canReview" in item && item.canReview ? (
+              <Button
+                variant="tinted"
+                className="mt-stack self-start"
+                onPress={() => router.push({ pathname: "/review/[id]", params: { id: item.id, name: item.providerName } })}
+              >
+                Leave a review
+              </Button>
+            ) : null}
             {item.status === "pending" ? (
               <Pressable
                 accessibilityRole="button"

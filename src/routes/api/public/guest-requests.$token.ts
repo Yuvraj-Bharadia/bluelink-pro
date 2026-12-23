@@ -29,6 +29,8 @@ export const Route = createFileRoute("/api/public/guest-requests/$token")({
             location: row.location_text ?? null,
             status: row.status,
             bookingStatus: row.booking_status ?? null,
+            // Guests have no account to review from.
+            canReview: false,
             claimed: Boolean(row.claimed),
           };
         },

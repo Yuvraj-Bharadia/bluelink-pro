@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api/public/requests")({
           if (error) throw error;
           const providerIds = [...new Set(data.map((r) => r.worker_id))];
           const bookingIds = data.map((r) => r.booking_id).filter((id): id is string => Boolean(id));
-          const [names, companies, bookings] = await Promise.all([
+          const [names, companies, bookings, reviewed] = await Promise.all([
             providerIds.length
               ? supabase.from("display_profiles").select("id, full_name").in("id", providerIds)
               : Promise.resolve({ data: [] as { id: string | null; full_name: string | null }[] }),
@@ -38,7 +38,11 @@ export const Route = createFileRoute("/api/public/requests")({
             bookingIds.length
               ? supabase.from("bookings").select("id, status").in("id", bookingIds)
               : Promise.resolve({ data: [] as { id: string; status: string }[] }),
+            bookingIds.length
+              ? supabase.from("reviews").select("booking_id").eq("client_id", userId).in("booking_id", bookingIds)
+              : Promise.resolve({ data: [] as { booking_id: string }[] }),
           ]);
+          const reviewedIds = new Set((reviewed.data ?? []).map((r) => r.booking_id));
           const nameOf = new Map((names.data ?? []).map((p) => [p.id, p.full_name]));
           const companyOf = new Map((companies.data ?? []).map((w) => [w.user_id, w.company_name]));
           const bookingOf = new Map((bookings.data ?? []).map((b) => [b.id, b.status as string]));
@@ -53,6 +57,7 @@ export const Route = createFileRoute("/api/public/requests")({
               location: r.location_text ?? null,
               status: r.status,
               bookingStatus: r.booking_id ? (bookingOf.get(r.booking_id) ?? null) : null,
+              canReview: Boolean(r.booking_id && bookingOf.get(r.booking_id) === "completed" && !reviewedIds.has(r.booking_id)),
             })),
             nextOffset: data.length < PAGE_SIZE ? null : offset + data.length,
           };

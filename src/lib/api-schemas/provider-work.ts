@@ -52,6 +52,16 @@ export const ProviderProfile = z.object({
   listed: z.boolean(),
   pendingRequests: z.number(),
   activeJobs: z.number(),
+  name: z.string(),
+  // company or freelancer; company only after the business email is confirmed.
+  providerType: z.string(),
+  companyName: z.string().nullable(),
+  dailyRate: z.number().nullable(),
+  languages: z.array(z.string()),
+  whatsapp: z.string().nullable(),
+  whatsappPublic: z.boolean(),
+  // unverified, pending, verified or rejected; newer values may appear.
+  verification: z.string(),
 });
 
 export const WorkingHours = z.object({

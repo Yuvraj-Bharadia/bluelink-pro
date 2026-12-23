@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiDelete, apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
+import { apiDelete, apiError, apiGet, apiHandlers, apiPatch, apiPost } from "@/lib/api-route";
 import { readWhatsApp } from "@/lib/api-requests.server";
 
 const Account = z.object({
@@ -35,18 +35,49 @@ export const Route = createFileRoute("/api/public/account")({
           };
         },
       }),
-      // Finishes a sign-up made in the phone app: a client account with its phone number.
+      apiPatch({
+        name: "updateAccount",
+        input: z.object({ name: z.string().trim().min(2).max(80).optional(), phone: z.string().trim().min(6).max(30).optional() }),
+        output: z.object({ name: z.string().nullable(), phone: z.string().nullable() }),
+        handler: async ({ input, supabase, userId }) => {
+          const changes: { full_name?: string; phone?: string } = {};
+          if (input.name !== undefined) changes.full_name = input.name;
+          if (input.phone !== undefined) changes.phone = readWhatsApp(input.phone);
+          if (Object.keys(changes).length) {
+            const { error } = await supabase.from("profiles").update(changes).eq("id", userId);
+            if (error) throw error;
+          }
+          const { data } = await supabase.from("profiles").select("full_name, phone").eq("id", userId).maybeSingle();
+          return { name: data?.full_name ?? null, phone: data?.phone ?? null };
+        },
+      }),
+      // Finishes a sign-up made in the phone app: a client or service provider account with its phone number.
       apiPost({
         name: "setUpClientAccount",
-        input: z.object({ phone: z.string().trim().min(6).max(30), hasEmail: z.boolean() }),
+        input: z.object({
+          phone: z.string().trim().min(6).max(30),
+          hasEmail: z.boolean(),
+          // Left out by older app versions, which only create client accounts.
+          accountType: z.enum(["client", "worker"]).optional(),
+          referralCode: z.string().trim().max(40).optional(),
+        }),
         output: z.object({ accountType: z.string() }),
         handler: async ({ input, supabase, userId }) => {
           const phone = readWhatsApp(input.phone);
           const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
           const existing = (roles ?? []).map((r) => r.role as string);
           if (!existing.includes("client") && !existing.includes("worker")) {
-            const { error } = await supabase.rpc("select_account_type", { _role: "client" });
+            const role = input.accountType ?? "client";
+            const { error } = await supabase.rpc("select_account_type", {
+              _role: role,
+              ...(input.referralCode ? { _referral_code: input.referralCode.toUpperCase() } : {}),
+            });
             if (error) throw error;
+            if (role === "worker") {
+              // Everyone starts as an independent provider; company status only comes from the business email code.
+              await supabase.from("workers").update({ provider_type: "freelancer", company_name: null }).eq("user_id", userId);
+              existing.push("worker");
+            }
           }
           const { error } = await supabase
             .from("profiles")
