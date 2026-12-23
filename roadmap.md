@@ -64,3 +64,7 @@
 - [x] Design change away from the "Bootstrap" look (brief point 3): new fonts, colours and layouts on every website page (`redesign` branch)
 - [x] Demo mode on preview addresses: 150 provider and 150 client accounts, kept out of the real database
 - [ ] New look in the phone app (`expo/`), which still uses the earlier design
+
+# Phone app catch-up
+- [x] Service providers rate clients from the phone app's Jobs screen
+- [ ] Still website-only for providers: choosing services and areas, reviews, calendar, messages, verification documents, referrals, provider sign-up — waiting on the user's go-ahead

@@ -359,6 +359,7 @@ export interface ListProviderJobsOutput {
     statusLabel: string;
     nextAction: string | null;
     chatUrl: string | null;
+    canRateClient: boolean;
   }[];
   finished: {
     id: string;
@@ -371,6 +372,7 @@ export interface ListProviderJobsOutput {
     statusLabel: string;
     nextAction: string | null;
     chatUrl: string | null;
+    canRateClient: boolean;
   }[];
 }
 export function listProviderJobs(): Promise<ListProviderJobsOutput> {
@@ -386,6 +388,22 @@ export interface ListServicesOutput {
 }
 export function listServices(): Promise<ListServicesOutput> {
   return api.get<ListServicesOutput>(`/api/public/services`);
+}
+
+export interface RateJobClientInput {
+  id: string;
+  overall: number;
+  punctuality: number;
+  instructions: number;
+  respect: number;
+  comment?: string;
+}
+export interface RateJobClientOutput {
+  saved: boolean;
+}
+export function rateJobClient(input: RateJobClientInput): Promise<RateJobClientOutput> {
+  const { id, ...rest } = input;
+  return api.post<RateJobClientOutput>(`/api/public/work/jobs/${encodeURIComponent(String(id))}/rate`, rest);
 }
 
 export interface RemoveDayOffInput {

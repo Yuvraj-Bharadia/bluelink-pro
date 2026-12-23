@@ -30,6 +30,18 @@ export const ProviderJob = z.object({
   // The button that moves the job one step on, or null when there is no next step.
   nextAction: z.string().nullable(),
   chatUrl: z.string().nullable(),
+  // True when the job is done and the service provider has not rated this client yet. Guests cannot be rated.
+  canRateClient: z.boolean(),
+});
+
+const stars = z.int().min(1).max(5);
+export const ClientRating = z.object({
+  id: z.uuid(),
+  overall: stars,
+  punctuality: stars,
+  instructions: stars,
+  respect: stars,
+  comment: z.string().trim().max(1000).optional(),
 });
 
 export const ProviderProfile = z.object({

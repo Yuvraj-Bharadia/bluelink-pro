@@ -5,7 +5,7 @@ import { chatLink, clientNames, requireProvider } from "@/lib/api-provider-work.
 import { apiGet, apiHandlers } from "@/lib/api-route";
 import { ProviderJob } from "@/lib/api-schemas/provider-work";
 import { iso } from "@/lib/api-schemas/request";
-import { jobStatusLabel, nextJobAction } from "@/lib/provider-work";
+import { canRateClient, jobStatusLabel, nextJobAction } from "@/lib/provider-work";
 
 const FIELDS = "id, client_id, status, scheduled_start, scheduled_end";
 
@@ -41,7 +41,8 @@ export const Route = createFileRoute("/api/public/work/jobs")({
           if (done.error) throw done.error;
           const rows = [...open.data, ...done.data];
           const bookingIds = rows.map((b) => b.id);
-          const [names, requests] = await Promise.all([
+          const doneIds = done.data.map((b) => b.id);
+          const [names, requests, rated] = await Promise.all([
             clientNames(
               supabase,
               rows.map((b) => b.client_id),
@@ -52,7 +53,11 @@ export const Route = createFileRoute("/api/public/work/jobs")({
                   .select("booking_id, client_whatsapp_number, location_text, service_label, guest_name")
                   .in("booking_id", bookingIds)
               : Promise.resolve({ data: [] }),
+            doneIds.length
+              ? supabase.from("client_reviews").select("booking_id").eq("worker_id", userId).in("booking_id", doneIds)
+              : Promise.resolve({ data: [] }),
           ]);
+          const ratedIds = new Set((rated.data ?? []).map((r) => r.booking_id));
           const requestOf = new Map((requests.data ?? []).map((r) => [r.booking_id, r]));
           const toJob = (b: (typeof rows)[number]) => {
             const request = requestOf.get(b.id);
@@ -72,6 +77,7 @@ export const Route = createFileRoute("/api/public/work/jobs")({
                 status === "completed"
                   ? null
                   : chatLink(request?.client_whatsapp_number ?? null, name, request?.service_label ?? null, b.scheduled_start),
+              canRateClient: canRateClient(status, b.client_id, ratedIds.has(b.id)),
             };
           };
           return { upcoming: open.data.map(toJob), finished: done.data.map(toJob) };

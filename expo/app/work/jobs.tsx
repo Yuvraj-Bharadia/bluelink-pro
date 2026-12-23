@@ -124,6 +124,15 @@ export default function JobsScreen() {
               {[item.serviceLabel, item.location].filter(Boolean).join(" · ") || "Service to be agreed"}
             </Text>
             {item.chatUrl ? <ChatButton url={item.chatUrl} /> : null}
+            {item.canRateClient ? (
+              <Button
+                variant="tinted"
+                className="mt-inline self-start min-w-[160px]"
+                onPress={() => router.push({ pathname: "/work/rate/[id]", params: { id: item.id, name: item.clientName } })}
+              >
+                Rate client
+              </Button>
+            ) : null}
             {item.nextAction ? (
               <Button className="mt-inline self-start min-w-[160px]" disabled={busy === item.id} onPress={() => void advance(item)}>
                 {busy === item.id ? "Saving…" : item.nextAction}

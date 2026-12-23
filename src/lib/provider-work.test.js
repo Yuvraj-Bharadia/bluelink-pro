@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { jobStatusLabel, nextJobAction, nextJobStatus, validHours } from "./provider-work.ts";
+import { canRateClient, jobStatusLabel, nextJobAction, nextJobStatus, validHours } from "./provider-work.ts";
 
 describe("job progress", () => {
   test("moves one step at a time and stops when done", () => {
@@ -24,5 +24,14 @@ describe("working hours", () => {
     expect(validHours("09:00", "09:00")).toBe(false);
     expect(validHours("9:00", "17:00")).toBe(false);
     expect(validHours("25:00", "26:00")).toBe(false);
+  });
+});
+
+describe("rating a client", () => {
+  test("only after a finished job, once, for clients with an account", () => {
+    expect(canRateClient("completed", "client-1", false)).toBe(true);
+    expect(canRateClient("in_progress", "client-1", false)).toBe(false);
+    expect(canRateClient("completed", null, false)).toBe(false);
+    expect(canRateClient("completed", "client-1", true)).toBe(false);
   });
 });

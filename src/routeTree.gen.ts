@@ -79,6 +79,7 @@ import { Route as ApiPublicRequestsIdCancelRouteImport } from './routes/api/publ
 import { Route as ApiPublicWorkDaysOffIdRouteImport } from './routes/api/public/work.days-off.$id'
 import { Route as ApiPublicWorkHoursIdRouteImport } from './routes/api/public/work.hours.$id'
 import { Route as ApiPublicWorkJobsIdAdvanceRouteImport } from './routes/api/public/work.jobs.$id.advance'
+import { Route as ApiPublicWorkJobsIdRateRouteImport } from './routes/api/public/work.jobs.$id.rate'
 import { Route as ApiPublicWorkRequestsIdRespondRouteImport } from './routes/api/public/work.requests.$id.respond'
 
 const IndexRoute = IndexRouteImport.update({
@@ -461,6 +462,11 @@ const ApiPublicWorkJobsIdAdvanceRoute =
     path: '/$id/advance',
     getParentRoute: () => ApiPublicWorkJobsRoute,
   } as any)
+const ApiPublicWorkJobsIdRateRoute = ApiPublicWorkJobsIdRateRouteImport.update({
+  id: '/$id/rate',
+  path: '/$id/rate',
+  getParentRoute: () => ApiPublicWorkJobsRoute,
+} as any)
 const ApiPublicWorkRequestsIdRespondRoute =
   ApiPublicWorkRequestsIdRespondRouteImport.update({
     id: '/$id/respond',
@@ -538,6 +544,7 @@ export interface FileRoutesByFullPath {
   '/api/public/work/days-off/$id': typeof ApiPublicWorkDaysOffIdRoute
   '/api/public/work/hours/$id': typeof ApiPublicWorkHoursIdRoute
   '/api/public/work/jobs/$id/advance': typeof ApiPublicWorkJobsIdAdvanceRoute
+  '/api/public/work/jobs/$id/rate': typeof ApiPublicWorkJobsIdRateRoute
   '/api/public/work/requests/$id/respond': typeof ApiPublicWorkRequestsIdRespondRoute
 }
 export interface FileRoutesByTo {
@@ -608,6 +615,7 @@ export interface FileRoutesByTo {
   '/api/public/work/days-off/$id': typeof ApiPublicWorkDaysOffIdRoute
   '/api/public/work/hours/$id': typeof ApiPublicWorkHoursIdRoute
   '/api/public/work/jobs/$id/advance': typeof ApiPublicWorkJobsIdAdvanceRoute
+  '/api/public/work/jobs/$id/rate': typeof ApiPublicWorkJobsIdRateRoute
   '/api/public/work/requests/$id/respond': typeof ApiPublicWorkRequestsIdRespondRoute
 }
 export interface FileRoutesById {
@@ -682,6 +690,7 @@ export interface FileRoutesById {
   '/api/public/work/days-off/$id': typeof ApiPublicWorkDaysOffIdRoute
   '/api/public/work/hours/$id': typeof ApiPublicWorkHoursIdRoute
   '/api/public/work/jobs/$id/advance': typeof ApiPublicWorkJobsIdAdvanceRoute
+  '/api/public/work/jobs/$id/rate': typeof ApiPublicWorkJobsIdRateRoute
   '/api/public/work/requests/$id/respond': typeof ApiPublicWorkRequestsIdRespondRoute
 }
 export interface FileRouteTypes {
@@ -756,6 +765,7 @@ export interface FileRouteTypes {
     | '/api/public/work/days-off/$id'
     | '/api/public/work/hours/$id'
     | '/api/public/work/jobs/$id/advance'
+    | '/api/public/work/jobs/$id/rate'
     | '/api/public/work/requests/$id/respond'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -826,6 +836,7 @@ export interface FileRouteTypes {
     | '/api/public/work/days-off/$id'
     | '/api/public/work/hours/$id'
     | '/api/public/work/jobs/$id/advance'
+    | '/api/public/work/jobs/$id/rate'
     | '/api/public/work/requests/$id/respond'
   id:
     | '__root__'
@@ -899,6 +910,7 @@ export interface FileRouteTypes {
     | '/api/public/work/days-off/$id'
     | '/api/public/work/hours/$id'
     | '/api/public/work/jobs/$id/advance'
+    | '/api/public/work/jobs/$id/rate'
     | '/api/public/work/requests/$id/respond'
   fileRoutesById: FileRoutesById
 }
@@ -1428,6 +1440,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWorkJobsIdAdvanceRouteImport
       parentRoute: typeof ApiPublicWorkJobsRoute
     }
+    '/api/public/work/jobs/$id/rate': {
+      id: '/api/public/work/jobs/$id/rate'
+      path: '/$id/rate'
+      fullPath: '/api/public/work/jobs/$id/rate'
+      preLoaderRoute: typeof ApiPublicWorkJobsIdRateRouteImport
+      parentRoute: typeof ApiPublicWorkJobsRoute
+    }
     '/api/public/work/requests/$id/respond': {
       id: '/api/public/work/requests/$id/respond'
       path: '/$id/respond'
@@ -1634,10 +1653,12 @@ const ApiPublicWorkHoursRouteWithChildren =
 
 interface ApiPublicWorkJobsRouteChildren {
   ApiPublicWorkJobsIdAdvanceRoute: typeof ApiPublicWorkJobsIdAdvanceRoute
+  ApiPublicWorkJobsIdRateRoute: typeof ApiPublicWorkJobsIdRateRoute
 }
 
 const ApiPublicWorkJobsRouteChildren: ApiPublicWorkJobsRouteChildren = {
   ApiPublicWorkJobsIdAdvanceRoute: ApiPublicWorkJobsIdAdvanceRoute,
+  ApiPublicWorkJobsIdRateRoute: ApiPublicWorkJobsIdRateRoute,
 }
 
 const ApiPublicWorkJobsRouteWithChildren =

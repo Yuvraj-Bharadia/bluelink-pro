@@ -33,3 +33,8 @@ export function validHours(start: string, end: string): boolean {
   const ok = /^([01]\d|2[0-3]):[0-5]\d$/;
   return ok.test(start) && ok.test(end) && end > start;
 }
+
+/** A client can be rated once, after the job is done, and only when they booked with an account. */
+export function canRateClient(status: string, clientId: string | null, alreadyRated: boolean): boolean {
+  return status === "completed" && clientId !== null && !alreadyRated;
+}
