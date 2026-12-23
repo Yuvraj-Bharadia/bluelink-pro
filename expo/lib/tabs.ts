@@ -10,4 +10,4 @@ export const tabs: { name: string; title: string; sf: { default: SFSymbol; selec
 ];
 
 export const accent = palette.light.primary;
-export const accentTint = "#dbe7ff";
+export const accentTint = palette.light.sky;

@@ -29,7 +29,7 @@ function SkeletonRows() {
     <View accessibilityLabel="Loading service providers">
       {[0, 1, 2, 3, 4].map((i) => (
         <View key={i} className="min-h-[88px] flex-row items-center gap-item px-margin py-item">
-          <View className="h-[64px] w-[64px] rounded-full bg-muted" />
+          <View className="h-[76px] w-[76px] rounded-[24px] bg-muted" />
           <View className="flex-1 gap-stack">
             <View className="h-[16px] w-3/5 rounded-full bg-muted" />
             <View className="h-[12px] w-2/5 rounded-full bg-muted" />
@@ -180,7 +180,7 @@ export default function ExploreScreen() {
 
   const header = (
     <View className="pb-stack">
-      <View className="gap-item px-margin pb-inset">
+      <View className="gap-item bg-sky px-margin pb-group" style={{ paddingTop: padding.paddingTop }}>
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center gap-stack">
             <Image source={require("../../assets/icon.png")} style={{ width: 32, height: 32, borderRadius: 8 }} accessible={false} />
@@ -192,7 +192,7 @@ export default function ExploreScreen() {
               accessibilityLabel="Tutorial"
               disabled={tutorial.starting}
               onPress={tutorial.start}
-              className="min-h-[44px] flex-row items-center gap-inline rounded-full bg-secondary px-item active:opacity-60"
+              className="min-h-[44px] flex-row items-center gap-inline rounded-full bg-background px-item active:opacity-60"
             >
               <SymbolView {...symbolProps("questionmark.circle")} size={18} tintColor={c.foreground} />
               <Text className="text-[15px] font-semibold text-foreground">Tutorial</Text>
@@ -204,7 +204,7 @@ export default function ExploreScreen() {
         </Text>
         <AssistantBox value={text} onChangeText={setText} onAsk={(need) => void ask(need)} onClear={clearFilters} thinking={thinking} />
         {understood ? (
-          <Text accessibilityLiveRegion="polite" className="text-[15px] leading-[21px] text-muted-foreground">
+          <Text accessibilityLiveRegion="polite" className="text-[15px] leading-[21px] text-foreground">
             {understood.heardIn ? `Heard in ${understood.heardIn}. ` : ""}
             {understood.summary}
             {widened && understood.areaName ? ` No one covers ${understood.areaName} yet, so here is everyone who offers it.` : ""}
@@ -217,7 +217,7 @@ export default function ExploreScreen() {
             horizontal
             showsHorizontalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ paddingHorizontal: 12, gap: 4 }}
+            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, gap: 8 }}
           >
             {services.map((service) => {
               const selected = service.id === filters.serviceId;
@@ -229,21 +229,16 @@ export default function ExploreScreen() {
                   accessibilityState={{ selected }}
                   accessibilityLabel={service.name}
                   onPress={() => chooseService(selected ? null : service.id)}
-                  className="min-h-[72px] min-w-[76px] items-center justify-end gap-inline px-stack pt-stack active:opacity-60"
+                  className={`min-h-[48px] flex-row items-center gap-stack rounded-control px-inset active:opacity-70 ${selected ? "bg-primary" : "bg-card"}`}
                 >
                   <SymbolView
                     {...symbolProps(icon.sf, { android: icon.android })}
-                    size={26}
-                    tintColor={selected ? c.primary : c.mutedForeground}
+                    size={20}
+                    tintColor={selected ? c.primaryForeground : c.foreground}
                   />
-                  <Text
-                    className={
-                      selected ? "text-[13px] font-semibold text-primary" : "text-[13px] font-medium text-muted-foreground"
-                    }
-                  >
+                  <Text className={selected ? "text-[15px] font-semibold text-primary-foreground" : "text-[15px] font-medium text-foreground"}>
                     {service.name}
                   </Text>
-                  <View className={selected ? "h-[3px] w-full rounded-full bg-primary" : "h-[3px] w-full"} />
                 </Pressable>
               );
             })}
@@ -251,7 +246,7 @@ export default function ExploreScreen() {
         </TourTarget>
       ) : null}
       {status === "ready" && !thinking && providers.length ? (
-        <Text accessibilityRole="header" className="px-margin pt-inset text-[22px] font-bold tracking-tight text-foreground">
+        <Text accessibilityRole="header" className="px-margin pb-stack pt-group text-[28px] font-bold leading-[34px] tracking-tight text-foreground">
           {filtered ? "Who can help" : "Service providers"}
         </Text>
       ) : null}
@@ -281,9 +276,9 @@ export default function ExploreScreen() {
         <Pressable
           accessibilityRole="button"
           onPress={clearFilters}
-          className="mt-item min-h-[44px] min-w-[140px] items-center justify-center rounded-control bg-primary/15 px-inset active:bg-primary/20"
+          className="mt-item min-h-[44px] min-w-[140px] items-center justify-center rounded-control bg-sky px-inset active:opacity-80"
         >
-          <Text className="font-semibold text-primary">See all providers</Text>
+          <Text className="font-semibold text-foreground">See all providers</Text>
         </Pressable>
       </View>
     ) : (
@@ -310,7 +305,6 @@ export default function ExploreScreen() {
             <ProviderRow provider={item} />
           )
         }
-        ItemSeparatorComponent={Separator}
         ListHeaderComponent={header}
         ListEmptyComponent={empty}
         ListFooterComponent={loadingMore ? <ActivityIndicator className="py-inset" color={c.primary} /> : undefined}
@@ -319,13 +313,8 @@ export default function ExploreScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={c.primary} />}
-        contentContainerStyle={{ ...readable, ...padding }}
+        contentContainerStyle={{ ...readable, paddingBottom: padding.paddingBottom }}
       />
     </KeyboardAvoidingView>
   );
-}
-
-// The line between two providers starts at the text, past the photo.
-function Separator() {
-  return <View className="ml-[96px] mr-margin h-hairline bg-border" />;
 }

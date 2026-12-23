@@ -104,7 +104,7 @@ export function AssistantBox({ value, onChangeText, onAsk, onClear, thinking }: 
   if (voice !== "idle") {
     const listening = voice === "recording";
     return (
-      <View className="min-h-[56px] flex-row items-center gap-item rounded-full bg-primary/15 pl-margin pr-stack">
+      <View className="min-h-[56px] flex-row items-center gap-item rounded-full bg-background pl-margin pr-stack">
         <Text className="flex-1 text-[17px] font-semibold text-primary" style={{ fontVariant: ["tabular-nums"] }}>
           {listening ? `Listening… 0:${String(seconds).padStart(2, "0")}` : "Writing it down…"}
         </Text>
@@ -128,7 +128,7 @@ export function AssistantBox({ value, onChangeText, onAsk, onClear, thinking }: 
 
   return (
     <TourTarget name="assistant">
-      <View className="min-h-[56px] flex-row items-center rounded-full bg-input pl-inset pr-stack">
+      <View className="min-h-[56px] flex-row items-center rounded-full bg-background pl-inset pr-stack">
         <SymbolView {...symbolProps("magnifyingglass")} size={20} tintColor={c.mutedForeground} />
         <Input
           className="min-w-0 flex-1 bg-transparent px-stack text-[17px]"
@@ -169,9 +169,9 @@ export function AssistantBox({ value, onChangeText, onAsk, onClear, thinking }: 
               accessibilityRole="button"
               accessibilityLabel="Say what you need"
               onPress={() => void speak()}
-              className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-primary/15 active:bg-primary/20"
+              className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-mango active:opacity-80"
             >
-              <SymbolView {...symbolProps("mic.fill")} size={20} tintColor={c.primary} />
+              <SymbolView {...symbolProps("mic.fill")} size={20} tintColor={c.foreground} />
             </Pressable>
           </TourTarget>
         )}

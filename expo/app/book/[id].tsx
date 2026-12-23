@@ -35,7 +35,7 @@ function tomorrowAtTen(): Date {
 }
 
 function Label({ children }: { children: string }) {
-  return <Text className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{children}</Text>;
+  return <Text className="text-[17px] font-semibold text-foreground">{children}</Text>;
 }
 
 export default function BookScreen() {

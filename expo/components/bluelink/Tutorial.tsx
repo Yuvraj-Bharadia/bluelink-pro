@@ -364,7 +364,7 @@ function TutorialOverlay({ tour, index, onIndex, onLanguage, onClose }: OverlayP
                   accessibilityLabel={sound === "idle" ? tour.labels.listen : tour.labels.stop}
                   disabled={!soundAvailable}
                   onPress={() => void listen()}
-                  className="min-h-[44px] flex-row items-center gap-stack rounded-control bg-primary/15 px-item active:bg-primary/20 disabled:opacity-50"
+                  className="min-h-[44px] flex-row items-center gap-stack rounded-control bg-sky px-item active:opacity-80 disabled:opacity-50"
                 >
                   {sound === "loading" ? (
                     <ActivityIndicator color={c.primary} />

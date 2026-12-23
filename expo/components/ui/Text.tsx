@@ -1,5 +1,6 @@
 import { Text as RNText, type TextProps as RNTextProps } from "react-native";
 
+import { fontFor } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 
 interface TextProps extends RNTextProps {
@@ -13,6 +14,7 @@ const variantStyles = {
   caption: "text-sm text-muted-foreground",
 };
 
-export function Text({ variant = "default", className, ...props }: TextProps) {
-  return <RNText className={cn(variantStyles[variant], className)} {...props} />;
+export function Text({ variant = "default", className, style, ...props }: TextProps) {
+  const classes = cn(variantStyles[variant], className);
+  return <RNText className={classes} style={[{ fontFamily: fontFor(classes), fontWeight: "normal" }, style]} {...props} />;
 }

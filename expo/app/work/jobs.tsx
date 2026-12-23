@@ -96,7 +96,7 @@ export default function JobsScreen() {
         ListEmptyComponent={empty}
         ItemSeparatorComponent={Hairline}
         renderSectionHeader={({ section }) => (
-          <Text className="px-margin pb-inline pt-group text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <Text className="px-margin pb-inline pt-group text-[17px] font-semibold text-foreground">
             {section.title}
           </Text>
         )}

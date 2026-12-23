@@ -3,12 +3,13 @@ import { View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
 import { initials } from "@/lib/format";
-import { hairline, useThemeColors } from "@/lib/theme";
 
-/** A provider's photo, or their initials on the brand tint when they have not added one. */
+// Someone without a photo gets their initials on a colour, always the same one for the same name, as on the website.
+const TINTS = ["bg-mango", "bg-mint", "bg-rose", "bg-sky"];
+
+/** A provider's photo in the logo's rounded-link shape, or their initials on one of the brand colours. */
 export function ProviderAvatar({ name, url, size }: { name: string; url: string | null; size: number }) {
-  const c = useThemeColors();
-  const frame = { width: size, height: size, borderRadius: size / 2, borderWidth: hairline, borderColor: c.border };
+  const frame = { width: size, height: size, borderRadius: Math.round(size * 0.32) };
   if (url) {
     return (
       <Image
@@ -20,9 +21,10 @@ export function ProviderAvatar({ name, url, size }: { name: string; url: string 
       />
     );
   }
+  const tint = TINTS[[...name].reduce((n, ch) => n + ch.charCodeAt(0), 0) % TINTS.length];
   return (
-    <View style={frame} className="items-center justify-center bg-primary/10" accessible={false}>
-      <Text className="font-semibold text-primary" style={{ fontSize: Math.round(size * 0.36) }}>
+    <View style={frame} className={`items-center justify-center ${tint}`} accessible={false}>
+      <Text className="font-display font-semibold text-foreground" style={{ fontSize: Math.round(size * 0.38) }}>
         {initials(name)}
       </Text>
     </View>

@@ -2,41 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. BlueLink: white ground,
-   ink mixed from the brand blue, and one blue for what is chosen or primary. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. BlueLink, as on the website:
+   navy ink does the work, sky is the brand field, mango, mint and rose mark things apart, and surfaces are filled, never outlined. */
 @layer base {
   :root {
     --background: 255 255 255;
-    --foreground: 22 25 32;
-    --card: 255 255 255;
-    --card-foreground: 22 25 32;
-    --primary: 29 95 224;
+    --foreground: 10 31 68;
+    --card: 241 246 251;
+    --card-foreground: 10 31 68;
+    --primary: 10 31 68;
     --primary-foreground: 255 255 255;
-    --secondary: 238 240 243;
-    --secondary-foreground: 22 25 32;
-    --muted: 238 240 243;
-    --muted-foreground: 90 96 108;
-    --destructive: 200 38 28;
+    --secondary: 228 238 248;
+    --secondary-foreground: 10 31 68;
+    --muted: 233 240 248;
+    --muted-foreground: 64 81 111;
+    --destructive: 196 50 28;
     --destructive-foreground: 255 255 255;
-    --border: 227 229 233;
-    --input: 238 240 243;
+    --border: 220 231 242;
+    --input: 233 240 248;
+    --brand: 10 79 219;
+    --sky: 198 227 255;
+    --mango: 255 200 102;
+    --mint: 201 235 216;
+    --rose: 255 214 204;
+    --success: 15 122 77;
+    --star: 217 138 0;
   }
 
   .dark:root {
-    --background: 14 17 22;
-    --foreground: 243 244 247;
-    --card: 23 27 34;
-    --card-foreground: 243 244 247;
-    --primary: 127 176 255;
-    --primary-foreground: 11 26 51;
-    --secondary: 34 39 48;
-    --secondary-foreground: 243 244 247;
-    --muted: 34 39 48;
-    --muted-foreground: 166 173 186;
-    --destructive: 255 107 94;
-    --destructive-foreground: 42 9 6;
-    --border: 43 49 59;
-    --input: 34 39 48;
+    --background: 8 20 41;
+    --foreground: 234 242 252;
+    --card: 18 36 74;
+    --card-foreground: 234 242 252;
+    --primary: 198 227 255;
+    --primary-foreground: 8 20 41;
+    --secondary: 26 48 89;
+    --secondary-foreground: 234 242 252;
+    --muted: 24 44 83;
+    --muted-foreground: 179 196 222;
+    --destructive: 255 138 117;
+    --destructive-foreground: 42 8 2;
+    --border: 36 64 111;
+    --input: 24 44 83;
+    --brand: 143 195 255;
+    --sky: 23 56 109;
+    --mango: 107 71 16;
+    --mint: 28 77 58;
+    --rose: 94 47 43;
+    --success: 111 214 165;
+    --star: 255 200 102;
   }
 }
 

@@ -21,7 +21,7 @@ import { useThemeColors } from "@/lib/theme";
 function Group({ children }: { children: React.ReactNode }) {
   const rows = React.Children.toArray(children);
   return (
-    <View className="rounded-card bg-secondary">
+    <View className="overflow-hidden rounded-card bg-card">
       {rows.map((row, i) => (
         <View key={i}>
           {i > 0 ? <View className="ml-[50px] mr-inset h-hairline bg-border" /> : null}
@@ -142,7 +142,7 @@ export default function AccountScreen() {
           )}
           {account?.accountType === "worker" ? (
             <View className="gap-stack pb-group">
-              <Text className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">Your services</Text>
+              <Text className="text-[17px] font-semibold text-foreground">Your services</Text>
               <Group>
                 <Row
                   icon="tray"

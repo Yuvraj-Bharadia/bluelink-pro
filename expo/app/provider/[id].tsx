@@ -101,7 +101,7 @@ export default function ProviderScreen() {
           </View>
           {p.verified ? (
             <View className="flex-row items-center gap-inline">
-              <SymbolView {...symbolProps("checkmark.seal.fill", { android: "verified" })} size={16} tintColor={c.primary} />
+              <SymbolView {...symbolProps("checkmark.seal.fill", { android: "verified" })} size={16} tintColor={c.brand} />
               <Text className="text-[15px] font-medium text-foreground">Verified by BlueLink</Text>
             </View>
           ) : null}
@@ -167,7 +167,7 @@ export default function ProviderScreen() {
             p.reviews.map((review) => (
               <View key={review.id} className="gap-inline pb-item">
                 <View className="flex-row items-center gap-inline">
-                  <SymbolView {...symbolProps("star.fill")} size={13} tintColor={c.primary} />
+                  <SymbolView {...symbolProps("star.fill")} size={13} tintColor={c.star} />
                   <Text className="text-[15px] font-semibold text-foreground">{review.rating} out of 5</Text>
                   <Text className="flex-1 text-right text-[13px] text-muted-foreground">{reviewDate(review.createdAt)}</Text>
                 </View>
@@ -233,7 +233,7 @@ function Fact({ value, label, star, divided }: { value: string; label: string; s
   return (
     <View className={divided ? "flex-1 items-center gap-inline border-l-hairline border-border px-stack" : "flex-1 items-center gap-inline px-stack"}>
       <View className="flex-row items-center gap-inline">
-        {star ? <SymbolView {...symbolProps("star.fill")} size={14} tintColor={c.primary} /> : null}
+        {star ? <SymbolView {...symbolProps("star.fill")} size={14} tintColor={c.star} /> : null}
         <Text className="text-[17px] font-bold text-foreground" style={{ fontVariant: ["tabular-nums"] }}>
           {value}
         </Text>
